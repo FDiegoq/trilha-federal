@@ -201,8 +201,31 @@ input.in:focus,textarea.in:focus,select:focus{outline:3px solid color-mix(in srg
 @media (min-width:700px){.sheet{align-items:center}.sheet .card{border-radius:20px}}
 .sheet .opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);text-align:left;min-height:56px;width:100%}
 .sheet .opt b{display:block}.sheet .opt span{font-size:14px;color:var(--mute)}
-@media (max-width:900px){.redwrap{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:900px){.redwrap{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(6,1fr)}}
 :root:not([data-theme=light]) .btn:not(.light):not(.orange):not(.ghost){color:light-dark(#fff,#0b1430)}
+
+:root{--cA:light-dark(#2f5fd0,#5b86f0);--cE:light-dark(#e8740c,#e07a1f);--grid:light-dark(#e6e9f0,#273248);--h0:light-dark(#eef1f6,#1c2536);--h1:light-dark(#c9d8fb,#24396e);--h2:light-dark(#8fb0f4,#2f55b0);--h3:light-dark(#4f7fe6,#4a77e0);--h4:light-dark(#1f4fc0,#8eadff)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi span{font-size:13px;color:var(--mute)}.kpi b{display:block;font:700 clamp(26px,3vw,34px)/1.1 Outfit,sans-serif;margin:4px 0;white-space:nowrap}.kpi small{font-size:13px;color:var(--mute)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px}
+.chart h3{margin-bottom:2px}.chart .sub{font-size:14px;color:var(--mute);margin:0 0 12px}
+.fig{position:relative;width:100%}.fig svg{display:block;width:100%;overflow:visible}
+.fig text{font:12px Inter,sans-serif;fill:var(--mute)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink);margin-bottom:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hbars{display:grid;gap:10px}
+.hb{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.hb .tr{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:0 4px 4px 0}
+.hb b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.hb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 10px;font-size:13px;min-height:32px}
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:10px;max-width:240px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.tip[hidden]{display:none}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;margin-top:16px}
+.wide{grid-column:1/-1}
+.insight{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:10px 0;border-top:1px solid var(--line)}.insight:first-of-type{border-top:0}
+.insight i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--c)}
+@media(max-width:600px){.hb{grid-template-columns:minmax(0,1fr) auto}.hb .tr{grid-column:1/-1;order:3}}
 </style></head><body>
 <section class="screen" id="auth" hidden><div class="authbox"><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1c3fae"/><path d="M7 24 L14 12 L21 19 L27 9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="12" r="3" fill="#ff7a1a"/><circle cx="21" cy="19" r="3" fill="#fff"/></svg>Trilha Federal</div><div class="card" id="authCard"></div><p class="small" style="text-align:center;color:var(--mute)">Estudo gamificado para CNU, INSS, UERN e TJRN</p></div></section>
 <section class="screen" id="onb" hidden><div class="onb"><div class="steps" id="onbSteps"></div><div class="card" id="onbCard"></div></div></section>
@@ -2501,7 +2524,7 @@ const allQ=id=>{const L=C.lessons[id];return[...L.q.map((q,i)=>({q,L,id:qKey(id,
 const WD=['dom','seg','ter','qua','qui','sex','sáb'];
 const INC={alta:'mais cobrado',media:'cobrado',baixa:'pouco cobrado'};
 
-const blank=()=>({v:2,profile:null,track:'cnu',xp:0,goal:50,days:{},done:{},stats:{},srs:{},badges:{},sims:[],reviews:0,chests:0,diag:null,plans:{},essays:[],act:{},updatedAt:0});
+const blank=()=>({v:2,profile:null,track:'cnu',xp:0,goal:50,days:{},done:{},stats:{},srs:{},badges:{},sims:[],reviews:0,chests:0,diag:null,plans:{},essays:[],act:{},log:{},best:0,updatedAt:0});
 let S=blank(),UID=null,sb=null,ready=false;
 
 /* ================= auth + sync ================= */
@@ -2559,12 +2582,14 @@ function streak(){let d=today(),s=0;if(!S.days[d])d=addDays(d,-1);while(S.days[d
 const level=()=>Math.floor(Math.sqrt(S.xp/40))+1;
 const lvlRange=l=>[40*(l-1)**2,40*l**2];
 const dueItems=()=>{const t=today();return Object.entries(S.srs).filter(([k,v])=>v.due<=t&&getItem(k)).map(([k])=>k)};
+function logAns(disc,ok){const t=today(),L=(S.log=S.log||{})[t]||(S.log[t]={c:0,w:0,min:0,d:{}});ok?L.c++:L.w++;const x=L.d[disc]||(L.d[disc]=[0,0]);x[ok?0:1]++}
+function logMin(ms){if(!ms||ms<15000)return;const t=today(),L=(S.log=S.log||{})[t]||(S.log[t]={c:0,w:0,min:0,d:{}});L.min=Math.round((L.min||0)+Math.min(ms,3*3600e3)/60000)}
 const mark=(k)=>{const t=today();(S.act[t]=S.act[t]||{})[k]=(S.act[t][k]||0)+1};
 const BADGES=[['primeira','Primeira estação','Concluiu a primeira lição'],['perfeita','Gabaritou','Lição sem nenhum erro'],['diag','Ponto de partida','Fez o teste diagnóstico'],['of3','Ofensiva de 3','3 dias seguidos'],['of7','Semana firme','7 dias seguidos'],['of30','Mês de foco','30 dias seguidos'],['meta','Meta batida','Atingiu a meta diária'],['linha','Linha completa','Concluiu uma disciplina'],['pratica','Mão na massa','100 questões de prática'],['rev50','Memória de elefante','50 revisões feitas'],['sim1','Hora da prova','Fez o primeiro simulado'],['sim70','Nota de aprovado','70% ou mais num simulado'],['red1','Primeira redação','Escreveu e avaliou uma redação'],['xp1000','Mil XP','Acumulou 1.000 XP']];
 let toasts=[];
 function award(id){if(S.badges[id])return;S.badges[id]=today();const b=BADGES.find(x=>x[0]===id);if(b)toasts.push('Conquista: '+b[1])}
 function addXP(n){const before=xpToday();S.xp+=n;S.days[today()]=before+n;if(before<S.goal&&before+n>=S.goal){award('meta');toasts.push('Meta diária batida!')}}
-function checkBadges(){const st=streak();if(st>=3)award('of3');if(st>=7)award('of7');if(st>=30)award('of30');if(S.xp>=1000)award('xp1000');if(S.reviews>=50)award('rev50');
+function checkBadges(){const st=streak();if(st>(S.best||0))S.best=st;if(st>=3)award('of3');if(st>=7)award('of7');if(st>=30)award('of30');if(S.xp>=1000)award('xp1000');if(S.reviews>=50)award('rev50');
  const tot=Object.values(S.stats).reduce((a,s)=>a+s.c+s.w,0);if(tot>=100)award('pratica');
  for(const t in TRACKS)for(const d of trackDiscs(t))if(d.lessons.every(l=>S.done[l]))award('linha')}
 function flushToasts(){if(!toasts.length||document.querySelector('.toast'))return;const m=toasts.shift();const el=document.createElement('div');el.className='toast pop';el.textContent=m;document.body.appendChild(el);setTimeout(()=>{el.remove();flushToasts()},2600)}
@@ -2625,10 +2650,11 @@ const ICON={
  rev:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>',
  sim:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
  red:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>',
+ chart:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>',
  prog:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
  fire:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>',
  check:'<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M2.5 6.5l2.3 2.3L9.5 3.5"/></svg>'};
-const VIEWS=[['trilha','Trilha','map'],['plano','Plano','cal'],['revisar','Revisar','rev'],['simulado','Simulado','sim'],['redacao','Redação','red'],['perfil','Perfil','prog']];
+const VIEWS=[['trilha','Trilha','map'],['plano','Plano','cal'],['revisar','Revisar','rev'],['simulado','Simulado','sim'],['dados','Desempenho','chart'],['redacao','Redação','red'],['perfil','Perfil','prog']];
 const view=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)?h:'trilha'};
 function myTracks(){const r=realTracks();return r.length>=2&&baseDiscs().length?[...r,'base']:r}
 function renderShell(){
@@ -2641,7 +2667,7 @@ function renderShell(){
  $('#statS').innerHTML=`<div class="stat fire"><b>${ICON.fire} ${st}</b><span>dias de ofensiva</span></div><div class="stat"><b>${S.xp}</b><span>XP · nível ${level()}</span></div><div class="stat"><b>${xpToday()}/${S.goal}</b><span>meta de hoje</span></div><div class="stat"><b>${due}</b><span>para revisar</span></div>`;
  $('#chipT').innerHTML=`<span class="chip fire">${ICON.fire} ${st}</span><span class="chip">${S.xp} XP</span><a class="chip" href="#perfil" aria-label="Perfil">${ICON.prog}</a>`;
 }
-function render(){if(!ready)return;renderShell();const v=view();({trilha:vTrilha,plano:vPlano,revisar:vRevisar,simulado:vSimulado,redacao:vRedacao,perfil:vPerfil})[v]();checkBadges();flushToasts()}
+function render(){if(!ready)return;renderShell();const v=view();({trilha:vTrilha,plano:vPlano,revisar:vRevisar,simulado:vSimulado,dados:vDados,redacao:vRedacao,perfil:vPerfil})[v]();checkBadges();flushToasts()}
 function enterApp(){ready=true;$("#boot")?.remove();$('#auth').hidden=true;$('#onb').hidden=true;$('#app').hidden=false;render()}
 
 /* ================= views ================= */
@@ -2752,8 +2778,8 @@ function stationSheet(id){
 
 /* ================= runner ================= */
 let R=null;const RUN=$('#run');
-function openRun(){RUN.hidden=false;document.body.style.overflow='hidden';$('#sheet').hidden=true}
-function closeRun(){RUN.hidden=true;document.body.style.overflow='';if(R&&R.tick)clearInterval(R.tick);R=null;render()}
+function openRun(){RUN.dataset.t0=Date.now();RUN.hidden=false;document.body.style.overflow='hidden';$('#sheet').hidden=true}
+function closeRun(){logMin(Date.now()-(+RUN.dataset.t0||Date.now()));RUN.dataset.t0='';save();RUN.hidden=true;document.body.style.overflow='';if(R&&R.tick)clearInterval(R.tick);R=null;render()}
 const withOrd=x=>{if(!isCE(x.q))x.ord=shuffle(x.q.o.map((_,i)=>i));return x};
 function startLesson(id,theoryOnly){const L=C.lessons[id];
  const steps=[...L.th.map(h=>({k:'th',h,L})),...(theoryOnly?[]:L.q.map((q,i)=>withOrd({k:'q',q,L,id:qKey(id,'q',i)})))];
@@ -2778,7 +2804,7 @@ function footIdle(s){if(s.k==='th')return`<span class="msg muted">Leia com calma
  return`<span class="msg muted">Escolha uma resposta.</span><button class="btn" data-act="check" disabled>Verificar</button>`}
 function choose(v){const s=R.steps[R.i];if(s.k!=='q'||R.locked)return;R.ans=v;RUN.querySelectorAll('.op').forEach(b=>b.classList.toggle('sel',b.dataset.o===String(v===true?'c':v===false?'e':v)));$('#ft [data-act=check]').disabled=false}
 function check(){const s=R.steps[R.i],q=s.q;if(R.ans===null)return;R.locked=true;const ok=isCE(q)?R.ans===q.c:R.ans===q.a;
- const st=S.stats[s.id]||(S.stats[s.id]={c:0,w:0});ok?st.c++:st.w++;ok?R.right++:R.wrong++;
+ const st=S.stats[s.id]||(S.stats[s.id]={c:0,w:0});ok?st.c++:st.w++;ok?R.right++:R.wrong++;logAns(s.L.disc,ok);
  RUN.querySelectorAll('.op').forEach(b=>{b.disabled=true;const v=b.dataset.o,isR=isCE(q)?(v==='c')===q.c:+v===q.a;if(isR)b.classList.add('right');else if(b.classList.contains('sel'))b.classList.add('wrong')});
  if(R.type==='review')srsGrade(s.id,ok);else if(!ok)S.srs[s.id]={box:0,due:today()};else if(S.srs[s.id]&&R.type==='practice')srsGrade(s.id,true);
  const ft=$('#ft');ft.className='foot '+(ok?'good':'bad');ft.innerHTML=`<div class="msg"><b>${ok?'Isso aí!':'Não foi dessa vez'}</b><span>${q.e}</span></div><button class="btn" data-act="next">Continuar</button>`;$('#ft [data-act=next]').focus()}
@@ -2811,7 +2837,7 @@ function simStep(){const s=R.qs[R.i],T=TRACKS[R.t]||{style:'mc'};
  <div class="foot"><button class="btn ghost" data-act="prev" ${R.i?'':'disabled'}>Anterior</button><span class="msg"></span>${R.i<R.qs.length-1?'<button class="btn" data-act="snext">Próxima</button>':''}<button class="btn orange" data-act="finish">Finalizar</button></div>`}
 function simChoose(v){R.a[R.i]=v;if(R.i<R.qs.length-1&&R.type==='diag')R.i++;simStep()}
 function finishSim(){if(R.type==='diag')return finishDiag();clearInterval(R.tick);R.tick=null;const T=TRACKS[R.t];let c=0,w=0;
- R.qs.forEach((s,i)=>{const a=R.a[i];if(a===null)return;const ok=isCE(s.q)?a===s.q.c:a===s.q.a;ok?c++:w++;const st=S.stats[s.id]||(S.stats[s.id]={c:0,w:0});ok?st.c++:st.w++;if(!ok)S.srs[s.id]={box:0,due:today()}});
+ R.qs.forEach((s,i)=>{const a=R.a[i];if(a===null)return;const ok=isCE(s.q)?a===s.q.c:a===s.q.a;ok?c++:w++;const st=S.stats[s.id]||(S.stats[s.id]={c:0,w:0});ok?st.c++:st.w++;logAns(s.L.disc,ok);if(!ok)S.srs[s.id]={box:0,due:today()}});
  const n=R.qs.length,pct=T.style==='ce'?(c-w)/n*100:c/n*100;S.sims.push({track:R.t,date:today(),pct,c,w,n});if(S.sims.length>60)S.sims=S.sims.slice(-60);
  award('sim1');if(pct>=70)award('sim70');addXP(c*2);mark('sim');save();
  const byD={};R.qs.forEach((s,i)=>{const d=s.L.disc;byD[d]=byD[d]||{c:0,n:0};byD[d].n++;const a=R.a[i];if(a!==null&&(isCE(s.q)?a===s.q.c:a===s.q.a))byD[d].c++});
@@ -2856,7 +2882,7 @@ function finishDiag(){const res={};R.qs.forEach((s,i)=>{const d=s.L.disc;const i
 
 /* ================= redação ================= */
 let ED=null;
-function openEssay(id){const T=RED.temas.find(x=>x.id===id);ED={id,start:null,tick:null,scores:{}};RUN.hidden=false;document.body.style.overflow='hidden';
+function openEssay(id){RUN.dataset.t0=Date.now();const T=RED.temas.find(x=>x.id===id);ED={id,start:null,tick:null,scores:{}};RUN.hidden=false;document.body.style.overflow='hidden';
  RUN.innerHTML=header(0,`<span class="timer" id="etmr">2:00:00</span><button class="btn ghost" data-act="etimer" style="min-height:40px;padding:8px 14px">Iniciar cronômetro</button>`)+`<div class="redwrap"><div><span class="tag" style="--c:#c2367a">${esc(T.orig)}</span><h2 style="margin-bottom:10px">${esc(T.t)}</h2><div class="card"><p style="margin-top:0">${T.prop}</p><p class="small muted" style="margin-bottom:6px">Textos de apoio (resumidos):</p><ul class="small">${T.mot.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><p class="small muted" style="margin-bottom:6px">Repertórios possíveis:</p><div class="ed-l">${T.rep.map(r=>`<span class="pill">${esc(r)}</span>`).join('')}</div></div>
  <details class="card" style="margin-top:12px"><summary><b>Lembrete de estrutura</b></summary>${RED.guia[1].h}</details></div>
  <div><label class="f" for="etext">Sua redação (até 30 linhas manuscritas)</label><textarea class="in" id="etext" placeholder="Escreva aqui, em 4 parágrafos...">${esc(S.drafts?.[id]||'')}</textarea><div class="counters" id="ecount"></div><div id="echeck"></div>
@@ -2946,6 +2972,114 @@ document.addEventListener('keydown',e=>{
  if(!s||s.k!=='q'||R.locked)return;if(isCE(s.q)){if(k==='c')choose(true);if(k==='e')choose(false)}else{const j=Math.max('abcde'.indexOf(k),'12345'.indexOf(k));if(j>=0&&j<s.q.o.length)choose(s.ord?s.ord[j]:j)}});
 addEventListener('hashchange',()=>{$('#sheet').hidden=true;render()});
 
+/* ================= desempenho (charts) ================= */
+let DS={p:30,scope:'track'};
+function scopeLessons(){if(DS.scope==='all')return Object.keys(C.lessons);return[...new Set(trackDiscs(S.track).flatMap(d=>d.lessons))]}
+function scopeDiscs(){if(DS.scope==='all')return Object.keys(C.discs);return[...new Set(scopeLessons().map(id=>C.lessons[id].disc))]}
+function lastDays(n){const out=[];for(let i=n-1;i>=0;i--)out.push(addDays(today(),-i));return out}
+function lessonStat(id){let c=0,w=0;for(const x of allQ(id)){const s=S.stats[x.id];if(s){c+=s.c;w+=s.w}}return{c,w,n:c+w,acc:c+w?c/(c+w):null}}
+const pct=x=>x==null?'–':Math.round(x*100)+'%';
+const nf=n=>n.toLocaleString('pt-BR');
+function weekKey(d){return addDays(d,-((dow(d)+6)%7))}
+function vDados(){
+ const days=lastDays(DS.p),log=S.log||{},dset=new Set(scopeDiscs());
+ const dayRow=d=>{const L=log[d];if(!L)return{c:0,w:0,min:0};if(DS.scope==='all')return{c:L.c,w:L.w,min:L.min||0};let c=0,w=0;for(const k in L.d)if(dset.has(k)){c+=L.d[k][0];w+=L.d[k][1]}return{c,w,min:L.min||0}};
+ const rows=days.map(d=>({d,...dayRow(d),xp:S.days[d]||0}));
+ const tc=rows.reduce((a,r)=>a+r.c,0),tw=rows.reduce((a,r)=>a+r.w,0),tmin=rows.reduce((a,r)=>a+r.min,0),studied=rows.filter(r=>r.xp>0||r.c+r.w>0).length;
+ const prevRows=lastDays(DS.p*2).slice(0,DS.p).map(d=>dayRow(d));const pc=prevRows.reduce((a,r)=>a+r.c,0),pw=prevRows.reduce((a,r)=>a+r.w,0);
+ const acc=tc+tw?tc/(tc+tw):null,pacc=pc+pw?pc/(pc+pw):null,delta=acc!=null&&pacc!=null?Math.round((acc-pacc)*100):null;
+ const ls=scopeLessons().map(id=>({id,...lessonStat(id)})).filter(x=>x.n>0);
+ const worst=ls.filter(x=>x.w>0).sort((a,b)=>b.w-a.w||a.acc-b.acc).slice(0,8),best=ls.filter(x=>x.n>=4).sort((a,b)=>b.acc-a.acc||b.n-a.n).slice(0,8);
+ const discRows=[...dset].map(d=>{const st=C.discs[d].lessons.map(lessonStat).reduce((a,b)=>({c:a.c+b.c,w:a.w+b.w}),{c:0,w:0});return{d,...st,n:st.c+st.w,acc:st.c+st.w?st.c/(st.c+st.w):null}}).filter(x=>x.n>0).sort((a,b)=>b.acc-a.acc);
+ const scopeName=DS.scope==='all'?'todas as trilhas':TRACKS[S.track].name;
+ const insights=[];
+ if(discRows.length){const b=discRows[0],w=discRows[discRows.length-1];insights.push(['var(--cA)',`Sua melhor disciplina é <b>${esc(C.discs[b.d].name)}</b>, com ${pct(b.acc)} de acertos.`]);if(discRows.length>1&&w.acc<.7)insights.push(['var(--cE)',`<b>${esc(C.discs[w.d].name)}</b> é onde você mais erra (${pct(w.acc)}). Vale reforçar.`])}
+ if(worst[0])insights.push(['var(--cE)',`O assunto com mais erros é <b>${esc(C.lessons[worst[0].id].t)}</b>: ${worst[0].w} erro(s).`]);
+ if(delta!=null&&tc+tw>=10)insights.push([delta>=0?'var(--cA)':'var(--cE)',delta===0?`Sua taxa de acerto se manteve em relação aos ${DS.p} dias anteriores.`:`Sua taxa de acerto ${delta>0?'subiu':'caiu'} ${Math.abs(delta)} pontos em relação aos ${DS.p} dias anteriores.`]);
+ insights.push(['var(--acc)',`Você estudou em <b>${studied} de ${DS.p} dias</b>${streak()?` e está numa ofensiva de ${streak()} dia(s)`:''}.`]);
+ const wdC=[0,0,0,0,0,0,0];Object.entries(log).forEach(([d,L])=>wdC[dow(d)]+=L.c+L.w);
+ const ce={c:0,w:0},mc={c:0,w:0};for(const id of scopeLessons())for(const x of allQ(id)){const s=S.stats[x.id];if(s){const o=isCE(x.q)?ce:mc;o.c+=s.c;o.w+=s.w}}
+ const boxes=[0,0,0,0,0,0,0];Object.entries(S.srs).forEach(([k,v])=>{if(getItem(k))boxes[Math.min(6,v.box||0)]++});
+ const sims=S.sims.filter(s=>DS.scope==='all'||s.track===S.track);
+ $('#main').innerHTML=`<h1>Desempenho</h1><p class="muted">Seus números de estudo: constância, acertos, erros e onde focar.</p>
+ <div class="row" style="margin-top:14px"><div class="tabsel" style="margin:0">${[7,30,90].map(p=>`<button data-dp="${p}" aria-pressed="${DS.p===p}">${p} dias</button>`).join('')}</div><div class="tabsel" style="margin:0"><button data-dsc="track" aria-pressed="${DS.scope==='track'}">${esc(TRACKS[S.track].name)}</button><button data-dsc="all" aria-pressed="${DS.scope==='all'}">Todas as trilhas</button></div></div>
+ <div class="kpis">
+  <div class="kpi"><span>Questões respondidas</span><b>${nf(tc+tw)}</b><small>nos últimos ${DS.p} dias</small></div>
+  <div class="kpi"><span>Taxa de acerto</span><b>${pct(acc)}</b><small>${delta==null?'sem período anterior para comparar':(delta>=0?'▲ ':'▼ ')+Math.abs(delta)+' pts vs. período anterior'}</small></div>
+  <div class="kpi"><span>Dias estudados</span><b>${studied}/${DS.p}</b><small>${Math.round(studied/DS.p*100)}% de constância</small></div>
+  <div class="kpi"><span>Tempo de estudo</span><b>${tmin>=60?String(Math.floor(tmin/60))+'h'+pad(tmin%60):tmin+' min'}</b><small>média ${Math.round(tmin/Math.max(1,studied))} min por dia estudado</small></div>
+  <div class="kpi"><span>Ofensiva</span><b style="color:var(--acc)">${streak()} ${streak()===1?'dia':'dias'}</b><small>recorde: ${Math.max(S.best||0,streak())} dias</small></div></div>
+ <div class="chart"><h3>Resumo para você</h3><p class="sub">Leitura automática dos seus números em ${esc(scopeName)}</p>${insights.map(([c,t])=>`<div class="insight" style="--c:${c}"><i></i><span>${t}</span></div>`).join('')}</div>
+ <div class="cgrid">
+  <div class="chart wide"><h3>Constância</h3><p class="sub">XP por dia nos últimos meses: quanto mais escuro, mais você estudou</p><div class="fig" id="fHeat"></div><div class="legend" style="margin-top:8px;justify-content:flex-end"><span>menos</span>${[0,1,2,3,4].map(i=>`<i style="background:var(--h${i});margin:0"></i>`).join('')}<span>mais</span></div></div>
+  <div class="chart wide"><h3>Questões por dia</h3><p class="sub">Acertos e erros ${DS.p===90?'por semana':'por dia'} em ${esc(scopeName)}</p><div class="legend"><span><i style="background:var(--cA)"></i>Acertos</span><span><i style="background:var(--cE)"></i>Erros</span></div><div class="fig" id="fDay"></div></div>
+  <div class="chart"><h3>Evolução da taxa de acerto</h3><p class="sub">% de acertos por semana (últimas 12 semanas)</p><div class="fig" id="fWeek"></div></div>
+  <div class="chart"><h3>Disciplinas</h3><p class="sub">Taxa de acerto acumulada · ordenado da melhor para a pior</p>${discRows.length?`<div class="hbars">${discRows.map(r=>`<div class="hb" data-tip="${esc(C.discs[r.d].name)}: ${r.c} certas e ${r.w} erradas"><span class="nm">${esc(C.discs[r.d].name)}</span><div class="tr"><i style="width:${r.acc*100}%;background:${r.acc<.6?'var(--cE)':'var(--cA)'}"></i></div><b>${pct(r.acc)} <span class="muted small" style="font-weight:400">(${r.n})</span></b></div>`).join('')}</div><p class="small muted" style="margin:10px 0 0">Laranja: abaixo de 60%, precisa de reforço.</p>`:'<p class="muted small">Responda algumas questões para ver este gráfico.</p>'}</div>
+  <div class="chart"><h3>Onde você mais erra</h3><p class="sub">Assuntos com mais erros (número de erros e taxa de erro)</p>${worst.length?`<div class="hbars">${worst.map(r=>`<div class="hb" data-tip="${esc(C.lessons[r.id].t)}: ${r.w} erro(s) em ${r.n} respostas"><span class="nm">${esc(C.lessons[r.id].t)}</span><div class="tr"><i style="width:${r.w/worst[0].w*100}%;background:var(--cE)"></i></div><span class="row" style="gap:8px;flex-wrap:nowrap"><b>${r.w} · ${pct(1-r.acc)}</b><button data-act="practice" data-id="${r.id}">Praticar</button></span></div>`).join('')}</div>`:'<p class="muted small">Nenhum erro registrado ainda.</p>'}</div>
+  <div class="chart"><h3>Onde você mais acerta</h3><p class="sub">Assuntos com maior taxa de acerto (mínimo de 4 respostas)</p>${best.length?`<div class="hbars">${best.map(r=>`<div class="hb" data-tip="${esc(C.lessons[r.id].t)}: ${r.c} de ${r.n}"><span class="nm">${esc(C.lessons[r.id].t)}</span><div class="tr"><i style="width:${r.acc*100}%;background:var(--cA)"></i></div><b>${pct(r.acc)}</b></div>`).join('')}</div>`:'<p class="muted small">Responda ao menos 4 questões de um assunto.</p>'}</div>
+  <div class="chart"><h3>Simulados</h3><p class="sub">Nota de cada simulado ${DS.scope==='all'?'(todas as trilhas)':'de '+esc(TRACKS[S.track].name)}${S.track==='inss'?' · nota líquida':''}</p>${sims.length>=1?'<div class="fig" id="fSim"></div>':'<p class="muted small">Faça um simulado para começar a acompanhar.</p>'}</div>
+  <div class="chart"><h3>Memória (revisão espaçada)</h3><p class="sub">Quantos itens estão em cada intervalo de revisão: mais à direita, mais consolidado</p><div class="fig" id="fBox"></div></div>
+  <div class="chart"><h3>Dias da semana</h3><p class="sub">Total de questões respondidas por dia da semana</p><div class="fig" id="fWd"></div></div>
+  <div class="chart"><h3>Tipo de questão</h3><p class="sub">Taxa de acerto em certo/errado (Cebraspe) e em múltipla escolha</p><div class="hbars">${[['Certo/errado',ce],['Múltipla escolha',mc]].map(([n,o])=>{const t=o.c+o.w,a2=t?o.c/t:null;return`<div class="hb" data-tip="${n}: ${o.c} certas de ${t}"><span class="nm">${n}</span><div class="tr"><i style="width:${(a2||0)*100}%;background:var(--cA)"></i></div><b>${pct(a2)} <span class="muted small" style="font-weight:400">(${t})</span></b></div>`}).join('')}</div></div>
+  ${S.essays.length?`<div class="chart"><h3>Redações</h3><p class="sub">Notas da autoavaliação (0 a 30)</p><div class="fig" id="fRed"></div></div>`:''}
+ </div>`;
+ drawHeat();drawDay(rows);drawWeek();if(sims.length)drawLine('#fSim',sims.map((s,i)=>({x:i,y:Math.max(0,s.pct),lab:`Simulado ${i+1} · ${fmtD(s.date)}: ${Math.round(s.pct)}% (${s.c} certas, ${s.w} erradas)`})),100,'%',70);
+ drawCols('#fBox',['Novo','1 dia','3 dias','7 dias','15 dias','30 dias','60 dias'].map((l,i)=>({l,v:boxes[i]})),'itens');
+ drawCols('#fWd',WD.map((l,i)=>({l,v:wdC[i]})),'questões');
+ if(S.essays.length)drawLine('#fRed',S.essays.map((e,i)=>({x:i,y:e.score,lab:`${fmtD(e.date)}: ${e.score}/30`})),30,'',21);
+}
+const FIG=new Map();const ro=new ResizeObserver(es=>es.forEach(e=>{const f=FIG.get(e.target);if(f)f()}));
+function fig(sel,h,draw){const el=$(sel);if(!el)return;const run=()=>{const W=el.clientWidth;if(!W)return;el.innerHTML=`<svg width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" role="img">${draw(W,h)}</svg>`};FIG.set(el,run);ro.observe(el);run()}
+function ticks(max){const step=max<=5?1:max<=10?2:max<=25?5:max<=50?10:max<=100?20:Math.ceil(max/5/10)*10;const top=Math.max(step,Math.ceil(max/step)*step);const t=[];for(let v=0;v<=top;v+=step)t.push(v);return t}
+function drawHeat(){
+ fig('#fHeat',7*20+24,(W,H)=>{const gap=4,ox=30,weeks=Math.max(12,Math.min(53,Math.floor((W-ox)/(16+gap)))),cw=Math.floor((W-ox)/weeks)-gap,ch=16,start=weekKey(addDays(today(),-(weeks-1)*7));let s='';
+  ['seg','qua','sex'].forEach((n,i)=>s+=`<text x="0" y="${20+(i*2)*(ch+4)+12}">${n}</text>`);
+  const vals=Object.values(S.days);const mx=Math.max(20,...vals);
+  for(let w=0;w<weeks;w++){const ws=addDays(start,w*7);if(w%4===0)s+=`<text x="${ox+w*(cw+gap)}" y="12">${fmtD(ws).slice(0,5)}</text>`;
+   for(let r=0;r<7;r++){const d=addDays(ws,r);if(d>today())continue;const xp=S.days[d]||0,L=(S.log||{})[d];const lv=xp<=0?0:Math.min(4,1+Math.floor(xp/mx*3.99));
+    s+=`<rect x="${ox+w*(cw+gap)}" y="${20+r*(ch+4)}" width="${cw}" height="${ch}" rx="3" fill="var(--h${lv})" data-tip="${WD[dow(d)]} ${fmtD(d)}: ${xp} XP${L?` · ${L.c+L.w} questões · ${L.min||0} min`:''}"/>`}}
+  return s})}
+function drawDay(rows){let data=rows.map(r=>({l:fmtD(r.d).slice(0,5),c:r.c,w:r.w,min:r.min,full:fmtD(r.d)}));
+ if(DS.p===90){const m={};rows.forEach(r=>{const k=weekKey(r.d);const o=m[k]||(m[k]={l:fmtD(k).slice(0,5),c:0,w:0,min:0,full:'semana de '+fmtD(k)});o.c+=r.c;o.w+=r.w;o.min+=r.min});data=Object.values(m)}
+ const max=Math.max(1,...data.map(d=>d.c+d.w)),T=ticks(max),top=T[T.length-1];
+ fig('#fDay',230,(W,H)=>{const ox=32,oy=12,ph=H-oy-26,pw=W-ox-4,bw=pw/data.length,bar=Math.max(3,Math.min(24,bw-4));let s='';
+  T.forEach(v=>{const y=oy+ph-v/top*ph;s+=`<line x1="${ox}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${ox-6}" y="${y+4}" text-anchor="end">${v}</text>`});
+  const every=Math.ceil(data.length/(W<520?6:12));
+  data.forEach((d,i)=>{const x=ox+i*bw+(bw-bar)/2,hc=d.c/top*ph,hw=d.w/top*ph,y0=oy+ph;const tip=`${d.full}: ${d.c} certas, ${d.w} erradas${d.c+d.w?` (${Math.round(d.c/(d.c+d.w)*100)}%)`:''} · ${d.min} min`;
+   if(hc>0)s+=`<path d="M${x},${y0} v${-hc+(hw>0?0:Math.min(4,hc))} ${hw>0?`h${bar}`:`q0,-${Math.min(4,hc)} ${Math.min(4,bar/2)},-${Math.min(4,hc)} h${bar-2*Math.min(4,bar/2)} q${Math.min(4,bar/2)},0 ${Math.min(4,bar/2)},${Math.min(4,hc)}`} V${y0} Z" fill="var(--cA)"/>`;
+   if(hw>0){const yb=y0-hc-(hc>0?2:0),r=Math.min(4,hw,bar/2);s+=`<path d="M${x},${yb} v${-hw+r} q0,-${r} ${r},-${r} h${bar-2*r} q${r},0 ${r},${r} V${yb} Z" fill="var(--cE)"/>`}
+   s+=`<rect x="${ox+i*bw}" y="${oy}" width="${bw}" height="${ph}" fill="transparent" data-tip="${tip}"/>`;
+   if(i%every===0)s+=`<text x="${ox+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${d.l}</text>`});
+  return s})}
+function drawWeek(){const dset=new Set(scopeDiscs()),log=S.log||{},wk=[];for(let i=11;i>=0;i--)wk.push(weekKey(addDays(today(),-i*7)));
+ const pts=wk.map((k,i)=>{let c=0,w=0;for(let j=0;j<7;j++){const L=log[addDays(k,j)];if(!L)continue;if(DS.scope==='all'){c+=L.c;w+=L.w}else for(const d in L.d)if(dset.has(d)){c+=L.d[d][0];w+=L.d[d][1]}}return c+w?{x:i,y:c/(c+w)*100,lab:`Semana de ${fmtD(k)}: ${Math.round(c/(c+w)*100)}% (${c+w} questões)`,l:fmtD(k).slice(0,5)}:null});
+ if(!pts.some(Boolean)){$('#fWeek').innerHTML='<p class="muted small">Responda questões para ver sua evolução.</p>';return}
+ drawLine('#fWeek',pts,100,'%',70,wk.map(k=>fmtD(k).slice(0,5)),12)}
+function drawLine(sel,pts,top,suf,goal,labels,n){n=n||pts.length;
+ fig(sel,210,(W,H)=>{const ox=36,oy=12,ph=H-oy-26,pw=W-ox-14,X=i=>ox+(n===1?pw/2:i/(n-1)*pw),Y=v=>oy+ph-v/top*ph;let s='';
+  const T=top===100?[0,25,50,75,100]:ticks(top);T.forEach(v=>{s+=`<line x1="${ox}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${ox-6}" y="${Y(v)+4}" text-anchor="end">${v}${suf}</text>`});
+  if(goal!=null)s+=`<line x1="${ox}" x2="${W}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="var(--mute)" stroke-dasharray="0" stroke-opacity=".5"/><text x="${ox+6}" y="${Y(goal)-5}">meta ${goal}${suf}</text>`;
+  const ok=pts.map((p,i)=>p?{...p,i:p.x??i}:null).filter(Boolean);
+  if(ok.length>1)s+=`<path d="${ok.map((p,j)=>(j?'L':'M')+X(p.i)+','+Y(p.y)).join(' ')}" fill="none" stroke="var(--cA)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  ok.forEach((p,j)=>{s+=`<circle cx="${X(p.i)}" cy="${Y(p.y)}" r="5" fill="var(--cA)" stroke="var(--card)" stroke-width="2"/><circle cx="${X(p.i)}" cy="${Y(p.y)}" r="14" fill="transparent" data-tip="${p.lab}"/>`});
+  const last=ok[ok.length-1];if(last)s+=`<text x="${Math.min(X(last.i)+8,W-30)}" y="${Y(last.y)-10}" style="fill:var(--ink);font-weight:600">${Math.round(last.y)}${suf}</text>`;
+  if(labels){const every=Math.ceil(n/(W<520?4:6));labels.forEach((l,i)=>{if(i%every===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${l}</text>`})}
+  return s})}
+function drawCols(sel,data,unit){const max=Math.max(1,...data.map(d=>d.v)),T=ticks(max),top=T[T.length-1];
+ fig(sel,200,(W,H)=>{const ox=32,oy=16,ph=H-oy-26,pw=W-ox-4,bw=pw/data.length,bar=Math.min(24,bw-6);let s='';
+  T.forEach(v=>{const y=oy+ph-v/top*ph;s+=`<line x1="${ox}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${ox-6}" y="${y+4}" text-anchor="end">${v}</text>`});
+  data.forEach((d,i)=>{const h=d.v/top*ph,x=ox+i*bw+(bw-bar)/2,y=oy+ph-h,r=Math.min(4,h,bar/2);
+   if(h>0)s+=`<path d="M${x},${oy+ph} V${y+r} q0,-${r} ${r},-${r} h${bar-2*r} q${r},0 ${r},${r} V${oy+ph} Z" fill="var(--cA)"/>`;
+   if(d.v)s+=`<text x="${x+bar/2}" y="${y-5}" text-anchor="middle" style="fill:var(--ink)">${d.v}</text>`;
+   s+=`<rect x="${ox+i*bw}" y="${oy}" width="${bw}" height="${ph}" fill="transparent" data-tip="${d.l}: ${d.v} ${unit}"/><text x="${ox+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${d.l}</text>`});
+  return s})}
+/* tooltip */
+const TIP=document.createElement('div');TIP.className='tip';TIP.hidden=true;document.body.appendChild(TIP);
+function showTip(e){const t=e.target.closest?.('[data-tip]');if(!t||!$('#main').contains(t)){TIP.hidden=true;return}TIP.textContent=t.getAttribute('data-tip');TIP.hidden=false;
+ const x=Math.min(e.clientX+14,innerWidth-TIP.offsetWidth-8),y=e.clientY-TIP.offsetHeight-12;TIP.style.left=x+'px';TIP.style.top=(y<8?e.clientY+18:y)+'px'}
+document.addEventListener('pointermove',showTip);document.addEventListener('pointerdown',showTip);addEventListener('scroll',()=>TIP.hidden=true,{passive:true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dp],[data-dsc]');if(!b)return;if(b.dataset.dp)DS.p=+b.dataset.dp;if(b.dataset.dsc)DS.scope=b.dataset.dsc;render()});
+
 /* ================= boot ================= */
 (function boot(){
  if(!window.supabase){showAuth('in','Não foi possível carregar o serviço de login. Verifique a internet e recarregue.');return}
@@ -2959,6 +3093,7 @@ addEventListener('hashchange',()=>{$('#sheet').hidden=true;render()});
  });
  sb.auth.getSession().then(({data})=>{if(!data.session&&!/access_token|type=recovery|code=/.test(location.href))showAuth('in')});
 })();
+
 
 }
 </script></body></html>
