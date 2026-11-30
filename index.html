@@ -251,6 +251,22 @@ input.in:focus,textarea.in:focus,select:focus{outline:3px solid color-mix(in srg
 @media(max-width:900px){.dayhdr{top:70px}}
 @media(max-width:600px){.jhero{grid-template-columns:1fr}.node{width:calc(100% - 36px);transform:translateX(calc(var(--x)*.25%));grid-template-columns:60px minmax(0,1fr);gap:10px}.bub{width:60px;height:60px}}
 @media (prefers-reduced-motion:reduce){.node.cur .bub{animation:none}}
+/* questões de provas reais */
+.realb{background:#ffd34d;color:#3b2a00;padding:1px 7px;border-radius:6px;font-weight:700}
+.tag.sub{margin-left:6px;opacity:.85}
+.ctxbox{border:1px solid var(--line);border-left:4px solid var(--c,var(--brand));border-radius:12px;background:var(--card);padding:10px 16px;margin:14px 0;max-height:46vh;overflow:auto}
+.ctxbox summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mute);padding:4px 0}
+.ctxbox p{margin:.55em 0;line-height:1.6;font-size:15px}
+.cmd{font-size:14px;color:var(--mute);margin:12px 0 -4px;font-style:italic}
+.q b,.op b,.ctxbox b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+/* arrastar para riscar */
+.opts.mc .op{touch-action:pan-y;transition:transform .14s ease,opacity .14s ease,background-color .14s ease;user-select:none;-webkit-user-select:none}
+.opts.mc .op.swhot{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.op.elim{opacity:.42;border-style:dashed}
+.op.elim > span:last-child{text-decoration:line-through;text-decoration-thickness:2px}
+.op.elim .k{text-decoration:line-through}
+.swhint{font-size:12.5px;color:var(--mute);margin:10px 2px 0}
+.card.dim{opacity:.82}
 </style></head><body>
 <section class="screen" id="auth" hidden><div class="authbox"><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1c3fae"/><path d="M7 24 L14 12 L21 19 L27 9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="12" r="3" fill="#ff7a1a"/><circle cx="21" cy="19" r="3" fill="#fff"/></svg>Trilha Federal</div><div class="card" id="authCard"></div><p class="small" style="text-align:center;color:var(--mute)">Estudo gamificado para CNU, INSS, UERN e TJRN</p></div></section>
 <section class="screen" id="onb" hidden><div class="onb"><div class="steps" id="onbSteps"></div><div class="card" id="onbCard"></div></div></section>
@@ -2543,9 +2559,20 @@ const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const isCE=q=>'c' in q;
 const qKey=(id,k,i)=>id+'|'+k+'|'+i;
-function getItem(key){const [id,k,i]=key.split('|'),L=C.lessons[id];if(!L)return null;
+function getItem(key){if(key.startsWith('R:')){const it=REAL.map[key];return it?{k:'q',...it}:null}const [id,k,i]=key.split('|'),L=C.lessons[id];if(!L)return null;
  if(k==='f')return L.f[+i]?{k:'f',f:L.f[+i],L,id:key}:null;const q=(k==='q'?L.q:L.b)[+i];return q?{k:'q',q,L,id:key}:null}
-const allQ=id=>{const L=C.lessons[id];return[...L.q.map((q,i)=>({q,L,id:qKey(id,'q',i)})),...L.b.map((q,i)=>({q,L,id:qKey(id,'b',i)}))]};
+const allQ=id=>{const L=C.lessons[id];return[...realQ(id),...L.q.map((q,i)=>({q,L,id:qKey(id,'q',i)})),...L.b.map((q,i)=>({q,L,id:qKey(id,'b',i)}))]};
+/* questões de provas reais: ficam num bucket privado do Supabase (só usuários logados leem) */
+let REAL={q:[],ctx:{},src:{},byL:{},map:{}};const REAL_FILE='questoes_reais_v2.json';
+const realQ=id=>REAL.byL[id]||[];
+const SRC_TRACK={cnu:/^cnu/,inss:/^inss/,uern:/^uern/,tjrn:/^tjrn/};
+function setReal(d){REAL={q:d.q||[],ctx:d.ctx||{},src:d.src||{},byL:{},map:{}};
+ for(const r of REAL.q){const L=C.lessons[r.l];if(!L)continue;const q={s:r.s,e:r.e,src:r.src,n:r.n,real:1};if('c' in r)q.c=r.c;else{q.o=r.o;q.a=r.a}if(r.cmd)q.cmd=r.cmd;if(r.ctx)q.ctx=r.ctx;
+  const it={q,L,id:r.id};(REAL.byL[r.l]=REAL.byL[r.l]||[]).push(it);REAL.map[r.id]=it}}
+async function loadReal(){
+ try{const c=JSON.parse(localStorage.getItem('tfreal')||'null');if(c&&c.f===REAL_FILE){setReal(c.d);if(ready)render();return}}catch(e){}
+ try{const {data,error}=await sb.storage.from('conteudo').download(REAL_FILE);if(error)throw error;const d=JSON.parse(await data.text());setReal(d);
+  try{localStorage.setItem('tfreal',JSON.stringify({f:REAL_FILE,d}))}catch(e){}if(ready)render()}catch(e){console.warn('Questões reais indisponíveis',e)}}
 const WD=['dom','seg','ter','qua','qui','sex','sáb'];
 const INC={alta:'mais cobrado',media:'cobrado',baixa:'pouco cobrado'};
 
@@ -2570,7 +2597,7 @@ async function loadUser(user){
   if(data&&data.data&&(data.data.updatedAt||0)>(S.updatedAt||0))S=Object.assign(blank(),data.data);
   else if(S.updatedAt)push();setSync(true,'Sincronizado na nuvem')}
  catch(e){setSync(false,'Sem conexão: salvo neste aparelho')}
- S.email=user.email;
+ S.email=user.email;loadReal();
  if(!S.profile)startOnboarding();else enterApp();
 }
 function showAuth(mode='in',msg='',kind='err'){
@@ -2797,8 +2824,14 @@ function vSimulado(){
  const pool=trackDiscs(t).reduce((a,d)=>a+d.lessons.reduce((b,l)=>b+allQ(l).filter(x=>(T.style==='ce')===isCE(x.q)).length,0),0);
  $('#main').innerHTML=`<h1>Simulado ${esc(T.name)}</h1><p class="muted">Cronometrado e sem correção até o fim. ${t==='inss'?'Pontuação Cebraspe: cada errado anula um certo; em branco não desconta.':'Múltipla escolha com cinco alternativas.'}</p>
  <div class="grid2" style="margin-top:20px"><div class="card"><h3>${esc(T.sim.label)}</h3><p class="muted small">Sorteia entre ${pool} questões do banco, proporcional ao peso de cada disciplina na prova.</p><button class="btn" data-act="sim">Começar simulado</button></div>
- <div class="card"><h3>Últimos resultados</h3>${last.length?last.map(s=>`<div class="drow"><span>${fmtD(s.date)}</span><div class="bar"><i style="width:${Math.max(0,s.pct)}%"></i></div><b>${Math.round(s.pct)}%</b></div>`).join(''):'<p class="muted small">Nenhum simulado ainda.</p>'}</div></div>`;
+ <div class="card"><h3>Últimos resultados</h3>${last.length?last.map(s=>`<div class="drow"><span>${fmtD(s.date)}${s.label?` · ${esc(s.label.split(' · ')[0])}`:''}</span><div class="bar"><i style="width:${Math.max(0,s.pct)}%"></i></div><b>${Math.round(s.pct)}%</b></div>`).join(''):'<p class="muted small">Nenhum simulado ainda.</p>'}</div></div>
+ <div class="sec"><h2>Provas anteriores</h2><span class="muted small">Questões oficiais com gabarito definitivo e comentário</span></div>
+ ${REAL.q.length?`<div class="grid2">${realSrcs().map(([k,P,n,rel])=>{const ce=REAL.q.find(r=>r.src===k&&'c' in r);return`<div class="card${rel?'':' dim'}"><span class="tag">${esc(P.banca)}${rel?' · da sua trilha':''}</span><h3 style="margin:6px 0 2px">${esc(P.ex)}</h3><p class="small muted" style="margin:0 0 12px">${esc(P.cargo)} · ${n} ${ce?'itens certo/errado':'questões'} · ${Math.round(n*(ce?1.5:3))} min</p><button class="btn${rel?'':' ghost'}" data-act="realsim" data-src="${k}">Resolver a prova</button></div>`}).join('')}</div>
+ <p class="small muted">Itens que dependiam de figura e questões anuladas ficaram de fora. As questões também aparecem no fim de cada lição da trilha, no assunto correspondente.</p>`:'<p class="muted">Carregando as provas…</p>'}`;
 }
+function realSrcs(){const re=SRC_TRACK[S.track]||(S.track==='base'?new RegExp(realTracks().map(t=>SRC_TRACK[t]?.source).filter(Boolean).join('|')||'^$'):/^$/);
+ const cnt={};REAL.q.forEach(r=>cnt[r.src]=(cnt[r.src]||0)+1);
+ return Object.entries(REAL.src).filter(([k])=>cnt[k]).map(([k,P])=>[k,P,cnt[k],re.test(k)]).sort((a,b)=>b[3]-a[3])}
 function vRedacao(){
  const hist=S.essays.slice().reverse();
  $('#main').innerHTML=`<h1>Redação</h1><p class="muted" style="max-width:70ch">${esc(RED.info)}</p>
@@ -2831,10 +2864,11 @@ function medal(i){const cs=['#ff7a1a','#2f6fed','#12937f','#7b3fd1','#e0532f','#
 
 /* ================= station sheet ================= */
 function stationSheet(id){
- const L=C.lessons[id],dn=S.done[id],nq=allQ(id).length,sh=$('#sheet');sh.hidden=false;
+ const L=C.lessons[id],dn=S.done[id],nq=allQ(id).length,nr=realQ(id).length,sh=$('#sheet');sh.hidden=false;
  sh.innerHTML=`<div class="card" role="dialog" aria-modal="true" style="--c:${C.discs[L.disc].color}"><span class="tag">${esc(C.discs[L.disc].name)} · ${INC[L.inc]||''}</span><h2>${esc(L.t)}</h2>${L.ed?`<p class="small muted" style="margin:0">Edital: ${esc(L.ed)}</p>`:''}${tracksOf(id).length>1?`<p class="small" style="margin:0"><b>Conta para:</b> ${tracksOf(id).map(x=>TRACKS[x].name).join(' · ')}</p>`:''}
  <button class="opt" data-act="lesson" data-id="${id}"><div><b>${dn?'Refazer a lição':'Começar a lição'}</b><span>${L.th.length} cards de teoria + ${L.q.length} questões + ${L.f.length} flashcards</span></div></button>
- <button class="opt" data-act="practice" data-id="${id}" ${dn||S.profile?.free?'':'disabled style="opacity:.5"'}><div><b>Responder questões deste assunto</b><span>${nq} questões só deste tópico, com comentário${dn?'':' · libera ao concluir a lição'}</span></div></button>
+ <button class="opt" data-act="practice" data-id="${id}" ${dn||S.profile?.free?'':'disabled style="opacity:.5"'}><div><b>Responder questões deste assunto</b><span>${nq} questões só deste tópico${nr?`, ${nr} delas de provas reais`:''}, com comentário${dn?'':' · libera ao concluir a lição'}</span></div></button>
+ ${nr?`<button class="opt" data-act="realprac" data-id="${id}" ${dn||S.profile?.free?'':'disabled style="opacity:.5"'}><div><b>Só questões de provas reais</b><span>${nr} ${nr===1?'questão':'questões'} de ${[...new Set(realQ(id).map(x=>REAL.src[x.q.src]?.ex))].join(', ')}, com gabarito oficial</span></div></button>`:''}
  <button class="opt" data-act="theory" data-id="${id}"><div><b>Rever só a teoria</b><span>Leitura rápida dos cards</span></div></button>
  <button class="btn ghost" data-act="closesheet">Fechar</button></div>`;
 }
@@ -2843,7 +2877,7 @@ function stationSheet(id){
 let R=null;const RUN=$('#run');
 function openRun(){RUN.dataset.t0=Date.now();RUN.hidden=false;document.body.style.overflow='hidden';$('#sheet').hidden=true}
 function closeRun(){logMin(Date.now()-(+RUN.dataset.t0||Date.now()));RUN.dataset.t0='';save();RUN.hidden=true;document.body.style.overflow='';if(R&&R.tick)clearInterval(R.tick);R=null;render()}
-const withOrd=x=>{if(!isCE(x.q))x.ord=shuffle(x.q.o.map((_,i)=>i));return x};
+const withOrd=x=>{if(!isCE(x.q))x.ord=x.q.real?x.q.o.map((_,i)=>i):shuffle(x.q.o.map((_,i)=>i));return x};
 function startLesson(id,theoryOnly){const L=C.lessons[id];
  const steps=[...L.th.map(h=>({k:'th',h,L})),...(theoryOnly?[]:L.q.map((q,i)=>withOrd({k:'q',q,L,id:qKey(id,'q',i)})))];
  R={type:theoryOnly?'theory':'lesson',L,steps,i:0,right:0,wrong:0,ans:null};openRun();step()}
@@ -2854,9 +2888,14 @@ function pracDisc(disc){const t=S.track,d=trackDiscs(t).find(x=>x.id===disc)||{l
  startPractice(shuffle(pool.slice(0,Math.max(10,Math.min(14,pool.length)))).slice(0,10),'Prática · '+C.discs[disc].name,{disc})}
 function header(prog,extra=''){return`<div class="rtop"><button class="x" data-act="close" aria-label="Sair">×</button><div class="bar"><i style="width:${prog}%"></i></div>${extra}</div>`}
 function qHTML(q,L,sel,ord){ord=ord||(q.o?q.o.map((_,i)=>i):null);
- const tag=`<span class="tag">${esc(C.discs[L.disc].name)} · ${esc(L.t)} · ${isCE(q)?'Certo ou errado':'Múltipla escolha'}</span>`;
- if(isCE(q))return tag+`<p class="q">${q.s}</p><div class="opts ce"><button class="op${sel===true?' sel':''}" data-o="c"><span class="k">C</span>Certo</button><button class="op${sel===false?' sel':''}" data-o="e"><span class="k">E</span>Errado</button></div>`;
- return tag+`<p class="q">${q.s}</p><div class="opts">${ord.map((i,p)=>`<button class="op${sel===i?' sel':''}" data-o="${i}"><span class="k">${'ABCDE'[p]}</span><span>${q.o[i]}</span></button>`).join('')}</div>`}
+ const P=q.real?REAL.src[q.src]:null,el=(R&&R.el&&R.el[R.i])||new Set();
+ const tag=P?`<span class="tag"><b class="realb">Prova real</b> ${esc(P.ex)} · ${esc(P.banca)} · ${esc(P.cargo)} · questão ${q.n}</span><span class="tag sub">${esc(C.discs[L.disc].name)} · ${esc(L.t)}</span>`:`<span class="tag">${esc(C.discs[L.disc].name)} · ${esc(L.t)} · ${isCE(q)?'Certo ou errado':'Múltipla escolha'}</span>`;
+ let pre='';if(q.ctx&&REAL.ctx[q.ctx]){const seen=R&&R.ctxSeen&&R.ctxSeen[q.ctx]!==undefined&&R.ctxSeen[q.ctx]!==R.i;if(R){R.ctxSeen=R.ctxSeen||{};if(R.ctxSeen[q.ctx]===undefined)R.ctxSeen[q.ctx]=R.i}
+  pre+=`<details class="ctxbox"${seen?'':' open'}><summary>Texto de apoio</summary>${REAL.ctx[q.ctx].map(p=>`<p>${p}</p>`).join('')}</details>`}
+ if(q.cmd)pre+=`<p class="cmd">${q.cmd}</p>`;
+ const lref=q.real&&/\(L\.\s?\d/.test(q.s)?'<p class="small muted" style="margin-top:-6px">As referências de linha (L.) remetem ao caderno original da prova.</p>':'';
+ if(isCE(q))return tag+pre+`<p class="q">${q.s}</p>${lref}<div class="opts ce"><button class="op${sel===true?' sel':''}" data-o="c"><span class="k">C</span>Certo</button><button class="op${sel===false?' sel':''}" data-o="e"><span class="k">E</span>Errado</button></div>`;
+ return tag+pre+`<p class="q">${q.s}</p>${lref}<div class="opts mc">${ord.map((i,p)=>`<button class="op${sel===i?' sel':''}${el.has(String(i))?' elim':''}" data-o="${i}"><span class="k">${'ABCDE'[p]}</span><span>${q.o[i]}</span></button>`).join('')}</div><p class="swhint">Arraste uma alternativa para o lado para riscá-la; arraste de novo (ou toque nela) para desfazer.</p>`}
 function step(){const s=R.steps[R.i],L=s.L,col=C.discs[L.disc].color;R.ans=null;R.locked=false;let body='';
  if(s.k==='th')body=`<span class="tag">${esc(C.discs[L.disc].name)} · ${esc(L.t)} · teoria ${R.steps.filter(x=>x.k==='th').indexOf(s)+1}/${L.th.length}</span><div class="card theory">${s.h}</div>`;
  else if(s.k==='f')body=`<span class="tag">Flashcard · ${esc(L.t)}</span><div class="flash"><div><b>${s.f[0]}</b><div class="back" id="bk" hidden>${s.f[1]}</div></div></div>`;
@@ -2865,6 +2904,17 @@ function step(){const s=R.steps[R.i],L=s.L,col=C.discs[L.disc].color;R.ans=null;
 function footIdle(s){if(s.k==='th')return`<span class="msg muted">Leia com calma.</span><button class="btn" data-act="next">Continuar</button>`;
  if(s.k==='f')return`<span class="msg muted">Tente lembrar antes de virar.</span><button class="btn" data-act="flip">Mostrar resposta</button>`;
  return`<span class="msg muted">Escolha uma resposta.</span><button class="btn" data-act="check" disabled>Verificar</button>`}
+/* arrastar alternativa para o lado = riscar (eliminar) */
+let SW=null;
+RUN.addEventListener('pointerdown',e=>{const b=e.target.closest('.opts.mc .op');if(!b||b.disabled)return;SW={b,x:e.clientX,y:e.clientY,dx:0,id:e.pointerId,moved:false}});
+RUN.addEventListener('pointermove',e=>{if(!SW||e.pointerId!==SW.id)return;const dx=e.clientX-SW.x,dy=e.clientY-SW.y;
+ if(!SW.moved){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){SW=null;return}if(Math.abs(dx)>10){SW.moved=true;try{SW.b.setPointerCapture(e.pointerId)}catch(_){}}}
+ if(SW&&SW.moved){SW.dx=dx;SW.b.style.transform=`translateX(${Math.max(-110,Math.min(110,dx))}px)`;SW.b.classList.toggle('swhot',Math.abs(dx)>60)}});
+const endSw=()=>{if(!SW)return;const s=SW;SW=null;s.b.style.transform='';s.b.classList.remove('swhot');if(s.moved){s.b.dataset.sw='1';setTimeout(()=>{delete s.b.dataset.sw},80);if(Math.abs(s.dx)>60)toggleElim(s.b)}};
+RUN.addEventListener('pointerup',endSw);RUN.addEventListener('pointercancel',endSw);
+function toggleElim(b){if(!R)return;const v=b.dataset.o;R.el=R.el||{};const set=R.el[R.i]||(R.el[R.i]=new Set());if(set.has(v))set.delete(v);else set.add(v);const on=set.has(v);b.classList.toggle('elim',on);
+ if(on&&b.classList.contains('sel')){b.classList.remove('sel');if(R.type==='sim'||R.type==='diag')R.a[R.i]=null;else{R.ans=null;const c=$('#ft [data-act=check]');if(c)c.disabled=true}}
+ if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}}
 function choose(v){const s=R.steps[R.i];if(s.k!=='q'||R.locked)return;R.ans=v;RUN.querySelectorAll('.op').forEach(b=>b.classList.toggle('sel',b.dataset.o===String(v===true?'c':v===false?'e':v)));$('#ft [data-act=check]').disabled=false}
 function check(){const s=R.steps[R.i],q=s.q;if(R.ans===null)return;R.locked=true;const ok=isCE(q)?R.ans===q.c:R.ans===q.a;
  const st=S.stats[s.id]||(S.stats[s.id]={c:0,w:0});ok?st.c++:st.w++;ok?R.right++:R.wrong++;logAns(s.L.disc,ok);
@@ -2881,7 +2931,7 @@ function finish(){let xp=0,html='',extraBtn='';
   award('primeira');if(R.wrong===0)award('perfeita');const n=Object.keys(S.done).length;let chest=false;if(first&&n%4===0){chest=true;S.chests++;xp+=30}
   addXP(xp);
   html=`<div class="done-art pop">${chest?chestSVG():starSVG()}<h1>${R.wrong===0?'Lição gabaritada!':'Estação concluída!'}</h1><p class="muted">${R.right} de ${tot} acertos · +${xp} XP${chest?' (inclui baú: +30)':''}</p><p class="small muted">${L.f.length} flashcards entraram na sua revisão${R.wrong?` e ${R.wrong} ${R.wrong===1?'questão errada volta':'questões erradas voltam'} para revisar`:''}.</p></div>
-  <div class="card" style="margin-top:20px;--c:${C.discs[L.disc].color}"><h3>Fixe agora: ${allQ(L.id).length} questões deste assunto</h3><p class="small muted">Só questões de "${esc(L.t)}", com comentário em cada uma.</p><button class="btn" data-act="practice" data-id="${L.id}">Responder questões do assunto</button></div>`}
+  <div class="card" style="margin-top:20px;--c:${C.discs[L.disc].color}"><h3>Fixe agora: ${allQ(L.id).length} questões deste assunto</h3><p class="small muted">Só questões de "${esc(L.t)}", com comentário em cada uma${realQ(L.id).length?` — ${realQ(L.id).length} de provas reais`:''}.</p><button class="btn" data-act="practice" data-id="${L.id}">Responder questões do assunto</button></div>`}
  else if(R.type==='theory'){html=`<div class="done-art pop">${starSVG()}<h1>Teoria revista</h1><p class="muted">Que tal testar agora?</p></div>`;extraBtn=`<button class="btn ghost" data-act="practice" data-id="${R.L.id}">Questões do assunto</button>`}
  else if(R.type==='practice'){xp=R.right*4;addXP(xp);mark('prat');html=`<div class="done-art pop">${starSVG()}<h1>${Math.round(R.right/R.steps.length*100)}% de acertos</h1><p class="muted">${R.right} certas · ${R.wrong} erradas · +${xp} XP</p><p class="small muted">As erradas entraram na revisão espaçada.</p></div>`;
   if(R.steps[0]&&R.steps.every(x=>x.L.id===R.steps[0].L.id))extraBtn=`<button class="btn ghost" data-act="practice" data-id="${R.steps[0].L.id}">Praticar de novo</button>`}
@@ -2892,6 +2942,10 @@ function startSim(){const t=S.track,T=TRACKS[t],ds=trackDiscs(t);const qs=[];con
  for(const d of ds){const pool=shuffle(d.lessons.flatMap(allQ).filter(x=>(T.style==='ce')===isCE(x.q)));const n=Math.max(1,Math.round(T.sim.n*(T.w[d.id]||.05)/wsum));qs.push(...pool.slice(0,n))}
  const fin=shuffle(qs).slice(0,T.sim.n).map(withOrd);R={type:'sim',t,qs:fin,i:0,a:fin.map(()=>null),end:Date.now()+T.sim.min*60000};openRun();
  R.tick=setInterval(()=>{if(!R)return;const ms=R.end-Date.now();if(ms<=0){finishSim();return}const el=$('#tmr');if(el)el.textContent=fmt(ms)},1000);simStep()}
+function startRealSim(src){const P=REAL.src[src];const qs=REAL.q.filter(r=>r.src===src).sort((a,b)=>a.n-b.n).map(r=>REAL.map[r.id]).filter(Boolean).map(x=>withOrd({...x}));if(!qs.length)return;
+ const ce=isCE(qs[0].q),min=Math.round(qs.length*(ce?1.5:3));
+ R={type:'sim',t:S.track,style:ce?'ce':'mc',label:`${P.ex} · ${P.banca} · ${P.cargo}`,qs,i:0,a:qs.map(()=>null),end:Date.now()+min*60000};openRun();
+ R.tick=setInterval(()=>{if(!R)return;const ms=R.end-Date.now();if(ms<=0){finishSim();return}const el=$('#tmr');if(el)el.textContent=fmt(ms)},1000);simStep()}
 const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+pad(s%60)};
 function simStep(){const s=R.qs[R.i],T=TRACKS[R.t]||{style:'mc'};
  RUN.innerHTML=header(R.a.filter(x=>x!==null).length/R.qs.length*100,R.end?`<span class="timer" id="tmr">${fmt(R.end-Date.now())}</span>`:'')+`<div class="rbody" style="--c:${C.discs[s.L.disc].color}"><p class="muted small">${R.type==='diag'?'Diagnóstico · ':''}Questão ${R.i+1} de ${R.qs.length}</p>${qHTML(s.q,s.L,R.a[R.i],s.ord)}
@@ -2901,10 +2955,10 @@ function simStep(){const s=R.qs[R.i],T=TRACKS[R.t]||{style:'mc'};
 function simChoose(v){R.a[R.i]=v;if(R.i<R.qs.length-1&&R.type==='diag')R.i++;simStep()}
 function finishSim(){if(R.type==='diag')return finishDiag();clearInterval(R.tick);R.tick=null;const T=TRACKS[R.t];let c=0,w=0;
  R.qs.forEach((s,i)=>{const a=R.a[i];if(a===null)return;const ok=isCE(s.q)?a===s.q.c:a===s.q.a;ok?c++:w++;const st=S.stats[s.id]||(S.stats[s.id]={c:0,w:0});ok?st.c++:st.w++;logAns(s.L.disc,ok);if(!ok)S.srs[s.id]={box:0,due:today()}});
- const n=R.qs.length,pct=T.style==='ce'?(c-w)/n*100:c/n*100;S.sims.push({track:R.t,date:today(),pct,c,w,n});if(S.sims.length>60)S.sims=S.sims.slice(-60);
+ const sty=R.style||T.style,n=R.qs.length,pct=sty==='ce'?(c-w)/n*100:c/n*100;S.sims.push({track:R.t,date:today(),pct,c,w,n,...(R.label?{label:R.label}:{})});if(S.sims.length>60)S.sims=S.sims.slice(-60);
  award('sim1');if(pct>=70)award('sim70');addXP(c*2);mark('sim');save();
  const byD={};R.qs.forEach((s,i)=>{const d=s.L.disc;byD[d]=byD[d]||{c:0,n:0};byD[d].n++;const a=R.a[i];if(a!==null&&(isCE(s.q)?a===s.q.c:a===s.q.a))byD[d].c++});
- RUN.innerHTML=header(100)+`<div class="rbody"><div class="done-art pop">${starSVG()}<h1>${Math.round(pct)}%${T.style==='ce'?' líquido':''}</h1><p class="muted">${c} certos · ${w} errados · ${n-c-w} em branco${T.style==='ce'?` · nota líquida ${c-w}`:''} · +${c*2} XP</p></div>
+ RUN.innerHTML=header(100)+`<div class="rbody"><div class="done-art pop">${starSVG()}${R.label?`<p class="small muted" style="margin:0">${esc(R.label)}</p>`:''}<h1>${Math.round(pct)}%${sty==='ce'?' líquido':''}</h1><p class="muted">${c} certos · ${w} errados · ${n-c-w} em branco${sty==='ce'?` · nota líquida ${c-w}`:''} · +${c*2} XP</p></div>
  <div class="card" style="margin-top:20px">${Object.entries(byD).map(([d,v])=>`<div class="drow" style="--c:${C.discs[d].color}"><span>${esc(C.discs[d].name)}</span><div class="bar"><i style="width:${v.c/v.n*100}%"></i></div><b>${v.c}/${v.n}</b></div>`).join('')}</div>
  <h2 style="margin:28px 0 6px">Correção comentada</h2>${R.qs.map((s,i)=>{const a=R.a[i],q=s.q,ok=a!==null&&(isCE(q)?a===q.c:a===q.a);const L5=v=>'ABCDE'[s.ord?s.ord.indexOf(v):v];
   return`<div class="rev"><p class="small" style="margin:0 0 6px;color:${a===null?'var(--mute)':ok?'var(--ok)':'var(--bad)'};font-weight:600">${i+1}. ${a===null?'Em branco':ok?'Acertou':'Errou'} · sua resposta: ${a===null?'–':isCE(q)?(a?'Certo':'Errado'):L5(a)} · gabarito: ${isCE(q)?(q.c?'Certo':'Errado'):L5(q.a)}</p><p style="margin:0 0 6px">${q.s}</p><p class="small muted" style="margin:0">${q.e}</p></div>`}).join('')}</div>
@@ -2987,12 +3041,14 @@ document.addEventListener('click',e=>{
  if(d.am){e.preventDefault();showAuth(d.am);return}
  if(d.trk){S.track=d.trk;JN=null;save();render();return}
  if(d.ttab){trilhaTab=d.ttab;JN=null;render();return}
- if('o' in d&&R){if(R.type==='sim'||R.type==='diag'){const s=R.qs[R.i];simChoose(isCE(s.q)?d.o==='c':+d.o)}else{const s=R.steps[R.i];if(s&&s.k==='q')choose(isCE(s.q)?d.o==='c':+d.o)}return}
+ if('o' in d&&R){if(b.dataset.sw)return;if(b.classList.contains('elim')){toggleElim(b);return}if(R.type==='sim'||R.type==='diag'){const s=R.qs[R.i];simChoose(isCE(s.q)?d.o==='c':+d.o)}else{const s=R.steps[R.i];if(s&&s.k==='q')choose(isCE(s.q)?d.o==='c':+d.o)}return}
  if(!a)return;
  if(a==='station'&&!b.disabled)stationSheet(d.id);
  else if(a==='lesson')startLesson(d.id);
  else if(a==='theory')startLesson(d.id,true);
  else if(a==='practice'){if(b.disabled)return;const L=C.lessons[d.id];startPractice(shuffle(allQ(d.id)),'Questões · '+L.t)}
+ else if(a==='realprac'){const L=C.lessons[d.id];startPractice(realQ(d.id).slice(),'Provas reais · '+L.t)}
+ else if(a==='realsim')startRealSim(d.src);
  else if(a==='closesheet')$('#sheet').hidden=true;
  else if(a==='review')startReview();
  else if(a==='pracdisc')pracDisc(d.disc);
@@ -3062,7 +3118,7 @@ function vDados(){
  if(delta!=null&&tc+tw>=10)insights.push([delta>=0?'var(--cA)':'var(--cE)',delta===0?`Sua taxa de acerto se manteve em relação aos ${DS.p} dias anteriores.`:`Sua taxa de acerto ${delta>0?'subiu':'caiu'} ${Math.abs(delta)} pontos em relação aos ${DS.p} dias anteriores.`]);
  insights.push(['var(--acc)',`Você estudou em <b>${studied} de ${DS.p} dias</b>${streak()?` e está numa ofensiva de ${streak()} dia(s)`:''}.`]);
  const wdC=[0,0,0,0,0,0,0];Object.entries(log).forEach(([d,L])=>wdC[dow(d)]+=L.c+L.w);
- const ce={c:0,w:0},mc={c:0,w:0};for(const id of scopeLessons())for(const x of allQ(id)){const s=S.stats[x.id];if(s){const o=isCE(x.q)?ce:mc;o.c+=s.c;o.w+=s.w}}
+ const ce={c:0,w:0},mc={c:0,w:0},rq={c:0,w:0},au={c:0,w:0};for(const id of scopeLessons())for(const x of allQ(id)){const s=S.stats[x.id];if(s){const o=isCE(x.q)?ce:mc;o.c+=s.c;o.w+=s.w;const o2=x.q.real?rq:au;o2.c+=s.c;o2.w+=s.w}}
  const boxes=[0,0,0,0,0,0,0];Object.entries(S.srs).forEach(([k,v])=>{if(getItem(k))boxes[Math.min(6,v.box||0)]++});
  const sims=S.sims.filter(s=>DS.scope==='all'||s.track===S.track);
  $('#main').innerHTML=`<h1>Desempenho</h1><p class="muted">Seus números de estudo: constância, acertos, erros e onde focar.</p>
@@ -3084,7 +3140,7 @@ function vDados(){
   <div class="chart"><h3>Simulados</h3><p class="sub">Nota de cada simulado ${DS.scope==='all'?'(todas as trilhas)':'de '+esc(TRACKS[S.track].name)}${S.track==='inss'?' · nota líquida':''}</p>${sims.length>=1?'<div class="fig" id="fSim"></div>':'<p class="muted small">Faça um simulado para começar a acompanhar.</p>'}</div>
   <div class="chart"><h3>Memória (revisão espaçada)</h3><p class="sub">Quantos itens estão em cada intervalo de revisão: mais à direita, mais consolidado</p><div class="fig" id="fBox"></div></div>
   <div class="chart"><h3>Dias da semana</h3><p class="sub">Total de questões respondidas por dia da semana</p><div class="fig" id="fWd"></div></div>
-  <div class="chart"><h3>Tipo de questão</h3><p class="sub">Taxa de acerto em certo/errado (Cebraspe) e em múltipla escolha</p><div class="hbars">${[['Certo/errado',ce],['Múltipla escolha',mc]].map(([n,o])=>{const t=o.c+o.w,a2=t?o.c/t:null;return`<div class="hb" data-tip="${n}: ${o.c} certas de ${t}"><span class="nm">${n}</span><div class="tr"><i style="width:${(a2||0)*100}%;background:var(--cA)"></i></div><b>${pct(a2)} <span class="muted small" style="font-weight:400">(${t})</span></b></div>`}).join('')}</div></div>
+  <div class="chart"><h3>Tipo de questão</h3><p class="sub">Taxa de acerto por formato e por origem (provas reais x questões do app)</p><div class="hbars">${[['Certo/errado',ce],['Múltipla escolha',mc],['Provas reais',rq],['Questões do app',au]].map(([n,o])=>{const t=o.c+o.w,a2=t?o.c/t:null;return`<div class="hb" data-tip="${n}: ${o.c} certas de ${t}"><span class="nm">${n}</span><div class="tr"><i style="width:${(a2||0)*100}%;background:var(--cA)"></i></div><b>${pct(a2)} <span class="muted small" style="font-weight:400">(${t})</span></b></div>`}).join('')}</div></div>
   ${S.essays.length?`<div class="chart"><h3>Redações</h3><p class="sub">Notas da autoavaliação (0 a 30)</p><div class="fig" id="fRed"></div></div>`:''}
  </div>`;
  drawHeat();drawDay(rows);drawWeek();if(sims.length)drawLine('#fSim',sims.map((s,i)=>({x:i,y:Math.max(0,s.pct),lab:`Simulado ${i+1} · ${fmtD(s.date)}: ${Math.round(s.pct)}% (${s.c} certas, ${s.w} erradas)`})),100,'%',70);
