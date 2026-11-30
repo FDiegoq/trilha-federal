@@ -226,6 +226,31 @@ input.in:focus,textarea.in:focus,select:focus{outline:3px solid color-mix(in srg
 .insight{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:10px 0;border-top:1px solid var(--line)}.insight:first-of-type{border-top:0}
 .insight i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--c)}
 @media(max-width:600px){.hb{grid-template-columns:minmax(0,1fr) auto}.hb .tr{grid-column:1/-1;order:3}}
+.jhero{grid-template-columns:minmax(0,1fr) auto}
+.path{max-width:640px;margin:0 auto;padding-bottom:40px;position:relative}
+.path::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:repeating-linear-gradient(var(--line) 0 10px,transparent 10px 20px);z-index:0}
+.dayhdr{position:sticky;top:12px;z-index:3;display:flex;justify-content:center;margin:30px 0 16px}
+.dayhdr span{display:flex;gap:8px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 16px;font:600 15px Outfit,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.dayhdr small{font:500 12px Inter,sans-serif;color:var(--mute)}
+.dayhdr.today span{background:var(--brand);color:#fff;border-color:var(--brand)}.dayhdr.today small{color:rgba(255,255,255,.85)}
+:root:not([data-theme=light]) .dayhdr.today span{color:light-dark(#fff,#0b1430)}
+.dayhdr.past span{opacity:.75}.dayhdr.exam span{background:var(--ink);color:var(--bg)}
+.node{position:relative;z-index:1;display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:14px;margin:16px auto;width:min(420px,100%);transform:translateX(calc(var(--x)*1%))}
+.bub{width:72px;height:72px;border-radius:50%;border:0;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000);transition:transform .12s}
+.bub:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.lab{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;gap:2px;min-height:56px;color:var(--ink)}
+.lab b{font:600 16px Outfit,sans-serif;line-height:1.2}.lab span{font-size:13px;color:var(--mute)}
+.lab em{font-style:normal;font-weight:600;font-size:13px;color:var(--brand)}
+.node.done .bub{opacity:.5}.node.done .lab b{color:var(--mute)}
+.node.locked .bub,.node.soon .bub{background:var(--soft);color:var(--mute);box-shadow:0 6px 0 var(--line)}
+.node.locked .lab,.node.soon .lab{opacity:.65}
+.node.cur .bub{outline:6px solid color-mix(in srgb,var(--c) 28%,transparent);animation:bob 1.6s ease-in-out infinite}
+.node.cur .lab{border-color:var(--c);border-width:2px}
+.node.finish .bub{background:var(--ink);color:var(--bg);box-shadow:0 6px 0 var(--mute)}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@media(max-width:900px){.dayhdr{top:70px}}
+@media(max-width:600px){.jhero{grid-template-columns:1fr}.node{width:calc(100% - 36px);transform:translateX(calc(var(--x)*.25%));grid-template-columns:60px minmax(0,1fr);gap:10px}.bub{width:60px;height:60px}}
+@media (prefers-reduced-motion:reduce){.node.cur .bub{animation:none}}
 </style></head><body>
 <section class="screen" id="auth" hidden><div class="authbox"><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1c3fae"/><path d="M7 24 L14 12 L21 19 L27 9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="12" r="3" fill="#ff7a1a"/><circle cx="21" cy="19" r="3" fill="#fff"/></svg>Trilha Federal</div><div class="card" id="authCard"></div><p class="small" style="text-align:center;color:var(--mute)">Estudo gamificado para CNU, INSS, UERN e TJRN</p></div></section>
 <section class="screen" id="onb" hidden><div class="onb"><div class="steps" id="onbSteps"></div><div class="card" id="onbCard"></div></div></section>
@@ -2671,28 +2696,66 @@ function render(){if(!ready)return;renderShell();const v=view();({trilha:vTrilha
 function enterApp(){ready=true;$("#boot")?.remove();$('#auth').hidden=true;$('#onb').hidden=true;$('#app').hidden=false;render()}
 
 /* ================= views ================= */
-let trilhaTab='mapa';
+let trilhaTab='jornada',JN=null,jnObs=null;
+const KIND_IC={
+ les:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>',
+ rev:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>',
+ prat:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>',
+ sim:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+ red:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+ flag:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
+ done:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ lock:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+function basePlan(){const P=S.profile||{};const ex=realTracks().map(t=>P.exam?.[t]).filter(Boolean).sort()[0]||addDays(today(),180);
+ const key=[ex,P.hours,(P.wdays||[]).join(),today()].join('|');if(basePlan.k!==key){basePlan.k=key;basePlan.v=genPlan('base',{exam:ex,hours:P.hours||2,wdays:P.wdays||[1,2,3,4,5,6],weak:weakDiscs('base')})}return basePlan.v}
+function journeyPlan(t){return t==='base'?basePlan():S.plans[t]||null}
+function journeyState(t){const p=journeyPlan(t);if(!p||!p.days.length)return null;
+ const seq=[];p.days.forEach((d,di)=>d.tasks.forEach((k,ki)=>{if(k.k==='les')seq.push(k.id)}));
+ const nextId=seq.find(id=>!S.done[id])||null,nextIdx=nextId?seq.indexOf(nextId):seq.length;
+ const pos={};seq.forEach((id,i)=>{if(!(id in pos))pos[id]=i});
+ const td=today();let start=p.days.findIndex(d=>d.d<=td&&d.tasks.some(k=>k.k==='les'&&!S.done[k.id]));if(start<0){start=p.days.findIndex(d=>d.d>=td);if(start<0)start=p.days.length-1}
+ const late=p.days.filter(d=>d.d<td).reduce((a,d)=>a+d.tasks.filter(k=>k.k==='les'&&!S.done[k.id]).length,0);
+ return{p,seq,nextId,nextIdx,pos,start,late}}
+const ZIG=[0,14,24,14,0,-14,-24,-14];
+function dayTitle(d){const td=today();if(d===td)return'Hoje';if(d===addDays(td,1))return'Amanhã';if(d===addDays(td,-1))return'Ontem';return WD[dow(d)][0].toUpperCase()+WD[dow(d)].slice(1)+' '+fmtD(d).slice(0,5)}
+function nodeHTML(k,d,J,n){const td=today(),free=S.profile?.free;let cls='',col=taskColor(k),act='',ic=KIND_IC[k.k],title=esc(taskLabel(k)),sub='';
+ if(k.k==='les'){const L=C.lessons[k.id],dn=!!S.done[k.id],i=J.pos[k.id];const locked=!dn&&!free&&i>J.nextIdx;cls=dn?'done':k.id===J.nextId?'cur':locked?'locked':'';
+  act=locked?'':`data-act="station" data-id="${k.id}"`;sub=`${esc(C.discs[L.disc].name)} · ${k.min} min${dn?` · ${Math.round(S.done[k.id].best*100)}%`:''}${L.inc==='alta'?' · mais cobrado':''}`;if(dn)ic=KIND_IC.done;else if(locked)ic=KIND_IC.lock}
+ else{const dn=taskDone(k,d),fut=d>td;cls=dn?'done':fut?'soon':'';act=fut?'':`data-act="task" data-k="${k.k}" data-id="${k.id||''}" data-disc="${k.disc||''}"`;
+  sub=(k.k==='rev'&&d===td?`${dueItems().length} para revisar hoje · `:k.k==='rev'?'flashcards e questões que vencerem · ':k.k==='sim'?(TRACKS[J.p.t]?.sim?.label||'')+' · ':'')+`${k.min} min`;if(dn)ic=KIND_IC.done}
+ const x=ZIG[n%ZIG.length];
+ return`<div class="node ${cls}" style="--c:${col};--x:${x}"><button class="bub" ${act} ${act?'':'disabled'} aria-label="${title}">${ic}</button><button class="lab" ${act} ${act?'':'disabled'}><b>${title}</b><span>${sub}</span>${k.k==='les'&&k.id===J.nextId?'<em>Começar</em>':''}</button></div>`}
+function pathChunk(J,from,to){let s='',n=from*3;const td=today();
+ for(let i=from;i<to&&i<J.p.days.length;i++){const d=J.p.days[i],left=daysBetween(td,J.p.exam);
+  s+=`<div class="dayhdr ${d.d===td?'today':d.d<td?'past':''}"><span>${dayTitle(d.d)}${d.d!==td?'':' · '+fmtD(d.d).slice(0,5)}<small>${d.tasks.reduce((a,k)=>a+k.min,0)} min</small></span></div>`;
+  d.tasks.forEach(k=>{s+=nodeHTML(k,d.d,J,n++)})}
+ if(to>=J.p.days.length)s+=`<div class="dayhdr exam"><span>${fmtD(J.p.exam)}</span></div><div class="node finish" style="--c:#111827;--x:0"><span class="bub">${KIND_IC.flag}</span><span class="lab"><b>Dia da prova</b><span>${esc(TRACKS[J.p.t]?.name||'')} · todo o edital visto até aqui</span></span></div>`;
+ return s}
+function mountJourney(){const el=$('#path');if(!el||!JN)return;if(jnObs)jnObs.disconnect();
+ el.innerHTML=(JN.from>0?`<div style="text-align:center;margin:6px 0 16px"><button class="btn ghost" data-act="jnprev">Ver dias anteriores</button></div>`:'')+pathChunk(JN.J,JN.from,JN.to)+(JN.to<JN.J.p.days.length?'<div id="jnmore" class="muted small" style="text-align:center;padding:24px">Carregando mais dias…</div>':'');
+ const m=$('#jnmore');if(m){jnObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){JN.to=Math.min(JN.J.p.days.length,JN.to+10);const y=scrollY;mountJourney();scrollTo(0,y)}},{rootMargin:'600px'});jnObs.observe(m)}}
 function vTrilha(){
- const t=S.track,T=TRACKS[t],ds=trackDiscs(t),due=dueItems().length;
- const tt=todayTasks(t);const nextL=(tt||[]).find(x=>x.k==='les'&&!S.done[x.id])?.id||ds.map(d=>({d,r:d.lessons.filter(l=>S.done[l]).length/d.lessons.length,n:d.lessons.find(l=>!S.done[l])})).filter(x=>x.n).sort((a,b)=>a.r-b.r)[0]?.n;
- const nx=nextL?C.lessons[nextL]:null,pct=Math.min(100,Math.round(xpToday()/S.goal*100));
+ const t=S.track,T=TRACKS[t],ds=trackDiscs(t),due=dueItems().length,J=journeyState(t);
+ const pct=Math.min(100,Math.round(xpToday()/S.goal*100));
  const total=ds.reduce((a,d)=>a+d.lessons.length,0),doneN=ds.reduce((a,d)=>a+d.lessons.filter(l=>S.done[l]).length,0);
- const route=tt?tt.map(x=>`<div class="stop ${taskDone(x,today())?'done':''}"><i style="--c:${taskColor(x)}"></i>${esc(taskLabel(x))} · ${x.min} min</div>`).join('')||'<div class="stop">Hoje não é dia de estudo no seu plano. Descanse ou adiante uma revisão.</div>':'<div class="stop">Monte seu cronograma na aba Plano para ver a rota de cada dia.</div>';
+ const nx=J?.nextId?C.lessons[J.nextId]:null,ex=J?.p.exam;
  $('#main').innerHTML=`
- <section class="card hero"><div>
-   <span class="muted small">${esc(T.name)} · ${doneN} de ${total} estações concluídas</span>
-   <h1>${nx?'Próxima estação: '+esc(nx.t):'Trilha completa!'}</h1>
-   <p class="muted" style="margin:0 0 16px">${nx?esc(C.discs[nx.disc].name)+' · '+(INC[nx.inc]||'')+' · teoria, questões comentadas e flashcards':'Agora é manter tudo vivo com revisões, prática e simulados.'}</p>
-   <div class="row">${nx?`<button class="btn light" data-act="lesson" data-id="${nx.id}">Começar lição</button>`:''}${due?`<button class="btn orange" data-act="review">Revisar ${due}</button>`:''}</div>
-   <div class="goal"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><span class="small">Meta de hoje: ${xpToday()} de ${S.goal} XP<br>Ofensiva: ${streak()} ${streak()===1?'dia':'dias'}</span></div>
-  </div><div class="route"><h3>Rota de hoje (do seu cronograma)</h3>${route}</div></section>
- <div class="sec"><div class="tabsel" style="margin:0"><button data-ttab="mapa" aria-pressed="${trilhaTab==='mapa'}">Mapa da trilha</button><button data-ttab="edital" aria-pressed="${trilhaTab==='edital'}">Edital verticalizado</button></div><span class="muted small">${trilhaTab==='mapa'?'Toque numa estação para estudar ou praticar':'Cada item do edital ligado às lições do app'}</span></div>
- ${trilhaTab==='mapa'?`<div class="lines">${ds.map(d=>{const c=d.lessons.filter(l=>S.done[l]).length,firstOpen=d.lessons.find(l=>!S.done[l]);
+ <section class="card hero jhero"><div>
+   <span class="muted small">${esc(T.name)} · ${doneN} de ${total} estações${ex?` · prova em ${fmtD(ex)} (faltam ${Math.max(0,daysBetween(today(),ex))} dias)`:''}</span>
+   <h1>${nx?esc(nx.t):J?'Edital completo!':'Monte seu caminho até a prova'}</h1>
+   <p class="muted" style="margin:0 0 16px">${nx?esc(C.discs[nx.disc].name)+' · a próxima estação do seu caminho':J?'Siga com revisões, prática e simulados até o dia da prova.':'Informe a data da prova e o tempo por dia; o app organiza todo o edital, dia a dia.'}</p>
+   <div class="row">${nx?`<button class="btn light" data-act="lesson" data-id="${nx.id}">Continuar de onde parei</button>`:J?'':'<a class="btn light" href="#plano">Montar meu caminho</a>'}${due?`<button class="btn orange" data-act="review">Revisar ${due}</button>`:''}</div>
+  </div><div class="goal" style="margin:0"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><span class="small">Meta de hoje: ${xpToday()} de ${S.goal} XP<br>Ofensiva: ${streak()} ${streak()===1?'dia':'dias'}</span></div></section>
+ <div class="sec"><div class="tabsel" style="margin:0"><button data-ttab="jornada" aria-pressed="${trilhaTab==='jornada'}">Caminho até a prova</button><button data-ttab="mapa" aria-pressed="${trilhaTab==='mapa'}">Por matéria</button><button data-ttab="edital" aria-pressed="${trilhaTab==='edital'}">Edital verticalizado</button></div><span class="muted small">${trilhaTab==='jornada'?'Um caminho só, na ordem certa: é só seguir':trilhaTab==='mapa'?'Consulte por disciplina':'Cada item do edital ligado às lições'}</span></div>
+ ${trilhaTab==='jornada'?(J?`${J.late?`<div class="warn">Você tem ${J.late} ${J.late===1?'lição atrasada':'lições atrasadas'}. Elas continuam no começo do caminho; se preferir, <button class="linkb" style="padding:0" data-act="replan">redistribua a partir de hoje</button>.</div>`:''}<div class="path" id="path"></div>`:`<div class="card"><p style="margin-top:0">Ainda não há cronograma para ${esc(T.name)}.</p><a class="btn" href="#plano">Montar cronograma</a></div>`)
+ :trilhaTab==='mapa'?`<div class="lines">${ds.map(d=>{const c=d.lessons.filter(l=>S.done[l]).length,firstOpen=d.lessons.find(l=>!S.done[l]);
   return`<article class="card ln" style="--c:${d.color}"><header><h3>${esc(d.name)}</h3><span class="muted small">${c}/${d.lessons.length}</span></header>
   <div class="bar" style="--c:${d.color};margin-bottom:8px"><i style="width:${c/d.lessons.length*100}%"></i></div>
-  ${d.lessons.map((id,i)=>{const L=C.lessons[id],dn=S.done[id],open=dn||i===0||S.done[d.lessons[i-1]]||S.profile?.free;
-   return`<button class="st ${dn?'done':''} ${id===firstOpen?'next':''}" ${open?'':'disabled'} data-act="station" data-id="${id}"><span class="nd">${ICON.check}</span><span class="t">${esc(L.t)}${S.track!=='base'&&tracksOf(id).length>1?` <span class="small muted" title="Conta para ${tracksOf(id).map(x=>TRACKS[x].name).join(', ')}">· comum</span>`:''}</span>${dn?`<span class="sc">${Math.round(dn.best*100)}%</span>`:open?`<span class="inc ${L.inc||'media'}">${INC[L.inc]||'cobrado'}</span>`:'<span class="sc">bloqueada</span>'}</button>`}).join('')}</article>`}).join('')}</div>`
+  ${d.lessons.map((id,i)=>{const L=C.lessons[id],dn=S.done[id];
+   return`<button class="st ${dn?'done':''} ${id===firstOpen?'next':''}" data-act="station" data-id="${id}"><span class="nd">${ICON.check}</span><span class="t">${esc(L.t)}${S.track!=='base'&&tracksOf(id).length>1?` <span class="small muted">· comum</span>`:''}</span>${dn?`<span class="sc">${Math.round(dn.best*100)}%</span>`:`<span class="inc ${L.inc||'media'}">${INC[L.inc]||'cobrado'}</span>`}</button>`}).join('')}</article>`}).join('')}</div>`
  :`<div class="grid2" style="grid-template-columns:1fr"><div class="card"><p class="small muted" style="margin-top:0">${esc(T.exam)}</p>${(t==='base'?trackDiscs('base').map(d=>[d.id,d.name,d.lessons.map(id=>['Conta para: '+tracksOf(id).map(x=>TRACKS[x].name).join(', '),[id]])]):EDITAL[t]).map(([d,name,items])=>`<h3 style="margin:18px 0 6px;color:${C.discs[d].color}">${esc(name)}</h3>${items.map(([txt,ids])=>{const all=ids.every(i=>S.done[i]);return`<div class="ed-item"><span>${all?'✓ ':''}${esc(txt)}</span><span class="inc ${C.lessons[ids[0]].inc||'media'}">${INC[C.lessons[ids[0]].inc]||''}</span><div class="ed-l">${ids.map(i=>`<button class="pill ${S.done[i]?'done':''}" style="--c:${C.discs[C.lessons[i].disc].color}" data-act="station" data-id="${i}"><i></i>${esc(C.lessons[i].t)}</button>`).join('')}</div></div>`}).join('')}`).join('')}</div></div>`}`;
+ if(trilhaTab==='jornada'&&J){const keep=JN&&JN.t===t?JN:null;JN={t,J,from:keep?Math.min(keep.from,J.start):Math.max(0,J.start),to:keep?Math.max(keep.to,J.start+10):J.start+10};mountJourney();
+  if(!keep){const cur=document.querySelector('.node.cur')||document.querySelector('.dayhdr.today');if(cur&&cur.getBoundingClientRect().top>innerHeight*.8)cur.scrollIntoView({block:'center'})}}
 }
 function vPlano(){
  if(S.track==='base'){$('#main').innerHTML=`<h1>Base comum</h1><p class="muted">O cronograma é feito por concurso. A Base comum reúne as lições que contam para mais de um deles: ao concluí-las aqui, elas aparecem como feitas em todas as trilhas.</p><div class="row">${realTracks().map(x=>`<button class="btn ghost" data-trk="${x}">Plano ${TRACKS[x].name}</button>`).join('')}</div>`;return}
@@ -2922,8 +2985,8 @@ function onTask(b){const k=b.dataset.k;if(k==='les')stationSheet(b.dataset.id);e
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset,a=d.act;
  if(d.am){e.preventDefault();showAuth(d.am);return}
- if(d.trk){S.track=d.trk;save();render();return}
- if(d.ttab){trilhaTab=d.ttab;render();return}
+ if(d.trk){S.track=d.trk;JN=null;save();render();return}
+ if(d.ttab){trilhaTab=d.ttab;JN=null;render();return}
  if('o' in d&&R){if(R.type==='sim'||R.type==='diag'){const s=R.qs[R.i];simChoose(isCE(s.q)?d.o==='c':+d.o)}else{const s=R.steps[R.i];if(s&&s.k==='q')choose(isCE(s.q)?d.o==='c':+d.o)}return}
  if(!a)return;
  if(a==='station'&&!b.disabled)stationSheet(d.id);
@@ -2940,7 +3003,8 @@ document.addEventListener('click',e=>{
  else if(a==='fg'){const s=R.steps[R.i];srsGrade(s.id,d.v==='1');d.v==='1'?R.right++:R.wrong++;next()}
  else if(a==='blank'){R.a[R.i]=null;if(R.type==='diag'&&R.i<R.qs.length-1)R.i++;simStep()}
  else if(a==='jump'){R.i=+d.j;simStep()}else if(a==='snext'){R.i++;simStep()}else if(a==='prev'){R.i--;simStep()}else if(a==='finish')finishSim();
- else if(a==='replan'){const p=S.plans[S.track];S.plans[S.track]=genPlan(S.track,{exam:p.exam,hours:p.hours,wdays:p.wdays,weak:p.weak});save();render()}
+ else if(a==='jnprev'){JN.from=Math.max(0,JN.from-7);mountJourney()}
+ else if(a==='replan'){if(S.track==='base'){basePlan.k='';render();return}const p=S.plans[S.track];S.plans[S.track]=genPlan(S.track,{exam:p.exam,hours:p.hours,wdays:p.wdays,weak:p.weak});save();render()}
  else if(a==='essay')openEssay(d.id);else if(a==='echeck')echeck();else if(a==='eeval')eeval();else if(a==='escore')escore(d.k,+d.v);else if(a==='esave')esave();else if(a==='etimer'){etimer();b.remove()}
  else if(a==='logout'){sb.auth.signOut()}
  else if(a==='reset')dialog('Zerar todo o progresso?','XP, ofensiva, lições, revisões, simulados, redações e cronogramas serão apagados neste aparelho e na nuvem. Seu perfil continua. Não dá para desfazer.','Zerar',()=>{const keep={profile:S.profile,email:S.email};S=Object.assign(blank(),keep);save();render()})
