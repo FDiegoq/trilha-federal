@@ -202,6 +202,7 @@ input.in:focus,textarea.in:focus,select:focus{outline:3px solid color-mix(in srg
 .sheet .opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);text-align:left;min-height:56px;width:100%}
 .sheet .opt b{display:block}.sheet .opt span{font-size:14px;color:var(--mute)}
 @media (max-width:900px){.redwrap{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(5,1fr)}}
+:root:not([data-theme=light]) .btn:not(.light):not(.orange):not(.ghost){color:light-dark(#fff,#0b1430)}
 </style></head><body>
 <section class="screen" id="auth" hidden><div class="authbox"><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1c3fae"/><path d="M7 24 L14 12 L21 19 L27 9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="12" r="3" fill="#ff7a1a"/><circle cx="21" cy="19" r="3" fill="#fff"/></svg>Trilha Federal</div><div class="card" id="authCard"></div><p class="small" style="text-align:center;color:var(--mute)">Estudo gamificado para CNU, INSS, UERN e TJRN</p></div></section>
 <section class="screen" id="onb" hidden><div class="onb"><div class="steps" id="onbSteps"></div><div class="card" id="onbCard"></div></div></section>
