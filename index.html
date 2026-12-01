@@ -3035,8 +3035,9 @@ function wrap(t,w,fs){fs=fs||FS;const max=Math.max(4,Math.floor(w/(fs*CW)));cons
   String(t).split('\n').forEach(par=>{let line='';par.split(' ').forEach(wd=>{if(!line)line=wd;else if((line+' '+wd).length<=max)line+=' '+wd;else{out.push(line);line=wd}});out.push(line)});return out}
 function txt(x,y,lines,o){o=o||{};const fs=o.fs||FS,lh=fs*1.25,a=o.a||'middle';const y0=y-(lines.length-1)*lh/2;
   return `<text x="${x}" y="${y0}" text-anchor="${a}" dominant-baseline="central" class="${o.c||'t'}" style="font-size:${fs}px${o.b?';font-weight:650':''}">${lines.map((l,i)=>`<tspan x="${x}" ${i?`dy="${lh}"`:''}>${e(l)}</tspan>`).join('')}</text>`}
-function boxH(label,sub,w,fs){const L=wrap(label,w-16,fs||FS),S=sub?wrap(sub,w-16,13):[];return{L,S,h:Math.max(40,L.length*(fs||FS)*1.25+S.length*16.5+18)}}
-function box(x,y,w,label,sub,k,o){o=o||{};const fs=o.fs||FS;const m=boxH(label,sub,w,fs);const h=o.h||m.h;
+function fitFs(label,w,fs){const lw=Math.max(...String(label).split(/\s+/).map(x=>x.length));return Math.min(fs,Math.max(10,(w-14)/(lw*CW)))}
+function boxH(label,sub,w,fs){fs=fitFs(label,w,fs||FS);const L=wrap(label,w-16,fs),S=sub?wrap(sub,w-16,13):[];return{L,S,h:Math.max(40,L.length*(fs||FS)*1.25+S.length*16.5+18)}}
+function box(x,y,w,label,sub,k,o){o=o||{};const fs=fitFs(label,w,o.fs||FS);const m=boxH(label,sub,w,fs);const h=o.h||m.h;
   let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx==null?10:o.rx}" class="${K(k)}"/>`;
   const tl=m.L.length*fs*1.25,sl=m.S.length*16.5,top=y+(h-tl-sl)/2;
   s+=txt(x+w/2,top+tl/2,m.L,{fs,b:o.bold!==false});
@@ -3109,10 +3110,10 @@ function table(head,rows,cap,o){o=o||{};const nc=head.length;const wts=o.w||head
 
 // Linha do tempo
 function timeline(ev,cap,o){o=o||{};let s='';const n=ev.length;
-  if(n<=5&&!o.v){const y=70,x0=30,x1=W-30;s+=`<line x1="${x0-16}" y1="${y}" x2="${x1+16}" y2="${y}" class="ar" marker-end="url(#ah)"/>`;
+  if(n<=5&&!o.v){let mx=1;const y=70,sp=(W-12)/n,x0=6+sp/2,x1=W-6-sp/2;s+=`<line x1="${x0-16}" y1="${y}" x2="${x1+16}" y2="${y}" class="ar" marker-end="url(#ah)"/>`;
     ev.forEach((v,i)=>{const x=x0+(x1-x0)*(n===1?.5:i/(n-1));const up=i%2===0;s+=`<circle cx="${x}" cy="${y}" r="7" class="${K(v[2]==null?((i%5)+1):v[2])}"/>`;
-      s+=txt(x,up?y-22:y+22,[v[0]],{fs:14,b:true});s+=txt(x,up?y-50:y+52,wrap(v[1],110,12.5),{fs:12.5,c:'tm'})});
-    return fig(s,140,cap)}
+      const lw=Math.min(2*sp-14,150),L=wrap(v[1],lw,12.5),xc=Math.max(lw/2+2,Math.min(W-lw/2-2,x));s+=txt(x,up?y-22:y+22,[v[0]],{fs:14,b:true});s+=txt(xc,up?y-36-L.length*7.8:y+38+L.length*7.8,L,{fs:12.5,c:'tm'});mx=Math.max(mx,L.length)});
+    return fig(`<g transform="translate(0,${mx*15.6-20})">${s}</g>`,140+2*(mx*15.6-20),cap)}
   let y=10;ev.forEach((v,i)=>{const L=wrap(v[1],W-150,13.5);const h=Math.max(30,L.length*16.9+12);
     s+=`<circle cx="104" cy="${y+h/2}" r="7" class="${K(v[2]==null?((i%5)+1):v[2])}"/>`+txt(92,y+h/2,wrap(v[0],84,14),{fs:14,b:true,a:'end'})+txt(120,y+h/2,L,{fs:13.5,a:'start'});
     if(i<n-1)s+=`<line x1="104" y1="${y+h/2+8}" x2="104" y2="${y+h+8}" class="ln"/>`;y+=h+8});
@@ -3163,12 +3164,12 @@ function hub(center,items,cap,o){o=o||{};const n=items.length,cx=W/2,cy=o.cy||15
   return fig(s,cy+ry+50,cap)}
 
 // Escala/régua horizontal: pontos [[rótulo,sub,k]]
-function scale(pts,cap,o){o=o||{};const n=pts.length,y=o.top?40:58,x0=26,x1=W-26;let s='';
+function scale(pts,cap,o){o=o||{};const n=pts.length,y=o.top?40:58,sp=(W-12)/n,x0=6+sp/2,x1=W-6-sp/2;let s='';
   s+=`<defs><linearGradient id="gsc" x1="0" x2="1"><stop offset="0" class="gs1"/><stop offset="1" class="gs2"/></linearGradient></defs>`;
   s+=`<rect x="${x0-14}" y="${y-6}" width="${x1-x0+28}" height="12" rx="6" fill="url(#gsc)"/>`;
-  if(o.l)s+=txt(x0-10,y-24,[o.l],{fs:12,c:'tm',a:'start'});if(o.r)s+=txt(x1+10,y-24,[o.r],{fs:12,c:'tm',a:'end'});
+  if(o.l)s+=txt(8,y-24,[o.l],{fs:12,c:'tm',a:'start'});if(o.r)s+=txt(W-8,y-24,[o.r],{fs:12,c:'tm',a:'end'});
   let maxY=y;pts.forEach((p,i)=>{p=N(p);const x=x0+(x1-x0)*(n===1?.5:i/(n-1));s+=`<circle cx="${x}" cy="${y}" r="9" class="${K(p[2]==null?1:p[2])}"/>`;
-    const L=wrap(p[0],(x1-x0)/n+14,13.5);s+=txt(x,y+30+(L.length-1)*8,L,{fs:13.5,b:true});const yy=y+38+L.length*17;if(p[1]){const S=wrap(p[1],(x1-x0)/n+10,12);s+=txt(x,yy+(S.length-1)*7.5,S,{fs:12,c:'tm'});maxY=Math.max(maxY,yy+S.length*15)}else maxY=Math.max(maxY,yy)});
+    const L=wrap(p[0],sp-8,13.5);s+=txt(x,y+30+(L.length-1)*8,L,{fs:13.5,b:true});const yy=y+38+L.length*17;if(p[1]){const S=wrap(p[1],sp-8,12);s+=txt(x,yy+(S.length-1)*7.5,S,{fs:12,c:'tm'});maxY=Math.max(maxY,yy+S.length*15)}else maxY=Math.max(maxY,yy)});
   return fig(s,maxY+6,cap)}
 
 // Matriz 2x2 com eixos
@@ -3403,7 +3404,7 @@ ${F.stack([['( ) Parênteses','',1],['^ Potência','',2],['* e / Multiplicação
 ${X.ex('<code>=2+3*2</code> → primeiro 3*2 = 6, depois 2+6 = <b>8</b>. Já <code>=(2+3)*2</code> = <b>10</b>. E <code>=2^3*2</code> = 8*2 = <b>16</b>.')}`,
 
 `<h4>Funções essenciais</h4>
-${F.table(['Função','O que faz','Exemplo'],[['SOMA','Soma valores','=SOMA(A1:A10)'],['MÉDIA','Média aritmética','=MÉDIA(B1:B5)'],['MÁXIMO / MÍNIMO','Maior / menor valor','=MÁXIMO(C:C)'],['CONT.NÚM','Conta células com números','=CONT.NÚM(A1:A9)'],['CONT.VALORES','Conta células não vazias','=CONT.VALORES(A1:A9)'],['CONT.SE','Conta as que atendem a um critério','=CONT.SE(B:B;"Aprovado")'],['SOMASE','Soma as que atendem a um critério','=SOMASE(A:A;"RN";C:C)'],['SE','Teste com duas saídas','=SE(B2>=7;"Aprovado";"Reprovado")']],'Os "SES" no plural (SOMASES, CONT.SES, MÉDIASE) aceitam vários critérios.',{w:[13,18,20]})}
+${F.table(['Função','O que faz','Exemplo'],[['SOMA','Soma valores','=SOMA(A1:A10)'],['MÉDIA','Média aritmética','=MÉDIA(B1:B5)'],['MÁXIMO / MÍNIMO','Maior / menor valor','=MÁXIMO(C:C)'],['CONT.NÚM','Conta células com números','=CONT.NÚM(A1:A9)'],['CONT.VALORES','Conta células não vazias','=CONT.VALORES(A1:A9)'],['CONT.SE','Conta as que atendem a um critério','=CONT.SE(B:B;"Aprovado")'],['SOMASE','Soma as que atendem a um critério','=SOMASE(A:A;"RN";C:C)'],['SE','Teste com duas saídas','=SE(B2>=7; "Sim"; "Não")']],'Os "SES" no plural (SOMASES, CONT.SES, MÉDIASE) aceitam vários critérios.',{w:[13,18,20]})}
 <p>Outras úteis: <b>ARRED</b>(valor;casas), <b>HOJE</b>() e <b>AGORA</b>(), <b>CONCAT</b>() ou o operador <b>&amp;</b> para juntar textos, e <b>E</b>()/<b>OU</b>() dentro do SE para combinar condições.</p>`,
 
 `<h4>PROCV: buscar um dado numa tabela</h4>
@@ -3609,7 +3610,7 @@ ${X.tip('As bancas perguntam "em que camada atua…": switch tradicional → <b>
 `<h4>OSI × TCP/IP</h4>
 <p>O modelo TCP/IP agrupa as camadas do OSI:</p>
 ${F.raw(`${(()=>{let s='';const osi=['Aplicação','Apresentação','Sessão','Transporte','Rede','Enlace','Física'];osi.forEach((t,i)=>{s+=`<rect x="20" y="${8+i*34}" width="190" height="30" rx="7" class="k0"/><text x="115" y="${23+i*34}" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">${t}</text>`});
-const tcp=[['Aplicação',0,3,1,'HTTP, DNS, SMTP, SSH'],['Transporte',3,1,2,'TCP, UDP'],['Internet',4,1,3,'IP, ICMP, ARP'],['Acesso à rede',5,2,4,'Ethernet, Wi-Fi']];
+const tcp=[['Aplicação',0,3,1,'HTTP, DNS, SSH'],['Transporte',3,1,2,'TCP, UDP'],['Internet',4,1,3,'IP, ICMP, ARP'],['Acesso à rede',5,2,4,'Ethernet, Wi-Fi']];
 tcp.forEach(t=>{const y=8+t[1]*34,h=t[2]*34-4;s+=`<rect x="250" y="${y}" width="140" height="${h}" rx="8" class="k${t[3]}"/><text x="320" y="${y+h/2}" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13.5px;font-weight:650">${t[0]}</text><text x="400" y="${y+h/2}" dominant-baseline="central" class="tm" style="font-size:12px">${t[4]}</text>`});
 s+=`<text x="115" y="252" text-anchor="middle" class="tm" style="font-size:12.5px;font-weight:650">OSI (7)</text><text x="320" y="252" text-anchor="middle" class="tm" style="font-size:12.5px;font-weight:650">TCP/IP (4)</text>`;return s})()}`,260,'As três camadas superiores do OSI viram a camada de Aplicação do TCP/IP; física e enlace viram Acesso à rede.')}`,
 
@@ -3670,7 +3671,7 @@ ${F.cols([['IPv4',3,['32 bits, 4 octetos decimais','Tem broadcast','Esgotado —
 ${F.raw(`<rect x="150" y="70" width="220" height="50" rx="10" class="k0"/><text x="260" y="95" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px;font-weight:650">Switch</text>
 <rect x="10" y="8" width="120" height="40" rx="10" class="k1"/><text x="70" y="28" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">VLAN 10 · Adm</text>
 <rect x="200" y="8" width="120" height="40" rx="10" class="k2"/><text x="260" y="28" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">VLAN 20 · Labs</text>
-<rect x="390" y="8" width="120" height="40" rx="10" class="k3"/><text x="450" y="28" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">VLAN 30 · Visitantes</text>
+<rect x="390" y="8" width="120" height="40" rx="10" class="k3"/><text x="450" y="28" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:12px">VLAN 30 · Visit.</text>
 <line x1="70" y1="50" x2="180" y2="70" class="ln"/><line x1="260" y1="50" x2="260" y2="70" class="ln"/><line x1="450" y1="50" x2="340" y2="70" class="ln"/>
 <rect x="150" y="150" width="220" height="40" rx="10" class="k4"/><text x="260" y="170" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13.5px;font-weight:650">Roteador / switch L3</text>
 <line x1="260" y1="122" x2="260" y2="148" class="ar" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="270" y="138" class="tm" style="font-size:12px">porta trunk (várias VLANs)</text>`,198,'Cada VLAN é um domínio de broadcast separado; para conversarem entre si, o tráfego passa por roteamento.')}
@@ -3888,7 +3889,7 @@ ${F.table(['p','q','p E q','p OU q','p → q','p ↔ q'],[['V','V','V','V','V','
 `<h4>Estruturas de dados</h4>
 <p>Como organizar os dados na memória muda o desempenho do programa:</p>
 ${F.raw(`<text x="80" y="16" text-anchor="middle" class="t" style="font-size:14px;font-weight:700">Pilha (LIFO)</text>${[3,2,1].map((n,i)=>`<rect x="30" y="${28+i*36}" width="100" height="32" rx="6" class="k${n}"/><text x="80" y="${44+i*36}" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">item ${n}</text>`).join('')}<path d="M150,60 q20,-34 -10,-46" class="ar" marker-end="url(#ah)"/><text x="160" y="40" class="tm" style="font-size:12px">push/pop</text><text x="160" y="56" class="tm" style="font-size:12px">pelo topo</text>
-<text x="370" y="16" text-anchor="middle" class="t" style="font-size:14px;font-weight:700">Fila (FIFO)</text>${[1,2,3].map((n,i)=>`<rect x="${260+i*76}" y="46" width="70" height="40" rx="6" class="k${n}"/><text x="${295+i*76}" y="66" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">item ${n}</text>`).join('')}<line x1="252" y1="66" x2="222" y2="66" class="ar" marker-end="url(#ah)"/><text x="230" y="104" class="tm" style="font-size:12px">sai o 1º</text><line x1="520" y1="66" x2="492" y2="66" class="ar" marker-end="url(#ah)"/><text x="470" y="104" class="tm" style="font-size:12px">entra no fim</text>`,148,'Pilha: o último a entrar é o primeiro a sair (como pratos). Fila: o primeiro a entrar é o primeiro a sair (como banco).')}
+<text x="370" y="16" text-anchor="middle" class="t" style="font-size:14px;font-weight:700">Fila (FIFO)</text>${[1,2,3].map((n,i)=>`<rect x="${260+i*76}" y="46" width="70" height="40" rx="6" class="k${n}"/><text x="${295+i*76}" y="66" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">item ${n}</text>`).join('')}<line x1="252" y1="66" x2="222" y2="66" class="ar" marker-end="url(#ah)"/><text x="230" y="104" class="tm" style="font-size:12px">sai o 1º</text><line x1="520" y1="66" x2="492" y2="66" class="ar" marker-end="url(#ah)"/><text x="440" y="104" class="tm" style="font-size:12px">entra no fim</text>`,148,'Pilha: o último a entrar é o primeiro a sair (como pratos). Fila: o primeiro a entrar é o primeiro a sair (como banco).')}
 ${X.ul(['<b>Vetor/array</b>: posições numeradas, acesso direto por índice O(1).','<b>Lista encadeada</b>: cada elemento aponta para o próximo; inserir é barato, acessar é sequencial.','<b>Árvore binária de busca</b>: à esquerda os menores, à direita os maiores.','<b>Tabela hash</b>: busca média O(1). <b>Grafo</b>: nós e arestas (rotas, redes).'])}`,
 
 `<h4>Eficiência: busca e ordenação</h4>
@@ -3938,12 +3939,12 @@ ${F.tree('Diagramas UML',[['Estruturais','a "foto" do sistema',2,['Classes','Obj
 <p>O <b>diagrama de sequência</b> mostra as mensagens trocadas entre objetos em <b>ordem temporal</b>; o de <b>comunicação</b> mostra as mesmas mensagens destacando os <b>vínculos</b> entre os objetos.</p>`,
 
 `<h4>Relacionamentos no diagrama de classes</h4>
-${F.raw(`${(()=>{let s='';const R=[['Associação','"usa" / "conhece"','',0],['Agregação','todo-parte fraco: a parte vive sem o todo','d',0],['Composição','todo-parte forte: a parte morre com o todo','d',1],['Generalização','herança ("é um")','t',0],['Realização','implementa uma interface','t',0,1],['Dependência','usa temporariamente','a',0,1]];
+${F.raw(`${(()=>{let s='';const R=[['Associação','"usa" / "conhece"','',0],['Agregação','parte vive sem o todo','d',0],['Composição','parte morre com o todo','d',1],['Generalização','herança ("é um")','t',0],['Realização','implementa uma interface','t',0,1],['Dependência','usa temporariamente','a',0,1]];
 R.forEach((r,i)=>{const y=14+i*36;s+=`<line x1="20" y1="${y+8}" x2="150" y2="${y+8}" class="ar" style="${r[4]?'stroke-dasharray:6 4':''}"/>`;
 if(r[2]==='d')s+=`<path d="M20,${y+8} l12,-7 l12,7 l-12,7z" class="${r[3]?'bar0':'k0'}" style="stroke:var(--mute);stroke-width:1.5"/>`;
 if(r[2]==='t')s+=`<path d="M150,${y+8} l-14,-8 v16z" class="k0" style="stroke:var(--mute);stroke-width:1.5"/>`;
 if(r[2]==='a')s+=`<path d="M138,${y+1} L150,${y+8} L138,${y+15}" class="ar"/>`;
-s+=`<text x="170" y="${y+8}" dominant-baseline="central" class="t" style="font-size:13.5px;font-weight:650">${r[0]}</text><text x="290" y="${y+8}" dominant-baseline="central" class="tm" style="font-size:12.5px">${r[1]}</text>`});return s})()}`,228,'Losango vazio = agregação; losango cheio = composição; triângulo vazio = herança; tracejado com triângulo = realização.')}
+s+=`<text x="170" y="${y+8}" dominant-baseline="central" class="t" style="font-size:13.5px;font-weight:650">${r[0]}</text><text x="290" y="${y+8}" dominant-baseline="central" class="tm" style="font-size:11.5px">${r[1]}</text>`});return s})()}`,228,'Losango vazio = agregação; losango cheio = composição; triângulo vazio = herança; tracejado com triângulo = realização.')}
 ${X.ex('<b>Composição</b>: Pedido e seus Itens (apagou o pedido, os itens somem). <b>Agregação</b>: Turma e Alunos (a turma acaba, os alunos continuam existindo).')}`,
 
 X.sum(['Classe = molde; objeto = instância. Pilares: abstração, encapsulamento, herança, polimorfismo.','Sobrescrita: subclasse, mesma assinatura. Sobrecarga: mesmo nome, parâmetros diferentes.','Abstrata não instancia; interface é contrato (realização). final em Java impede herança/sobrescrita/reatribuição.','Alta coesão e baixo acoplamento; SOLID.','Padrões GoF: criacionais, estruturais, comportamentais. MVC: Model, View, Controller.','UML estruturais × comportamentais; sequência e comunicação são de interação. Agregação ◇, composição ◆.'])
@@ -4151,7 +4152,7 @@ ${X.ul(['<b>Authorization</b>: envia as credenciais (ex.: <code>Bearer &lt;token
 ${X.ex('<code>GET /alunos</code> lista · <code>GET /alunos/10</code> detalha · <code>POST /alunos</code> cria · <code>PUT /alunos/10</code> substitui · <code>DELETE /alunos/10</code> remove.','Desenhando uma API')}`,
 
 `<h4>JSON e XML</h4>
-${F.cols([['JSON',1,['{"nome": "Ana", "notas": [8, 9], "ativo": true}','Objetos { }, arrays [ ]','string, number, boolean, null','Chaves SEMPRE entre aspas duplas']],['XML',3,['<aluno><nome>Ana</nome></aluno>','Tags de abertura e fechamento','Validado por DTD ou XSD','Usado no SOAP']]],'O JSON Schema descreve e valida a estrutura de um JSON (tipos, campos obrigatórios).',{vs:'×'})}`,
+${F.cols([['JSON',1,['{"nome": "Ana", "notas": [8, 9], "ativo": true}','Objetos { }, arrays [ ]','string, number, boolean, null','Chaves SEMPRE entre aspas duplas']],['XML',3,['<aluno> <nome>Ana</nome> </aluno>','Tags de abertura e fechamento','Validado por DTD ou XSD','Usado no SOAP']]],'O JSON Schema descreve e valida a estrutura de um JSON (tipos, campos obrigatórios).',{vs:'×'})}`,
 
 `<h4>HTML5 e CSS</h4>
 ${F.cols([['Block',2,['Ocupa a linha inteira','div, p, h1–h6, ul, section']],['Inline',3,['Fica dentro da linha','span, a, strong, img']]],'',{vs:'×'})}
@@ -4207,8 +4208,8 @@ ${F.cols([['Tipo 1 — bare metal',1,['Roda direto no hardware','VMware ESXi, Hy
 
 `<h4>Contêineres e Docker</h4>
 ${F.raw(`${(()=>{let s='';const mk=(x,title,layers)=>{let t=`<text x="${x+110}" y="16" text-anchor="middle" class="t" style="font-size:14px;font-weight:700">${title}</text>`;layers.forEach((l,i)=>{const y=26+i*34;const ws=l[2]||1;l[0].forEach((c,j)=>{const w=(220-(l[0].length-1)*6)/l[0].length;t+=`<rect x="${x+j*(w+6)}" y="${y}" width="${w}" height="28" rx="6" class="k${l[1]}"/><text x="${x+j*(w+6)+w/2}" y="${y+14}" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:11.5px">${c}</text>`})});return t};
-s+=mk(10,'Máquinas virtuais',[[['App A','App B','App C'],3],[['SO convidado','SO convidado','SO convidado'],6],[['Hipervisor'],4],[['Hardware'],0]]);
-s+=mk(290,'Contêineres',[[['App A','App B','App C'],3],[['Docker Engine'],2],[['SO do host (kernel compartilhado)'],1],[['Hardware'],0]]);return s})()}`,166,'Cada VM carrega um sistema operacional inteiro; contêineres compartilham o kernel do host — são muito mais leves.')}
+s+=mk(10,'Máquinas virtuais',[[['App A','App B','App C'],3],[['SO','SO','SO'],6],[['Hipervisor'],4],[['Hardware'],0]]);
+s+=mk(290,'Contêineres',[[['App A','App B','App C'],3],[['Docker Engine'],2],[['SO do host (kernel compartilhado)'],1],[['Hardware'],0]]);return s})()}`,166,'Cada VM carrega um sistema operacional (SO) convidado inteiro; contêineres compartilham o kernel do host — são muito mais leves.')}
 ${X.ul(['<b>Imagem</b>: modelo imutável, em camadas, descrito no <b>Dockerfile</b>. <b>Contêiner</b>: uma imagem em execução. <b>Registry</b>: onde as imagens ficam (Docker Hub).','Comandos: <code>docker build</code>, <code>run</code>, <code>ps</code>, <code>images</code>, <code>pull</code>, <code>exec</code>, <code>logs</code>.'])}`,
 
 `<h4>Docker Compose e Kubernetes</h4>
@@ -4400,7 +4401,7 @@ ${X.ul(['<b>Integração</b>: identificar, definir, combinar, unificar e coorden
 `<h4>Ferramentas do gerente de projeto</h4>
 ${X.ul(['<b>Termo de abertura</b>: autoriza formalmente o projeto e nomeia o gerente.','<b>EAP/WBS</b>: decompõe o escopo em pacotes de trabalho menores.','<b>Caminho crítico</b>: a sequência mais longa de atividades — folga zero; se uma atrasar, o projeto atrasa.','<b>Gráfico de Gantt</b>: barras no tempo.'])}
 ${F.raw(`<line x1="40" y1="110" x2="500" y2="110" class="ln"/>
-<path d="M40,104 C160,90 300,60 470,30" class="ar" style="stroke:light-dark(#3d63d8,#7f9cff)"/><text x="474" y="28" class="t" style="font-size:12.5px;font-weight:650">VP (planejado)</text>
+<path d="M40,104 C160,90 300,60 470,30" class="ar" style="stroke:light-dark(#3d63d8,#7f9cff)"/><text x="440" y="24" text-anchor="end" class="t" style="font-size:12.5px;font-weight:650">VP (planejado)</text>
 <path d="M40,104 C150,96 230,84 300,72" class="ar" style="stroke:light-dark(#1f8a4c,#5ad38e)"/><text x="306" y="70" class="t" style="font-size:12.5px;font-weight:650">VA (agregado)</text>
 <path d="M40,104 C150,90 230,64 300,46" class="ar" style="stroke:light-dark(#cf3d34,#ff7a70)"/><text x="306" y="44" class="t" style="font-size:12.5px;font-weight:650">CR (custo real)</text>
 <line x1="300" y1="20" x2="300" y2="112" class="ar ad"/><text x="300" y="128" text-anchor="middle" class="tm" style="font-size:12px">hoje</text>`,134,'Valor agregado: aqui o projeto gastou mais (CR > VA) e entregou menos que o planejado (VA < VP).')}
@@ -4500,7 +4501,7 @@ C.rw('s4',[
 `<h4>Para começar: parou de contribuir, perde tudo?</h4>
 <p>Não imediatamente. Quem para de contribuir continua protegido por um tempo, chamado <b>período de graça</b>. Durante ele, a pessoa mantém a <b>qualidade de segurado</b> — se ficar doente ou falecer, ela ou a família ainda têm direito aos benefícios.</p>
 ${F.raw(`<rect x="20" y="40" width="170" height="40" rx="8" class="k5"/><text x="105" y="60" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px;font-weight:650">contribuindo</text>
-<rect x="194" y="40" width="210" height="40" rx="8" class="k3"/><text x="299" y="60" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px;font-weight:650">período de graça — ainda protegido</text>
+<rect x="194" y="40" width="210" height="40" rx="8" class="k3"/><text x="299" y="60" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px;font-weight:650">período de graça: protegido</text>
 <rect x="408" y="40" width="96" height="40" rx="8" class="k6"/><text x="456" y="60" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:12.5px">perdeu</text>
 <text x="194" y="28" class="tm" style="font-size:12px">parou de contribuir</text><line x1="194" y1="32" x2="194" y2="90" class="ar ad"/>`,96,'A qualidade de segurado continua durante o período de graça.')}`,
 
@@ -5257,7 +5258,7 @@ C.rw('lp13',[
 `<h4>Para começar: quem está falando no texto?</h4>
 <p>Num artigo de jornal, além da voz do autor aparecem outras: especialistas citados, uma pesquisa, "críticos dizem que…". Isso se chama <b>polifonia</b>. As questões perguntam <b>quantas vozes</b> há e se elas <b>concordam ou divergem</b>.</p>
 ${F.raw(`<circle cx="260" cy="70" r="46" class="k1"/><text x="260" y="70" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px;font-weight:700">Autora</text>
-<rect x="20" y="20" width="150" height="44" rx="10" class="k3"/><text x="95" y="42" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">Hinton: "serão mais inteligentes"</text>
+<rect x="20" y="20" width="150" height="44" rx="10" class="k3"/><text x="95" y="36" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">Hinton</text><text x="95" y="54" text-anchor="middle" class="t" style="font-size:12px">"serão mais inteligentes"</text>
 <rect x="350" y="20" width="150" height="44" rx="10" class="k4"/><text x="425" y="42" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">Mitchell: "não serão"</text>
 <line x1="172" y1="44" x2="214" y2="60" class="ln"/><line x1="348" y1="44" x2="306" y2="60" class="ln"/><text x="260" y="136" text-anchor="middle" class="tm" style="font-size:12.5px">duas vozes citadas, em discordância</text>`,146,'Cada fonte citada é uma voz. Veja também como o autor se posiciona diante delas.')}`,
 
@@ -5453,7 +5454,7 @@ X.sum(['Somam-se expoentes na multiplicação, subtraem-se na divisão, multipli
 C.rw('m3',[
 `<h4>Para começar: a escada das unidades</h4>
 ${F.raw(`${(()=>{let s='';const u=['km','hm','dam','m','dm','cm','mm'];u.forEach((x,i)=>{const X0=10+i*72,Y=10+i*18;s+=`<rect x="${X0}" y="${Y}" width="66" height="34" rx="7" class="${x==='m'?'k3':'k1'}"/><text x="${X0+33}" y="${Y+17}" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px;font-weight:700">${x}</text>`});
-s+=`<text x="380" y="40" class="t" style="font-size:13px">descer um degrau: × 10</text><text x="380" y="60" class="t" style="font-size:13px">subir um degrau: ÷ 10</text><text x="30" y="160" class="tm" style="font-size:12.5px">Área (m²): cada degrau × 100 · Volume (m³): cada degrau × 1.000</text>`;return s})()}`,170,'2,5 km = 2.500 m (desceu 3 degraus: × 1.000).')}`,
+s+=`<text x="510" y="20" text-anchor="end" class="t" style="font-size:13px">descer: × 10</text><text x="510" y="40" text-anchor="end" class="t" style="font-size:13px">subir: ÷ 10</text><text x="30" y="160" class="tm" style="font-size:12.5px">Área (m²): cada degrau × 100 · Volume (m³): cada degrau × 1.000</text>`;return s})()}`,170,'2,5 km = 2.500 m (desceu 3 degraus: × 1.000).')}`,
 
 `<h4>Volume, capacidade e massa</h4>
 ${F.table(['Equivalência','Valor'],[['1 dm³','1 litro'],['1 m³','1.000 litros'],['1 cm³','1 mL'],['1 kg','1.000 g'],['1 tonelada','1.000 kg'],['1 hectare','10.000 m²']],'',{w:[14,14]})}
@@ -5858,6 +5859,585 @@ ${F.table(['Classe','Material que queima','Use','Nunca'],[['A','Sólidos: papel,
 ${X.tip('Acidente de <b>trajeto</b> (casa-trabalho) equipara-se a acidente de trabalho para fins previdenciários. Registra-se pela <b>CAT</b>.')}`,
 
 X.sum(['NR-1 PGR; NR-5 CIPA; NR-6 EPI; NR-7 PCMSO; NR-17 ergonomia; NR-23 incêndios.','EPI gratuito, com CA, uso obrigatório; EPC coletivo.','Mapa de riscos: verde físico, vermelho químico, marrom biológico, amarelo ergonômico, azul acidente.','Extintores: A sólidos (água), B líquidos, C elétricos (nunca água), D metais. Acidente de trajeto = de trabalho; CAT.'])
+]);
+
+// ===== Constitucional (co1–co4) e Legislação Educacional (IFRN) — teoria didática =====
+C.rw('co1',[
+`<h4>Para começar: que tipo de Constituição temos</h4>
+<p>As constituições são classificadas por várias características. A de 1988 é:</p>
+${F.table(['Critério','CF/88 é…','O que significa'],[['Forma','Escrita e codificada','Num documento único'],['Origem','Promulgada (democrática)','Feita por Assembleia Constituinte eleita'],['Estabilidade','RÍGIDA','Emenda exige 3/5, em 2 turnos, nas 2 Casas'],['Elaboração','Dogmática','Sistematiza ideias de um momento'],['Extensão','Analítica','Longa e detalhada'],['Conteúdo','Formal','Tudo o que está nela é constitucional']],'',{w:[12,16,22]})}
+${X.tip('O mais cobrado: a CF/88 é <b>rígida</b> (processo de alteração mais difícil que o de uma lei) e <b>promulgada</b> (não outorgada/imposta).')}`,
+
+`<h4>Fundamentos e objetivos</h4>
+${F.cols([['Fundamentos (art. 1º) — o que a República É',1,['SOberania','CIdadania','DIgnidade da pessoa humana','VAlores sociais do trabalho e da livre iniciativa','PLUralismo político']],['Objetivos (art. 3º) — o que QUER ALCANÇAR',3,['Construir sociedade livre, justa e solidária','Garantir o desenvolvimento nacional','Erradicar a pobreza e reduzir desigualdades','Promover o bem de todos, sem preconceitos']]],'Macete: SOCIDIVAPLU. Os objetivos começam sempre por verbos.',{vs:'×'})}
+${X.q('"Erradicar a pobreza e a marginalização" é…',['fundamento da República','objetivo fundamental','princípio das relações internacionais'],1,'Começa com verbo → objetivo (art. 3º).')}`,
+
+`<h4>Relações internacionais (art. 4º)</h4>
+${F.hub('Art. 4º',[['Independência nacional',''],['Prevalência dos direitos humanos',''],['Autodeterminação dos povos',''],['Não intervenção',''],['Igualdade entre os Estados',''],['Defesa da paz',''],['Solução pacífica dos conflitos',''],['Repúdio ao terrorismo e ao racismo',''],['Cooperação entre os povos',''],['Concessão de asilo político','']],'Princípios que regem o Brasil nas relações internacionais.',{cr:40,rx:200,ry:126,bw:112,cy:156})}`,
+
+X.sum(['CF/88: escrita, promulgada, rígida (3/5, 2 turnos, 2 Casas), dogmática, analítica, formal.','Fundamentos (SOCIDIVAPLU) × objetivos (verbos: construir, garantir, erradicar, promover).','Art. 4º: independência, direitos humanos, autodeterminação, não intervenção, igualdade, paz, solução pacífica, repúdio ao terrorismo e racismo, cooperação, asilo.'])
+]);
+
+C.rw('co2',[
+`<h4>Para começar: a federação brasileira</h4>
+${F.tree('Federação',[['União','',1,['Brasília é a Capital Federal','Territórios integram a União']],['Estados','',2,[]],['Distrito Federal','competências de Estado + Município',3,[]],['Municípios','',4,[]]],'Todos os entes são AUTÔNOMOS — não há hierarquia entre eles.',{rw:180})}
+${X.ul(['Vedado a todos os entes (art. 19): estabelecer ou subvencionar cultos religiosos; recusar fé aos documentos públicos; criar distinções entre brasileiros ou preferências entre si.'])}`,
+
+`<h4>Quem legisla sobre o quê</h4>
+${F.table(['Competência','Quem','Exemplos'],[['Privativa (art. 22) — legislativa','UNIÃO','Direito civil, penal, processual, eleitoral, do trabalho; trânsito; desapropriação'],['Concorrente (art. 24) — legislativa','União, Estados e DF (União faz normas gerais)','Tributário, financeiro, orçamento, educação, meio ambiente'],['Comum (art. 23) — administrativa','Todos os entes','Proteger o meio ambiente, cuidar da saúde'],['Municípios','—','Assuntos de interesse local; suplementar leis federais e estaduais']],'',{w:[16,16,24],left:true})}
+${X.ana('Para lembrar a privativa da União: <b>CAPACETE de PM</b> — Civil, Agrário, Penal, Aeronáutico, Comercial, Eleitoral, do Trabalho, Espacial, Processual, Marítimo.','Macete clássico')}`,
+
+X.sum(['Federação: União, Estados, DF e Municípios, autônomos. Brasília é a capital.','Art. 19: vedado subvencionar cultos, recusar fé a documentos, criar distinções.','Privativa da União (art. 22, CAPACETE de PM); concorrente (art. 24, normas gerais da União); comum (art. 23, administrativa); Municípios: interesse local.'])
+]);
+
+C.rw('co3',[
+`<h4>Para começar: a estrutura do Judiciário</h4>
+${F.tree('STF',[['STJ','justiça comum',1,['TRFs e juízes federais','TJs e juízes estaduais']],['TST','',2,['TRTs e juízes do Trabalho']],['TSE','',3,['TREs e juízes eleitorais']],['STM','',4,['Justiça Militar']]],'O CNJ também é órgão do Judiciário, mas não julga processos.',{rw:120})}`,
+
+`<h4>Garantias e vedações dos juízes</h4>
+${F.cols([['Garantias',5,['Vitaliciedade (no 1º grau, após 2 anos)','Inamovibilidade (salvo interesse público)','Irredutibilidade de subsídio']],['Vedações',6,['Outro cargo, salvo um de magistério','Atividade político-partidária','Receber custas','Advogar no juízo de onde saiu antes de 3 anos (quarentena)']]],'',{vs:'×'})}`,
+
+`<h4>Quinto constitucional, STF e CNJ</h4>
+${X.ul(['<b>Quinto constitucional</b>: 1/5 das vagas dos TRFs, TJs e TJDFT vem do MP e da advocacia, com mais de 10 anos de carreira.','<b>STF</b>: 11 Ministros, de 35 a 70 anos, nomeados pelo Presidente após aprovação por maioria absoluta do Senado.'])}
+${F.table(['CNJ','Regra'],[['Composição','15 membros'],['Mandato','2 anos, uma recondução'],['Presidência','Presidente do STF'],['Corregedor Nacional','Ministro do STJ'],['Função','Controle administrativo e financeiro do Judiciário e dos deveres dos juízes — SEM função jurisdicional']],'',{w:[14,30],left:true})}
+${X.q('O CNJ pode anular uma sentença judicial?',['Sim','Não: não tem função jurisdicional','Só do STJ'],1,'O CNJ faz controle administrativo e financeiro, não julga processos.')}`,
+
+X.sum(['Órgãos: STF, CNJ, STJ, TST, TSE, STM, TRFs, TJs, TRTs, TREs…','Garantias: vitaliciedade (2 anos no 1º grau), inamovibilidade, irredutibilidade. Quarentena de 3 anos.','Quinto: MP e advocacia com 10+ anos. STF: 11 Ministros, 35–70 anos, maioria absoluta do Senado.','CNJ: 15 membros, 2 anos, preside o Presidente do STF, sem função jurisdicional.'])
+]);
+
+C.rw('co4',[
+`<h4>Para começar: o juiz não age sozinho</h4>
+<p>Para a Justiça funcionar, a Constituição prevê instituições <b>essenciais</b> que provocam e equilibram o Judiciário: quem acusa e defende a sociedade, quem advoga e quem defende os mais pobres.</p>
+${F.hub('Funções essenciais',[['Ministério Público','defende a ordem jurídica e a sociedade',1],['Advocacia','indispensável à justiça',3],['Advocacia Pública','AGU e Procuradorias',2],['Defensoria Pública','defesa dos necessitados',5]],'',{cr:56,rx:180,ry:96,bw:150})}`,
+
+`<h4>Ministério Público</h4>
+${X.def('MP','Instituição permanente, essencial à função jurisdicional, que defende a <b>ordem jurídica</b>, o <b>regime democrático</b> e os <b>interesses sociais e individuais indisponíveis</b>.')}
+${F.cols([['Princípios',1,['Unidade','Indivisibilidade','Independência funcional']],['Funções',3,['Ação penal pública (privativamente)','Inquérito civil e ação civil pública','Controle externo da atividade policial','Requisitar diligências e inquérito']]],'')}
+<p>O <b>PGR</b> é nomeado pelo Presidente dentre integrantes da carreira, com mais de 35 anos, após aprovação do Senado, para mandato de <b>2 anos</b>, permitida a recondução.</p>`,
+
+`<h4>Advocacia e Defensoria</h4>
+${X.ul(['O advogado é indispensável à administração da justiça e inviolável por atos e manifestações no exercício da profissão, nos limites da lei.','<b>Defensoria Pública</b>: orientação jurídica, direitos humanos e defesa dos necessitados em todos os graus. Tem autonomia funcional e administrativa e os mesmos princípios do MP. Defensores não podem advogar fora das atribuições.'])}
+${X.q('Quem promove, privativamente, a ação penal pública?',['Defensoria Pública','Ministério Público','Polícia Civil'],1,'É função privativa do MP.')}`,
+
+X.sum(['MP: permanente; ordem jurídica, democracia, interesses indisponíveis; unidade, indivisibilidade, independência funcional.','MP: ação penal pública privativa, ação civil pública, controle externo da polícia. PGR: 35+, Senado aprova, 2 anos com recondução.','Advogado indispensável e inviolável. AGU e procuradorias.','Defensoria: necessitados; autonomia; mesmos princípios do MP.'])
+]);
+
+C.rw('le1',[
+`<h4>Para começar: a carreira que você vai ocupar</h4>
+<p>Quem passa no concurso de técnico-administrativo de um instituto federal entra no <b>PCCTAE</b> — o Plano de Carreira dos Cargos Técnico-Administrativos em Educação, criado pela <b>Lei 11.091/2005</b>. Entender a carreira ajuda na prova e na vida: é ela que define como você vai progredir e quanto vai ganhar.</p>
+${F.raw(`${(()=>{let s='';const lv=['A','B','C','D','E'];lv.forEach((l,i)=>{const x=20+i*98;const tgt=l==='D';s+=`<rect x="${x}" y="${150-(i+1)*24}" width="88" height="${(i+1)*24}" rx="8" class="${tgt?'k3':'k1'}"/><text x="${x+44}" y="${140-(i+1)*24+30}" text-anchor="middle" class="t" style="font-size:18px;font-weight:700">${l}</text>`});
+s+=`<text x="342" y="18" text-anchor="middle" class="t" style="font-size:12.5px;font-weight:650">Técnico em Educação</text><text x="440" y="30" text-anchor="middle" class="t" style="font-size:12.5px;font-weight:650">Analista</text>`;return s})()}`,158,'Cinco níveis de classificação (A a E), conforme escolaridade e complexidade. Dentro de cada nível há 4 níveis de capacitação (I a IV) e padrões de vencimento.')}
+${X.ex('A <b>Lei 15.141/2025</b> incluiu no PCCTAE os cargos de <b>Técnico em Educação (nível D)</b> e <b>Analista em Educação (nível E)</b>. O <b>Decreto 13.141/2026</b> regulamentou e criou a especialidade Governança de Dados e TI — o seu cargo-alvo.','O cargo do IFRN')}`,
+
+`<h4>Como se entra e como se cresce</h4>
+<p>O ingresso é por concurso, no <b>padrão inicial do 1º nível de capacitação</b> do nível do cargo. Depois, há dois "elevadores":</p>
+${F.cols([['Progressão por capacitação',1,['Sobe de nível de capacitação (I → II → III → IV)','Exige curso certificado compatível com o cargo','Interstício de 18 meses']],['Progressão por mérito',3,['Sobe para o padrão de vencimento seguinte','A cada 18 meses','Com resultado positivo na avaliação de desempenho']]],'',{vs:'+'})}
+${X.q('Mudar para o padrão de vencimento seguinte, a cada 18 meses, com avaliação positiva, é…',['progressão por capacitação','progressão por mérito','incentivo à qualificação'],1,'Mérito = padrão de vencimento + avaliação de desempenho.')}`,
+
+`<h4>Incentivo à qualificação</h4>
+<p>Quem tem escolaridade <b>maior que a exigida</b> pelo cargo ganha um percentual a mais. O valor é maior quando a formação tem relação <b>direta</b> com o ambiente de trabalho:</p>
+${F.table(['Formação','Relação direta','Relação indireta'],[['Graduação','25%','15%'],['Especialização','30%','20%'],['Mestrado','52%','35%'],['Doutorado','75%','50%']],'Percentuais sobre o padrão de vencimento (referência após a Lei 12.772/2012).',{w:[14,12,12]})}
+<p>A Lei 15.141/2025 também criou o <b>RSC-PCCTAE</b> (Reconhecimento de Saberes e Competências). Confira sempre o edital: ele define escolaridade, atribuições e conteúdo.</p>`,
+
+X.sum(['PCCTAE (Lei 11.091/2005): 5 níveis de classificação (A–E) × 4 níveis de capacitação (I–IV).','Lei 15.141/2025: Técnico em Educação (D) e Analista em Educação (E); RSC-PCCTAE. Decreto 13.141/2026 regulamenta.','Ingresso: concurso, padrão inicial do 1º nível de capacitação.','Capacitação: curso + 18 meses (muda nível I–IV). Mérito: 18 meses + avaliação (muda padrão).','Incentivo à qualificação: maior se relação direta (mestrado 52% × 35%).'])
+]);
+
+C.rw('le2',[
+`<h4>Para começar: uma lei curta e literal</h4>
+<p>A <b>Lei 8.027/1990</b> traz normas de conduta dos servidores civis da União, autarquias e fundações. A banca cobra a <b>letra da lei</b>, principalmente qual falta leva a qual punição.</p>
+${F.hub('Deveres (art. 2º)',[['Zelo e dedicação',''],['Lealdade à instituição',''],['Cumprir ordens (exceto as manifestamente ilegais)',''],['Atender com presteza',''],['Guardar sigilo',''],['Assiduidade e pontualidade',''],['Urbanidade',''],['Representar contra ilegalidade','']],'',{cr:52,rx:194,ry:118,bw:128,cy:152})}
+${X.tip('Ordem <b>manifestamente ilegal</b> não se cumpre — o dever é representar contra ela.')}`,
+
+`<h4>Advertência/suspensão × demissão</h4>
+${F.cols([['Advertência ou suspensão (art. 4º)',3,['Ausentar-se sem autorização','Retirar documento sem anuência','Opor resistência ao andamento de processo','Manifestação de apreço/desapreço no recinto','Referir-se de modo depreciativo às autoridades','Manter sob chefia imediata cônjuge, companheiro ou parente até 2º grau']],['Demissão a bem do serviço público (art. 5º)',6,['Valer-se do cargo para proveito pessoal','Receber propina ou vantagem','Usar pessoal ou recursos da repartição em atividades particulares','Praticar usura','Aceitar emprego de Estado estrangeiro sem licença']]],'',{vs:'×'})}
+${X.ana('"<b>Atrapalhar</b>" (resistência, ausência, nepotismo na chefia) → advertência ou suspensão. "<b>Se aproveitar</b>" (propina, proveito, recursos públicos para si) → demissão.','Para memorizar')}
+${X.q('Usar o carro oficial para viagem particular, pela Lei 8.027, leva a…',['advertência','suspensão','demissão'],2,'Uso de recursos da repartição em atividade particular → demissão.')}`,
+
+X.sum(['Deveres: zelo, lealdade, cumprir ordens (não as manifestamente ilegais), presteza, sigilo, assiduidade, urbanidade, representar contra ilegalidade.','Advertência/suspensão: ausência, resistência a processo, depreciar autoridade, parente na chefia imediata.','Demissão: proveito pessoal, propina, recursos públicos em fins particulares, usura, emprego estrangeiro sem licença.'])
+]);
+
+C.rw('le3',[
+`<h4>Para começar: a "Constituição" da educação</h4>
+<p>A <b>LDB (Lei 9.394/1996)</b> organiza toda a educação brasileira, da creche à pós-graduação. A educação é dever da <b>família e do Estado</b>, inspirada nos princípios de liberdade e nos ideais de solidariedade humana.</p>
+${F.stack([['Educação superior','graduação e pós',4],['Ensino médio','mínimo de 3 anos',3],['Ensino fundamental','9 anos, a partir dos 6',2],['Educação infantil','creche (0–3) e pré-escola (4–5)',1]],'Níveis e etapas. As três de baixo formam a educação básica.',{side:['superior','básica','básica','básica']})}`,
+
+`<h4>Educação obrigatória</h4>
+${F.raw(`${(()=>{let s='';for(let a=0;a<=18;a++){const x=20+a*26;const ob=a>=4&&a<=17;s+=`<rect x="${x}" y="30" width="22" height="34" rx="4" class="${ob?'k3':'k0'}"/><text x="${x+11}" y="80" text-anchor="middle" class="tm" style="font-size:11px">${a}</text>`}
+s+=`<text x="${20+4*26}" y="20" class="t" style="font-size:12.5px;font-weight:650">dos 4 aos 17 anos: obrigatória e gratuita</text>`;return s})()}`,92,'Os pais devem matricular as crianças a partir dos 4 anos (art. 6º).')}
+${X.ul(['Educação infantil gratuita até os 5 anos; obrigatória e gratuita também para quem não estudou na idade própria.','Carga horária mínima: <b>800 horas</b> anuais em <b>200 dias</b> letivos (com ampliação prevista para o médio).'])}
+${X.q('A partir de que idade os pais devem matricular a criança na educação básica?',['3 anos','4 anos','6 anos'],1,'Art. 6º da LDB: a partir dos 4 anos.')}`,
+
+`<h4>Princípios do ensino (art. 3º)</h4>
+${F.hub('Princípios',[['Igualdade de acesso e permanência',''],['Liberdade de aprender e ensinar',''],['Pluralismo de ideias',''],['Gratuidade do ensino público',''],['Gestão democrática do ensino público',''],['Garantia de padrão de qualidade',''],['Valorização do profissional',''],['Diversidade étnico-racial','']],'Seleção dos princípios mais cobrados.',{cr:46,rx:196,ry:120,bw:126,cy:152})}`,
+
+`<h4>Os sistemas de ensino</h4>
+${F.table(['Sistema','Inclui'],[['Federal','Instituições mantidas pela União (IFs, universidades federais), IES PRIVADAS, órgãos federais'],['Estadual / DF','Instituições do Estado/DF, IES mantidas pelo PODER PÚBLICO MUNICIPAL, escolas privadas de fundamental e médio'],['Municipal','Instituições municipais de infantil, fundamental e médio; creches e pré-escolas privadas']],'',{w:[10,34],left:true})}
+${X.tip('Duas pegadinhas: <b>faculdade privada</b> pertence ao sistema <b>federal</b>; <b>faculdade municipal</b> pertence ao sistema <b>estadual</b>.')}
+<p>Modalidades: EJA, educação profissional e tecnológica, especial, a distância, do campo, indígena, quilombola e bilíngue de surdos.</p>`,
+
+X.sum(['LDB 9.394/96: educação é dever da família e do Estado.','Básica: infantil (creche 0–3, pré 4–5), fundamental (9 anos), médio (3+ anos); superior.','Obrigatória e gratuita dos 4 aos 17; matrícula a partir dos 4. 800 h em 200 dias.','Princípios: igualdade, liberdade, pluralismo, gratuidade, gestão democrática, qualidade, valorização.','Sistemas: IES privada → federal; IES municipal → estadual.'])
+]);
+
+C.rw('le4',[
+`<h4>Para começar: o coração dos institutos federais</h4>
+<p>A <b>educação profissional e tecnológica</b> (arts. 39 a 42 da LDB) é a razão de ser dos IFs. Ela se integra aos níveis e modalidades de ensino e às dimensões do trabalho, da ciência e da tecnologia.</p>
+${F.tree('Educação profissional e tecnológica',[['Formação inicial e continuada','qualificação profissional',1,[]],['Técnica de nível médio','',2,['Integrada','Concomitante','Subsequente']],['Tecnológica de graduação e pós','',3,[]]],'',{rw:280})}`,
+
+`<h4>As três formas do curso técnico</h4>
+${F.table(['Forma','Para quem','Matrícula'],[['Integrada','Concluiu o fundamental','ÚNICA, na mesma instituição (técnico + médio juntos)'],['Concomitante','Está cursando o médio','DISTINTAS (médio num lugar, técnico em outro ou no mesmo)'],['Subsequente','Já concluiu o médio','Só o técnico']],'',{w:[12,16,24]})}
+${X.ex('No IFRN, quem entra no "técnico integrado" depois do 9º ano faz ensino médio e técnico juntos, com uma matrícula só. Quem já terminou o médio faz o "subsequente".','No dia a dia do IFRN')}`,
+
+`<h4>Quanto se investe em educação</h4>
+${F.bars([['União',18,1],['Estados, DF e Municípios',25,3]],'Mínimo da receita de impostos aplicado em manutenção e desenvolvimento do ensino (MDE) — CF, art. 212.',{unit:'%'})}
+${F.cols([['É despesa de MDE (art. 70)',5,['Remuneração e aperfeiçoamento do pessoal','Instalações e equipamentos','Pesquisas para aprimorar o ensino','Bolsas a alunos de escolas públicas e privadas','Material didático e transporte escolar']],['NÃO é MDE (art. 71)',6,['Pesquisa não vinculada ao ensino','Subvenção a entidades assistenciais, desportivas ou culturais','Formação de quadros para a administração','Alimentação e assistência médica','Obras de infraestrutura, mesmo que beneficiem escolas']]],'',{vs:'×'})}
+${X.q('A merenda escolar é despesa de manutenção e desenvolvimento do ensino?',['Sim','Não: programas de alimentação estão excluídos pelo art. 71','Só no ensino médio'],1,'A alimentação é financiada por outras fontes.')}`,
+
+X.sum(['EPT: formação inicial e continuada; técnica de nível médio; tecnológica de graduação e pós.','Técnico: integrado (matrícula única), concomitante (matrículas distintas), subsequente (após o médio).','MDE: União 18%; Estados, DF e Municípios 25%.','É MDE: pessoal, instalações, bolsas, material, transporte. Não é: alimentação, assistência médica, obras de infraestrutura, subvenções.'])
+]);
+
+C.rw('le5',[
+`<h4>Para começar: o que é um instituto federal</h4>
+<p>A <b>Lei 11.892/2008</b> criou a <b>Rede Federal de Educação Profissional, Científica e Tecnológica</b>, vinculada ao MEC. O IFRN nasceu do antigo CEFET-RN.</p>
+${F.hub('Rede Federal',[['Institutos Federais','',1],['UTFPR','',2],['CEFET-RJ e CEFET-MG','',3],['Escolas técnicas das universidades federais','',4],['Colégio Pedro II','',5]],'',{cr:52,rx:182,ry:96,bw:150})}
+${X.def('Natureza dos IFs','<b>Autarquias</b>, com autonomia administrativa, patrimonial, financeira, didático-pedagógica e disciplinar. São instituições <b>pluricurriculares e multicampi</b>, de educação superior, básica e profissional. Para cursos superiores, equiparam-se às <b>universidades federais</b>.')}`,
+
+`<h4>As metas de vagas</h4>
+${F.donut([['Técnico de nível médio (mínimo)',50,3],['Licenciaturas e formação de professores (mínimo)',20,1],['Demais cursos',30,0]],'Distribuição mínima de vagas (art. 8º).',{unit:'%',center:'Vagas do IF'})}
+${X.q('Qual percentual mínimo de vagas do IF vai para a educação técnica de nível médio?',['20%','30%','50%'],2,'50% técnico (prioritariamente integrado) e 20% licenciaturas.')}`,
+
+`<h4>Como um IF é governado</h4>
+${F.raw(`<rect x="20" y="10" width="230" height="64" rx="12" class="k1"/><text x="135" y="34" text-anchor="middle" class="t" style="font-size:14px;font-weight:700">Conselho Superior</text><text x="135" y="56" text-anchor="middle" class="tm" style="font-size:12px">consultivo E deliberativo</text>
+<rect x="270" y="10" width="230" height="64" rx="12" class="k2"/><text x="385" y="34" text-anchor="middle" class="t" style="font-size:14px;font-weight:700">Colégio de Dirigentes</text><text x="385" y="56" text-anchor="middle" class="tm" style="font-size:12px">só consultivo</text>
+<rect x="130" y="104" width="260" height="64" rx="12" class="k3"/><text x="260" y="128" text-anchor="middle" class="t" style="font-size:14px;font-weight:700">Reitoria (executiva)</text><text x="260" y="150" text-anchor="middle" class="tm" style="font-size:12px">1 Reitor + 5 Pró-Reitores</text>
+<rect x="130" y="198" width="260" height="44" rx="12" class="k0"/><text x="260" y="220" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">Diretores-gerais dos campi</text>
+<line x1="135" y1="76" x2="200" y2="102" class="ln"/><line x1="385" y1="76" x2="320" y2="102" class="ln"/><line x1="260" y1="170" x2="260" y2="196" class="ln"/>`,250,'Órgãos superiores e a Reitoria.')}
+${F.table(['Cargo','Nomeação e mandato'],[['Reitor','Pelo Presidente da República; 4 anos, uma recondução; após consulta à comunidade (1/3 docentes, 1/3 técnicos, 1/3 estudantes)'],['Diretor-geral de campus','Pelo Reitor; 4 anos, uma recondução; após consulta']],'',{w:[12,32],left:true})}`,
+
+X.sum(['Lei 11.892/2008: Rede Federal (IFs, UTFPR, CEFETs RJ e MG, escolas técnicas das federais, Pedro II).','IFs: autarquias pluricurriculares e multicampi; equiparados às universidades federais nos cursos superiores.','Mínimo de 50% das vagas para técnico de nível médio e 20% para licenciaturas.','Conselho Superior (consultivo e deliberativo) × Colégio de Dirigentes (consultivo). Reitoria: 1 Reitor + 5 Pró-Reitores.','Reitor: Presidente nomeia; 4 anos, 1 recondução; consulta com peso 1/3 por segmento.'])
+]);
+
+C.rw('le6',[
+`<h4>Para começar: seus dados, suas regras</h4>
+<p>Um instituto federal guarda CPF, endereço, notas, laudos médicos e fotos de milhares de pessoas. A <b>LGPD (Lei 13.709/2018)</b> define como esses dados podem ser usados e quais direitos cada pessoa tem sobre eles.</p>
+${F.cols([['Dado pessoal',1,['Identifica ou pode identificar uma pessoa natural','Nome, CPF, e-mail, matrícula']],['Dado sensível',6,['Origem racial/étnica, religião, opinião política','Filiação a sindicato ou organização','Saúde, vida sexual','Dado genético ou biométrico']],['Anonimizado',5,['Não permite identificar por meios razoáveis','Não é dado pessoal']]],'')}`,
+
+`<h4>Os personagens da LGPD</h4>
+${F.seq(['Titular','Controlador','Operador'],[[0,1,'fornece os dados (ex.: aluno se matricula)'],[1,2,'contrata o processamento (ex.: empresa de TI)'],[2,1,'trata conforme as instruções'],[0,1,'exerce direitos pelo Encarregado (DPO)',1]],'Controlador decide; operador executa em nome dele; encarregado é o canal de comunicação com titulares e ANPD.')}
+${X.q('A empresa contratada pelo IF que hospeda o sistema acadêmico e trata dados conforme as instruções do IF é a…',['controladora','operadora','encarregada'],1,'Ela trata os dados em nome do controlador (o IF).')}`,
+
+`<h4>Princípios e bases legais</h4>
+${X.ul(['<b>Princípios</b> (art. 6º): boa-fé + finalidade, adequação, necessidade, livre acesso, qualidade dos dados, <b>transparência</b> (informações claras, precisas e facilmente acessíveis sobre o tratamento), segurança, prevenção, não discriminação, responsabilização e prestação de contas.'])}
+${F.hub('Bases legais (art. 7º)',[['Consentimento',''],['Obrigação legal',''],['Políticas públicas',''],['Estudos por órgão de pesquisa',''],['Execução de contrato',''],['Processo judicial',''],['Proteção da vida',''],['Tutela da saúde',''],['Legítimo interesse',''],['Proteção do crédito','']],'O consentimento é só UMA das dez bases. O poder público trata dados principalmente para executar políticas públicas e cumprir obrigações legais.',{cr:52,rx:200,ry:124,bw:112,cy:154})}`,
+
+`<h4>Direitos do titular e sanções</h4>
+${X.ul(['Direitos (art. 18): confirmação, acesso, correção, anonimização/bloqueio/eliminação do desnecessário, portabilidade, eliminação dos dados tratados com consentimento, informação sobre compartilhamento, revogação do consentimento.','<b>Crianças</b>: consentimento específico e em destaque de pelo menos <b>um dos pais</b> ou responsável.','Poder público: trata dados para sua finalidade pública e deve indicar encarregado. Incidentes relevantes são comunicados à ANPD e ao titular.'])}
+${X.tip('Sanções da ANPD: advertência, multa de até 2% do faturamento (limitada a R$ 50 milhões por infração), publicização, bloqueio, eliminação… As <b>multas não se aplicam a órgãos e entidades públicas</b>.')}`,
+
+X.sum(['Dado pessoal × sensível (raça, religião, política, sindicato, saúde, vida sexual, genético, biométrico) × anonimizado (não é pessoal).','Controlador decide; operador executa; encarregado é o canal; ANPD fiscaliza.','Transparência = informação clara, precisa e acessível. 10 bases legais; consentimento é só uma.','Crianças: consentimento de pelo menos um dos pais. Órgãos públicos não recebem multa.'])
+]);
+
+// ===== TJRN / UERN: Civil, Processo Civil, Penal, Processo Penal, Legislação do RN, RN — teoria didática =====
+C.rw('c1',[
+`<h4>Para começar: a lei sobre as leis</h4>
+<p>A <b>LINDB</b> (Lei de Introdução às Normas do Direito Brasileiro) não trata de um assunto específico: ela diz <b>como todas as leis funcionam</b> — quando entram em vigor, quando deixam de valer e como o juiz as aplica.</p>
+${F.raw(`<line x1="20" y1="60" x2="500" y2="60" class="ln"/><circle cx="40" cy="60" r="8" class="k1"/><text x="40" y="38" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">publicação</text>
+<rect x="50" y="48" width="260" height="24" rx="8" class="k3"/><text x="180" y="60" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:12.5px;font-weight:650">vacatio legis: 45 dias</text>
+<circle cx="320" cy="60" r="8" class="k5"/><text x="320" y="38" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">entra em vigor</text>
+<text x="260" y="100" text-anchor="middle" class="tm" style="font-size:12.5px">no exterior: 3 meses · salvo disposição em contrário</text>`,110,'Se a lei for republicada para correção antes de entrar em vigor, o prazo recomeça.')}`,
+
+`<h4>Quando uma lei revoga outra</h4>
+${F.cols([['A lei posterior revoga a anterior quando…',1,['Declara expressamente','É incompatível com ela','Regula inteiramente a matéria']],['Repristinação',6,['A lei revogada NÃO volta a valer só porque a revogadora perdeu a vigência','Salvo disposição expressa']]],'',{vs:'·'})}
+${X.ex('A Lei B revogou a Lei A. Depois, a Lei C revogou a Lei B. A Lei A volta? <b>Não</b>, a menos que a Lei C diga isso expressamente.')}`,
+
+`<h4>Aplicando a lei</h4>
+${X.ul(['Ninguém se escusa de cumprir a lei alegando que não a conhece.','Na omissão da lei, o juiz decide pela <b>analogia</b>, pelos <b>costumes</b> e pelos <b>princípios gerais de direito</b>.','Na aplicação, atende aos fins sociais e às exigências do bem comum.','A lei nova tem efeito imediato e geral, respeitados o <b>ato jurídico perfeito</b>, o <b>direito adquirido</b> e a <b>coisa julgada</b>.','No espaço: a lei do país de <b>domicílio</b> da pessoa regula o começo e o fim da personalidade, o nome, a capacidade e os direitos de família.'])}
+${X.q('A lei omissa: o juiz pode deixar de julgar?',['Sim','Não: usa analogia, costumes e princípios gerais','Só com autorização do tribunal'],1,'O juiz não pode se recusar a decidir.')}`,
+
+X.sum(['Vacatio legis: 45 dias no país; 3 meses no exterior; republicação reinicia.','Revogação: expressa, incompatibilidade ou regulação integral. Sem repristinação automática.','Omissão: analogia, costumes, princípios gerais. Respeito a ato jurídico perfeito, direito adquirido, coisa julgada.','Domicílio rege personalidade, nome, capacidade e família.'])
+]);
+
+C.rw('c2',[
+`<h4>Para começar: quando começa a "pessoa" para o Direito</h4>
+${X.def('Personalidade civil','Começa do <b>nascimento com vida</b>, mas a lei põe a salvo, desde a concepção, os direitos do <b>nascituro</b>.')}
+${F.raw(`${(()=>{let s='';const seg=[['0','16','Absolutamente incapaz',6],['16','18','Relativamente incapaz',3],['18','','Plenamente capaz',5]];const xs=[20,250,380,500];seg.forEach((g,i)=>{s+=`<rect x="${xs[i]}" y="30" width="${xs[i+1]-xs[i]-4}" height="40" rx="8" class="k${g[3]}"/><text x="${(xs[i]+xs[i+1])/2}" y="50" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:11.5px;font-weight:650">${g[2]}</text><text x="${xs[i]}" y="88" class="tm" style="font-size:12px">${g[0]} anos</text>`});return s})()}`,96,'Hoje, só os menores de 16 anos são absolutamente incapazes.')}`,
+
+`<h4>Os relativamente incapazes</h4>
+${F.cols([['Relativamente incapazes',3,['Maiores de 16 e menores de 18','Ébrios habituais e viciados em tóxico','Quem não pode exprimir sua vontade (causa transitória ou permanente)','Pródigos']],['Atenção',5,['A deficiência, por si só, NÃO afeta a capacidade (Lei 13.146/15)']]],'',{vs:'·'})}`,
+
+`<h4>Emancipação</h4>
+<p>A menoridade cessa aos 18 anos, mas pode cessar antes:</p>
+${F.table(['Forma','Requisito'],[['Concessão dos pais','Instrumento público, sem homologação judicial, menor com 16 anos'],['Sentença','Se for tutelado'],['Casamento',''],['Emprego público efetivo',''],['Colação de grau em curso superior',''],['Estabelecimento ou emprego com economia própria','16 anos']],'',{w:[20,24],left:true})}`,
+
+`<h4>Direitos da personalidade</h4>
+${F.hub('Personalidade',[['Nome',''],['Imagem',''],['Honra',''],['Corpo',''],['Privacidade','']],'Em regra intransmissíveis e irrenunciáveis; o exercício não sofre limitação voluntária.',{cr:48,rx:170,ry:88,bw:110})}
+<p>A morte extingue a personalidade e pode ser <b>presumida</b>, com ou sem declaração de ausência.</p>`,
+
+X.sum(['Personalidade: nascimento com vida; nascituro tem direitos resguardados.','Absolutamente incapazes: só menores de 16. Relativamente: 16–18, ébrios e viciados, quem não exprime vontade, pródigos. Deficiência não afeta capacidade.','Emancipação: pais (16 anos, instrumento público), sentença, casamento, emprego público efetivo, colação de grau, economia própria.','Direitos da personalidade: intransmissíveis, irrenunciáveis. Morte presumida.'])
+]);
+
+C.rw('c3',[
+`<h4>Para começar: "pessoas" que não são gente</h4>
+${F.tree('Pessoas jurídicas',[['Direito público interno','',1,['União, Estados, DF, Territórios, Municípios','Autarquias e associações públicas']],['Direito privado','',3,['Associações','Sociedades','Fundações','Organizações religiosas','Partidos políticos']]],'',{rw:200})}
+${X.tip('A existência legal da pessoa jurídica de direito privado começa com a <b>inscrição do ato constitutivo</b> no registro competente.')}`,
+
+`<h4>Associação × fundação</h4>
+${F.cols([['Associação',1,['União de PESSOAS','Fins não econômicos','Não há direitos e obrigações recíprocos entre os associados']],['Fundação',3,['Conjunto de BENS com finalidade','Criada por escritura pública ou testamento','Fins determinados: assistência, cultura, educação, saúde, pesquisa…','Fiscalizada pelo Ministério Público']]],'',{vs:'×'})}`,
+
+`<h4>Desconsideração da personalidade jurídica</h4>
+${F.raw(`<rect x="20" y="30" width="180" height="70" rx="12" class="k1"/><text x="110" y="58" text-anchor="middle" class="t" style="font-size:14px;font-weight:700">Empresa</text><text x="110" y="80" text-anchor="middle" class="tm" style="font-size:12px">patrimônio próprio</text>
+<rect x="320" y="30" width="180" height="70" rx="12" class="k3"/><text x="410" y="58" text-anchor="middle" class="t" style="font-size:14px;font-weight:700">Sócios</text><text x="410" y="80" text-anchor="middle" class="tm" style="font-size:12px">patrimônio pessoal</text>
+<line x1="200" y1="65" x2="318" y2="65" class="ar" marker-end="url(#ah)"/><text x="260" y="54" text-anchor="middle" class="t" style="font-size:12px;font-weight:650">abuso</text>`,110,'Com abuso — desvio de finalidade ou confusão patrimonial —, o juiz estende as obrigações aos sócios ou administradores beneficiados (art. 50).')}`,
+
+X.sum(['Público interno: entes federativos e autarquias. Privado: associações, sociedades, fundações, organizações religiosas, partidos.','PJ privada existe com a inscrição do ato constitutivo.','Associação = pessoas, sem fins econômicos. Fundação = bens + finalidade; escritura ou testamento; fiscalizada pelo MP.','Desconsideração (art. 50): desvio de finalidade ou confusão patrimonial.'])
+]);
+
+C.rw('c4',[
+`<h4>Para começar: classificando as coisas</h4>
+${F.cols([['Imóveis',1,['O solo e o que se incorpora a ele','Por lei: direitos reais sobre imóveis e direito à sucessão aberta']],['Móveis',3,['Movem-se sozinhos (semoventes: animais)','Ou são removidos sem dano']]],'',{vs:'×'})}
+${F.table(['Classificação','Exemplo'],[['Fungível (substituível) × infungível','Dinheiro, grãos × quadro original'],['Consumível','O uso destrói (alimento)'],['Divisível × indivisível',''],['Singular × coletivo','Coletivo: rebanho, biblioteca (universalidade de fato)']],'',{w:[22,22],left:true})}`,
+
+`<h4>Acessórios: frutos, produtos e benfeitorias</h4>
+${F.cols([['Frutos',5,['Renovam-se','Aluguel, colheita']],['Produtos',3,['Não se renovam','Minério']]],'',{vs:'×'})}
+${F.scale([['Necessárias','conservam o bem (consertar o telhado)',6],['Úteis','aumentam ou facilitam o uso (garagem)',3],['Voluptuárias','mero deleite (piscina decorativa)',2]],'Benfeitorias.')}`,
+
+`<h4>Bens públicos</h4>
+${F.table(['Tipo','Exemplo','Pode vender?'],[['De uso comum do povo','Rios, praças, ruas','Não, enquanto afetado'],['De uso especial','Prédios de repartições','Não, enquanto afetado'],['Dominicais','Patrimônio disponível (terreno sem uso)','Sim, observada a lei']],'Todos os bens públicos são impenhoráveis e não estão sujeitos a usucapião.',{w:[14,18,14]})}
+${X.q('Um prédio onde funciona um posto do INSS é bem público…',['de uso comum','de uso especial','dominical'],1,'Serve a um serviço da Administração: uso especial.')}`,
+
+X.sum(['Imóveis (solo e incorporações; direitos reais sobre imóveis; sucessão aberta) × móveis (semoventes, removíveis).','Fungível × infungível; consumível; divisível; singular × coletivo.','Frutos renovam; produtos não. Benfeitorias necessárias, úteis, voluptuárias.','Bens públicos: uso comum, especial (inalienáveis afetados), dominicais (alienáveis). Impenhoráveis e não usucapíveis.'])
+]);
+
+C.rw('c5',[
+`<h4>Para começar: o que faz um contrato valer</h4>
+${F.hub('Validade (art. 104)',[['Agente capaz',''],['Objeto lícito, possível, determinado ou determinável',''],['Forma prescrita ou não proibida em lei','']],'',{cr:56,rx:170,ry:84,bw:170})}`,
+
+`<h4>Os defeitos do negócio jurídico</h4>
+${F.table(['Defeito','O que é'],[['Erro','Falsa percepção da realidade'],['Dolo','Indução maliciosa ao erro'],['Coação','Ameaça'],['Estado de perigo','Necessidade de salvar-se de grave dano, conhecida da outra parte'],['Lesão','Premente necessidade ou inexperiência + prestação desproporcional'],['Fraude contra credores','Esvaziar o patrimônio para não pagar']],'Tornam o negócio ANULÁVEL (prazo decadencial de 4 anos).',{w:[14,30],left:true})}
+${F.cols([['Nulo',6,['Ex.: simulação','Não pode ser confirmado','Não convalesce com o tempo']],['Anulável',3,['Ex.: erro, dolo, coação','Pode ser confirmado pelas partes']]],'',{vs:'×'})}`,
+
+`<h4>Ato ilícito e abuso de direito</h4>
+${X.def('Ato ilícito (art. 186)','Ação ou omissão voluntária, negligência ou imprudência que viola direito e causa dano a outrem, <b>ainda que exclusivamente moral</b>.')}
+${X.def('Abuso de direito (art. 187)','Exercer um direito excedendo manifestamente os limites do seu fim econômico ou social, da boa-fé ou dos bons costumes.')}
+<p>Não são ilícitos: legítima defesa, exercício regular de direito e remoção de perigo iminente.</p>`,
+
+X.sum(['Validade: agente capaz, objeto lícito/possível/determinável, forma legal.','Anuláveis (4 anos): erro, dolo, coação, estado de perigo, lesão, fraude contra credores.','Simulação = nulo; nulo não se confirma nem convalesce; anulável pode ser confirmado.','Ilícito (186): dano, ainda que só moral. Abuso de direito (187). Excludentes: legítima defesa, exercício regular, perigo iminente.'])
+]);
+
+C.rw('c6',[
+`<h4>Para começar: prescrição × decadência</h4>
+${F.cols([['Prescrição',3,['Extingue a PRETENSÃO','O poder de exigir em juízo','Ex.: cobrar uma dívida']],['Decadência',6,['Extingue o próprio DIREITO','Direitos potestativos','Ex.: anular um negócio']]],'',{vs:'×'})}
+${F.bars([['Prazo geral',10,1],['Cobrança de dívida líquida em instrumento',5,3],['Reparação civil',3,6]],'Prazos de prescrição, em anos.',{unit:' anos'})}`,
+
+`<h4>Regras da prescrição</h4>
+${X.ul(['<b>Não corre</b> contra os absolutamente incapazes, entre cônjuges na constância do casamento, nem entre ascendentes e descendentes durante o poder familiar.','A <b>interrupção</b> só pode ocorrer <b>uma vez</b> (ex.: despacho do juiz que ordena a citação).','Prazos prescricionais <b>não</b> podem ser alterados por acordo das partes.'])}
+${X.tip('A decadência <b>legal</b> deve ser reconhecida <b>de ofício</b> pelo juiz, e renunciar a ela é nulo. Em regra, à decadência não se aplicam as causas que impedem, suspendem ou interrompem a prescrição (salvo contra absolutamente incapazes).')}`,
+
+X.sum(['Prescrição = pretensão; decadência = direito potestativo.','Geral 10 anos; reparação civil 3; dívida líquida em instrumento 5.','Não corre: absolutamente incapazes, cônjuges, pais e filhos no poder familiar. Interrompe uma vez. Prazos inalteráveis por acordo.','Decadência legal: de ofício; renúncia nula.'])
+]);
+
+C.rw('p1',[
+`<h4>Para começar: o processo como um caminho com regras</h4>
+<p>O processo civil é o caminho pelo qual alguém leva um conflito ao juiz. O <b>CPC/2015</b> abre com princípios que valem para todo o percurso:</p>
+${F.hub('Princípios do CPC',[['Inércia + impulso oficial','começa pela parte, segue pelo juiz'],['Contraditório e não surpresa','art. 10'],['Cooperação',''],['Boa-fé',''],['Duração razoável',''],['Primazia do mérito',''],['Publicidade e fundamentação','']],'',{cr:52,rx:192,ry:112,bw:134})}
+${X.ex('O juiz percebe uma prescrição que ninguém alegou. Antes de decidir com base nela, precisa ouvir as partes: é a <b>vedação à decisão surpresa</b>.')}`,
+
+`<h4>Ação e jurisdição</h4>
+${X.ul(['Para postular em juízo, é preciso <b>interesse</b> e <b>legitimidade</b> (art. 17).','A jurisdição é <b>inerte</b> (precisa ser provocada), <b>substitutiva</b> (o juiz decide no lugar das partes) e <b>definitiva</b> (coisa julgada).'])}`,
+
+`<h4>Competência absoluta × relativa</h4>
+${F.cols([['Absoluta',6,['Matéria, pessoa, função','Alegável a qualquer tempo','Reconhecida de ofício','Não se prorroga']],['Relativa',3,['Valor e território','Deve ser alegada na contestação','Se não alegada, prorroga-se','Admite foro de eleição']]],'',{vs:'×'})}
+${X.ul(['Direito pessoal e direito real sobre móveis: foro do <b>domicílio do réu</b>.','Direito real sobre imóveis: foro da <b>situação da coisa</b>.'])}`,
+
+X.sum(['Inércia e impulso oficial; contraditório e não surpresa (art. 10); cooperação; boa-fé; duração razoável; primazia do mérito.','Interesse e legitimidade. Jurisdição inerte, substitutiva, definitiva.','Absoluta (matéria, pessoa, função): qualquer tempo, de ofício, não prorroga. Relativa (valor, território): na contestação, prorroga, foro de eleição.','Domicílio do réu; imóvel: situação da coisa.'])
+]);
+
+C.rw('p2',[
+`<h4>Para começar: quem participa do processo</h4>
+${X.ul(['O <b>Ministério Público</b> atua como parte ou como <b>fiscal da ordem jurídica</b> (interesse público ou social, interesse de incapaz, litígios coletivos pela posse de terra).','MP, Defensoria, Advocacia Pública e Fazenda Pública têm <b>prazo em dobro</b>.'])}
+${F.table(['Pronunciamento','O que é','Recorrível?'],[['Sentença','Encerra a fase de conhecimento ou a execução','Sim (apelação)'],['Decisão interlocutória','Decide questão no curso do processo','Às vezes (agravo)'],['Despacho','Sem conteúdo decisório','Não']],'',{w:[14,24,12]})}`,
+
+`<h4>Contando prazos</h4>
+${F.raw(`${(()=>{let s='';const d=['seg','ter','qua','qui','sex','sáb','dom','seg'];d.forEach((x,i)=>{const X0=20+i*60;const we=x==='sáb'||x==='dom';const st=i===0;s+=`<rect x="${X0}" y="20" width="54" height="44" rx="8" class="${st?'k0':we?'k6':'k5'}"/><text x="${X0+27}" y="42" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">${x}</text>`;if(!st&&!we)s+=`<text x="${X0+27}" y="82" text-anchor="middle" class="t" style="font-size:12px;font-weight:700">${[0,1,2,3,4,0,0,5][i]}</text>`});s+=`<text x="47" y="82" text-anchor="middle" class="tm" style="font-size:11px">intimação</text>`;return s})()}`,94,'Só dias úteis contam; exclui-se o dia do começo e inclui-se o do vencimento.')}
+${X.ul(['Prazos suspensos de <b>20 de dezembro a 20 de janeiro</b>.','Prazo geral, quando a lei for omissa: <b>5 dias</b>.','Atos são públicos, salvo segredo de justiça (família, intimidade, arbitragem confidencial).'])}`,
+
+`<h4>Nulidades</h4>
+${F.hub('Nulidades',[['Sem prejuízo, não há nulidade',''],['Quem causou não pode alegar',''],['Atingiu a finalidade? É válido','instrumentalidade das formas']],'',{cr:46,rx:170,ry:84,bw:170})}`,
+
+X.sum(['MP: parte ou fiscal da ordem jurídica. Prazo em dobro: MP, Defensoria, Advocacia Pública, Fazenda.','Sentença, decisão interlocutória, despacho (irrecorrível).','Dias úteis; exclui o início, inclui o fim; suspensão 20/12 a 20/1; prazo geral 5 dias.','Nulidade: sem prejuízo, não; quem deu causa não alega; instrumentalidade das formas.'])
+]);
+
+C.rw('p3',[
+`<h4>Para começar: quando não dá para esperar</h4>
+${F.tree('Tutela provisória',[['De urgência','probabilidade do direito + perigo',6,['Cautelar (protege o resultado)','Antecipada (adianta o pedido)']],['De evidência','independe de perigo',1,['Abuso do direito de defesa','Tese firmada em repetitivos']]],'A tutela antecipada concedida em caráter antecedente se estabiliza se não houver recurso.',{rw:200})}`,
+
+`<h4>O procedimento comum</h4>
+${F.flow([['Petição inicial','requisitos do art. 319',1],['Emenda?','defeito sanável: 15 dias',3],['Audiência de conciliação ou mediação','',2],['Contestação','15 dias; toda a defesa; reconvenção junto',4],['Instrução e sentença','',5]],'',{dir:'v',w:320})}
+${X.ul(['<b>Improcedência liminar</b>: pedido contra súmula ou repetitivo, ou prescrição/decadência.','<b>Princípio da eventualidade</b>: toda a defesa vai na contestação.'])}`,
+
+`<h4>Revelia e ônus da prova</h4>
+${X.def('Revelia','Réu que não contesta: presumem-se verdadeiros os fatos alegados pelo autor (presunção relativa, com exceções).')}
+${F.cols([['Autor prova',1,['Fato CONSTITUTIVO do seu direito']],['Réu prova',3,['Fatos impeditivos, modificativos ou extintivos']]],'O juiz pode distribuir o ônus de forma diversa (carga dinâmica).',{vs:'×'})}`,
+
+X.sum(['Urgência (probabilidade + perigo): cautelar ou antecipada. Evidência: sem perigo. Antecipada antecedente estabiliza sem recurso.','Inicial (art. 319); emenda em 15 dias; improcedência liminar; audiência de conciliação; contestação em 15 dias com toda a defesa e reconvenção.','Revelia: presunção relativa. Autor prova o constitutivo; réu, impeditivo/modificativo/extintivo; carga dinâmica.'])
+]);
+
+C.rw('p4',[
+`<h4>Para começar: o fim do processo</h4>
+${F.cols([['Sem resolução de mérito (art. 485)',3,['Indeferimento da inicial','Abandono','Falta de pressupostos','Ilegitimidade ou falta de interesse','Litispendência, coisa julgada','Desistência']],['Com resolução de mérito (art. 487)',1,['Acolhe ou rejeita o pedido','Prescrição ou decadência','Homologa acordo','Renúncia ou reconhecimento do pedido']]],'',{vs:'×'})}
+${X.def('Coisa julgada material','Torna imutável e indiscutível a decisão de mérito não mais sujeita a recurso. Pode ser desfeita por <b>ação rescisória</b>, em até <b>2 anos</b>.')}`,
+
+`<h4>Os recursos</h4>
+${F.table(['Recurso','Contra','Prazo'],[['Apelação','Sentença (em regra com efeito suspensivo)','15 dias'],['Agravo de instrumento','Interlocutórias do rol do art. 1.015 (ex.: tutela provisória)','15 dias'],['Embargos de declaração','Obscuridade, contradição, omissão, erro material — interrompem os outros prazos','5 dias'],['Agravo interno','Decisão de relator','15 dias'],['Recurso especial','STJ — lei federal','15 dias'],['Recurso extraordinário','STF — Constituição, com repercussão geral','15 dias']],'Prazo geral de 15 dias, exceto embargos de declaração.',{w:[14,28,8],left:true})}
+${X.q('Qual é o prazo dos embargos de declaração?',['15 dias','10 dias','5 dias'],2,'É a exceção ao prazo geral de 15 dias.')}`,
+
+X.sum(['Art. 485 sem mérito (inicial indeferida, abandono, ilegitimidade, litispendência…); art. 487 com mérito (acolhe/rejeita, prescrição, acordo).','Coisa julgada material; rescisória em 2 anos.','Recursos em 15 dias; embargos de declaração em 5 (interrompem). Apelação (sentença), agravo de instrumento (art. 1.015), REsp (STJ), RE (STF, repercussão geral).'])
+]);
+
+C.rw('p5',[
+`<h4>Para começar: o mandado de segurança na prática</h4>
+${F.raw(`<line x1="20" y1="60" x2="500" y2="60" class="ln"/><circle cx="40" cy="60" r="8" class="k6"/><text x="40" y="38" text-anchor="middle" class="t" style="font-size:12.5px;font-weight:650">ciência do ato</text>
+<rect x="50" y="48" width="380" height="24" rx="8" class="k3"/><text x="240" y="60" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:12.5px;font-weight:650">120 dias (prazo decadencial)</text>
+<circle cx="440" cy="60" r="8" class="k0"/><text x="440" y="90" text-anchor="middle" class="tm" style="font-size:12px">perdeu o prazo</text>`,100,'Lei 12.016/09.')}
+${X.ul(['Protege direito líquido e certo, não amparado por HC ou HD, contra ato ilegal ou abusivo de autoridade.','Exige <b>prova pré-constituída</b>: não há dilação probatória.','Não há condenação em honorários.'])}
+${F.cols([['Não cabe MS contra',6,['Ato com recurso administrativo com efeito suspensivo, sem caução','Decisão judicial com recurso com efeito suspensivo','Decisão judicial transitada em julgado']]],'')}`,
+
+`<h4>Processo eletrônico</h4>
+${X.ul(['Lei 11.419/06: atos por meio eletrônico, com assinatura eletrônica.','Petições enviadas até as <b>24 horas</b> do último dia do prazo são tempestivas.'])}
+${F.flow([['Intimação enviada ao portal','',1],['Advogado consulta','intimado no dia da consulta',5],['Não consultou?','intimado automaticamente após 10 dias corridos',3]],'')}`,
+
+X.sum(['MS: direito líquido e certo, prova pré-constituída, 120 dias da ciência, sem honorários.','Não cabe contra ato com recurso com efeito suspensivo, nem contra decisão transitada em julgado.','Processo eletrônico: tempestivo até 24h do último dia; intimação no dia da consulta ou 10 dias corridos após o envio.'])
+]);
+
+C.rw('pe1',[
+`<h4>Para começar: não há crime sem lei</h4>
+${X.def('Legalidade e anterioridade (art. 1º do CP)','Não há crime sem <b>lei anterior</b> que o defina, nem pena sem prévia cominação legal.')}
+<p>Outros princípios: intervenção mínima, lesividade, culpabilidade, individualização e humanidade das penas.</p>
+${F.cols([['Lei mais benéfica',5,['RETROAGE','Inclusive após a condenação']],['Lei mais grave',6,['NÃO retroage']]],'Abolitio criminis: lei que deixa de considerar o fato crime faz cessar a execução e os efeitos penais da condenação.',{vs:'×'})}`,
+
+`<h4>Tempo e lugar do crime</h4>
+${F.cols([['Tempo do crime',1,['Teoria da ATIVIDADE','Momento da ação ou omissão']],['Lugar do crime',3,['Teoria da UBIQUIDADE','Onde houve a ação OU onde se produziu o resultado']]],'Macete LUTA: Lugar = Ubiquidade; Tempo = Atividade.',{vs:'×'})}
+${X.ul(['Territorialidade: crime no território nacional → lei brasileira.','Embarcações e aeronaves <b>públicas</b> brasileiras são território nacional onde estiverem; as <b>privadas</b>, em alto-mar ou no espaço aéreo correspondente.'])}`,
+
+`<h4>Extraterritorialidade incondicionada</h4>
+<p>Casos em que a lei brasileira se aplica a crime cometido no exterior, sem condições:</p>
+${X.ul(['Contra a vida ou a liberdade do Presidente da República.','Contra o patrimônio ou a fé pública da União, Estados, DF, Municípios e entidades da administração.','Contra a administração pública, por quem está a seu serviço.','Genocídio, quando o agente for brasileiro ou domiciliado no Brasil.'])}`,
+
+X.sum(['Legalidade e anterioridade. Lei benéfica retroage; grave não. Abolitio criminis.','Tempo: atividade. Lugar: ubiquidade (LUTA).','Embarcações públicas = território onde estiverem; privadas em alto-mar.','Extraterritorialidade incondicionada: Presidente, patrimônio/fé pública dos entes, administração pública, genocídio.'])
+]);
+
+C.rw('pe2',[
+`<h4>Para começar: o que faz algo ser crime</h4>
+${F.flow([['Fato típico','conduta, resultado, nexo, tipicidade',1],['Ilícito','contrário ao direito',3],['Culpável','reprovável',6]],'Conceito analítico: crime = fato típico + ilícito + culpável.',{lab:['+','+']})}`,
+
+`<h4>Excludentes de ilicitude</h4>
+${F.hub('Art. 23',[['Estado de necessidade',''],['Legítima defesa','injusta agressão atual ou iminente, meios moderados'],['Estrito cumprimento do dever legal',''],['Exercício regular de direito','']],'O excesso é punível.',{cr:40,rx:178,ry:94,bw:160})}`,
+
+`<h4>Culpabilidade</h4>
+${X.ul(['Elementos: <b>imputabilidade</b>, <b>potencial consciência da ilicitude</b> e <b>exigibilidade de conduta diversa</b>.','Menores de 18 são inimputáveis (ECA).','Embriaguez voluntária ou culposa <b>não</b> exclui a imputabilidade; só a completa, por caso fortuito ou força maior.'])}`,
+
+`<h4>O caminho do crime</h4>
+${F.table(['Instituto','Situação','Consequência'],[['Tentativa','Iniciou a execução, não consumou por circunstâncias alheias','Pena − 1/3 a 2/3'],['Desistência voluntária','Para de executar por vontade própria','Responde só pelos atos praticados'],['Arrependimento eficaz','Executou, mas impede o resultado','Responde só pelos atos praticados'],['Arrependimento posterior','Sem violência/grave ameaça; repara até o recebimento da denúncia','Pena − 1/3 a 2/3']],'Erro de tipo exclui o dolo; erro de proibição inevitável isenta de pena.',{w:[14,22,14]})}`,
+
+X.sum(['Crime = típico + ilícito + culpável.','Excludentes: estado de necessidade, legítima defesa, estrito cumprimento, exercício regular; excesso punível.','Culpabilidade: imputabilidade, consciência da ilicitude, exigibilidade. Embriaguez só exclui se completa e fortuita.','Tentativa e arrependimento posterior: −1/3 a 2/3; desistência e arrependimento eficaz: só os atos praticados.'])
+]);
+
+C.rw('pe3',[
+`<h4>Para começar: o homicídio e suas formas</h4>
+${F.table(['Forma','Pena'],[['Simples','6 a 20 anos'],['Qualificado (motivo torpe/fútil, meio cruel, recurso que dificulte a defesa…)','12 a 30 anos'],['Privilegiado (relevante valor social/moral; violenta emoção após injusta provocação)','redução de 1/6 a 1/3']],'O feminicídio é crime autônomo desde 2024 (art. 121-A).',{w:[30,14],left:true})}`,
+
+`<h4>Crimes contra a honra</h4>
+${F.cols([['Calúnia',6,['Imputar falsamente FATO definido como CRIME']],['Difamação',3,['Imputar FATO ofensivo à reputação']],['Injúria',4,['Ofender a dignidade ou o decoro','Sem imputar fato']]],'')}
+${X.q('Chamar alguém de "incompetente" na frente dos colegas é…',['calúnia','difamação','injúria'],2,'Ofensa sem imputar um fato concreto = injúria.')}`,
+
+`<h4>Crimes contra o patrimônio</h4>
+${F.table(['Crime','Núcleo'],[['Furto','Subtrair coisa alheia móvel, sem violência'],['Roubo','Subtrair com violência ou grave ameaça'],['Extorsão','Constranger alguém a fazer algo para obter vantagem'],['Apropriação indébita','Apropriar-se de coisa de que JÁ tem a posse'],['Estelionato','Obter vantagem induzindo em erro por fraude']],'Latrocínio = roubo seguido de morte (hediondo).',{w:[14,30],left:true})}
+${X.tip('Há <b>imunidade</b> nos crimes patrimoniais sem violência contra cônjuge (na constância do casamento), ascendente ou descendente — mas ela <b>não</b> se aplica se a vítima tiver 60 anos ou mais.')}`,
+
+X.sum(['Homicídio simples 6–20; qualificado 12–30; privilegiado −1/6 a 1/3. Feminicídio autônomo (2024).','Calúnia (fato criminoso falso), difamação (fato ofensivo), injúria (ofensa sem fato).','Furto, roubo (violência), extorsão, apropriação indébita (já tinha a posse), estelionato (fraude). Latrocínio hediondo.','Imunidade familiar não vale para vítima 60+.'])
+]);
+
+C.rw('pe4',[
+`<h4>Para começar: quem é funcionário público para o Direito Penal</h4>
+${X.def('Art. 327 do CP','Quem exerce cargo, emprego ou função pública, <b>ainda que transitoriamente ou sem remuneração</b>. Equipara-se quem trabalha em entidade paraestatal e em empresa contratada para atividade típica da Administração.')}
+${X.ex('O mesário da eleição, sem salário e só por um dia, é funcionário público para fins penais.')}`,
+
+`<h4>Os crimes do funcionário</h4>
+${F.table(['Crime','Verbo-chave'],[['Peculato','Apropriar-se ou desviar bem que tem em razão do cargo'],['Concussão','EXIGIR vantagem indevida'],['Corrupção passiva','SOLICITAR, RECEBER ou ACEITAR promessa de vantagem'],['Prevaricação','Retardar ou deixar de praticar ato por interesse ou sentimento pessoal'],['Condescendência criminosa','Por indulgência, não responsabilizar subordinado']],'',{w:[14,30],left:true})}
+${F.cols([['Concussão',6,['EXIGIR — há imposição']],['Corrupção passiva',3,['SOLICITAR / RECEBER — sem imposição']]],'',{vs:'×'})}
+${X.tip('No <b>peculato culposo</b>, reparar o dano <b>antes</b> da sentença irrecorrível extingue a punibilidade; <b>depois</b>, reduz a pena pela metade.')}`,
+
+`<h4>Crimes do particular contra a Administração</h4>
+${F.table(['Crime','Conduta'],[['Corrupção ativa','Oferecer ou prometer vantagem a funcionário'],['Resistência','Opor-se a ato legal com violência ou ameaça'],['Desobediência','Desobedecer ordem legal'],['Desacato','Desacatar funcionário no exercício da função ou em razão dela']],'',{w:[14,30],left:true})}
+${X.q('O servidor que diz ao cidadão "só libero seu documento se me pagar R$ 200" comete…',['corrupção passiva','concussão','prevaricação'],1,'Ele EXIGE a vantagem: concussão.')}`,
+
+X.sum(['Funcionário (art. 327): ainda que transitório ou sem remuneração; equiparados.','Peculato (apropriar/desviar); concussão (exigir); corrupção passiva (solicitar/receber); prevaricação (interesse pessoal); condescendência.','Peculato culposo: reparação antes da sentença irrecorrível extingue; depois reduz pela metade.','Particular: corrupção ativa, resistência, desobediência, desacato.'])
+]);
+
+C.rw('pe5',[
+`<h4>Para começar: os crimes mais graves</h4>
+${F.cols([['Hediondos (exemplos)',6,['Homicídio qualificado','Latrocínio','Extorsão mediante sequestro','Estupro e estupro de vulnerável','Feminicídio']],['Consequências',3,['Sem anistia, graça, indulto e fiança','Progressão de regime com percentuais maiores (Pacote Anticrime)']]],'Lei 8.072/90.',{vs:'→'})}`,
+
+`<h4>Abuso de autoridade (Lei 13.869/19)</h4>
+${X.def('Dolo específico','Só há crime se o agente age com a finalidade de prejudicar alguém, beneficiar a si ou a terceiro, ou por mero capricho ou satisfação pessoal.')}
+${X.ul(['A divergência na interpretação da lei ou na avaliação de fatos e provas <b>não</b> configura abuso.','A ação penal é pública incondicionada.'])}`,
+
+`<h4>ECA: ato infracional</h4>
+${F.cols([['Criança',5,['Até 12 anos incompletos','Só medidas de PROTEÇÃO']],['Adolescente',3,['De 12 a 18 anos','Medidas SOCIOEDUCATIVAS']]],'A conduta descrita como crime praticada por eles é ato infracional.',{vs:'×'})}
+${F.scale([['Advertência','',5],['Reparar o dano','',2],['Serviços à comunidade','até 6 meses',1],['Liberdade assistida','mínimo 6 meses',4],['Semiliberdade','',3],['Internação','máx. 3 anos; liberação aos 21',6]],'Medidas socioeducativas.',{l:'mais leve',r:'mais grave'})}`,
+
+X.sum(['Hediondos: sem anistia, graça, indulto, fiança; progressão mais rigorosa.','Abuso de autoridade: dolo específico; divergência interpretativa não é crime; ação pública incondicionada.','Criança (<12): proteção; adolescente (12–18): socioeducativas.','Serviços à comunidade até 6 meses; liberdade assistida mín. 6 meses; internação máx. 3 anos, liberação aos 21.'])
+]);
+
+C.rw('pp1',[
+`<h4>Para começar: a investigação antes do processo</h4>
+<p>A lei processual penal aplica-se <b>desde logo</b> (tempus regit actum), sem invalidar os atos já feitos, e admite interpretação extensiva e analogia.</p>
+${F.hub('Inquérito policial',[['Administrativo',''],['Inquisitivo',''],['Sigiloso','defensor acessa o documentado (SV 14)'],['Escrito',''],['Dispensável',''],['Indisponível','delegado não arquiva']],'Características do inquérito.',{cr:50,rx:182,ry:104,bw:136})}`,
+
+`<h4>Como o inquérito começa</h4>
+${F.table(['Tipo de ação penal','Início do inquérito'],[['Pública incondicionada','De ofício, por requisição do juiz ou do MP, ou a requerimento do ofendido'],['Pública condicionada','Depende de representação'],['Privada','Requerimento de quem pode oferecer a queixa']],'',{w:[18,28],left:true})}
+${F.cols([['Indiciado preso',6,['10 dias']],['Indiciado solto',3,['30 dias (prorrogável)']]],'Prazos do art. 10 do CPP. O inquérito termina com relatório da autoridade policial.',{vs:'×'})}`,
+
+X.sum(['Lei processual penal: aplicação imediata; admite extensão e analogia.','Inquérito: administrativo, inquisitivo, sigiloso (SV 14), escrito, dispensável, indisponível.','Início conforme a ação: de ofício, representação ou requerimento.','Prazo: 10 dias (preso), 30 (solto, prorrogável).'])
+]);
+
+C.rw('pp2',[
+`<h4>Para começar: quem pode acusar</h4>
+${F.tree('Ação penal',[['Pública','titular: MP (denúncia)',1,['Incondicionada (regra)','Condicionada: representação (6 meses) ou requisição do Ministro da Justiça']],['Privada','titular: ofendido (queixa)',3,['Prazo de 6 meses','Subsidiária da pública: se o MP fica inerte']]],'',{rw:180})}
+${X.tip('A representação é retratável até o <b>oferecimento</b> da denúncia.')}`,
+
+`<h4>Princípios de cada uma</h4>
+${F.cols([['Pública',1,['Obrigatoriedade','Indisponibilidade (MP não desiste)','Denúncia: 5 dias (preso), 15 (solto)']],['Privada',3,['Oportunidade','Disponibilidade (perdão, perempção)','Indivisibilidade']]],'',{vs:'×'})}
+${X.q('O MP não oferece a denúncia no prazo e também não pede arquivamento. O ofendido pode…',['nada fazer','propor ação privada subsidiária da pública','oferecer representação de novo'],1,'A subsidiária cabe na inércia do MP.')}`,
+
+X.sum(['Pública incondicionada (regra, MP); condicionada (representação em 6 meses, retratável até a denúncia; requisição do Ministro da Justiça).','Privada: queixa em 6 meses; oportunidade, disponibilidade, indivisibilidade.','Subsidiária da pública: inércia do MP.','Denúncia: 5 dias (preso), 15 (solto).'])
+]);
+
+C.rw('pp3',[
+`<h4>Para começar: ninguém é julgado sem defesa</h4>
+${X.ul(['O acusado não será processado ou julgado sem defensor; se não tiver, o juiz nomeia.'])}
+${F.cols([['Impedimento',6,['Fatos objetivos','Ex.: cônjuge ou parente atuou no processo']],['Suspeição',3,['Ligações subjetivas','Ex.: amigo íntimo ou inimigo capital']]],'',{vs:'×'})}`,
+
+`<h4>Citação</h4>
+${F.table(['Forma','Quando'],[['Pessoal, por mandado','Regra'],['Por hora certa','O réu se oculta'],['Por edital','O réu não é encontrado']],'',{w:[16,24]})}
+${X.tip('Citado por edital, se o acusado não comparece nem constitui advogado, ficam <b>suspensos o processo e o curso da prescrição</b> (art. 366).')}`,
+
+`<h4>Emendatio × mutatio libelli</h4>
+${F.cols([['Emendatio libelli (art. 383)',1,['O FATO descrito é o mesmo','O juiz dá outra definição jurídica','Mesmo que a pena seja mais grave']],['Mutatio libelli (art. 384)',3,['Surge prova de FATO NOVO (elemento ou circunstância fora da denúncia)','O MP deve aditar a denúncia']]],'',{vs:'×'})}
+<p>Absolvição (art. 386), por exemplo: provada a inexistência do fato; falta de prova da existência do fato; o fato não é infração penal; prova insuficiente para condenar.</p>`,
+
+X.sum(['Defensor obrigatório. Impedimento (objetivo) × suspeição (subjetivo).','Citação pessoal; hora certa (oculta-se); edital (não encontrado). Art. 366: suspende processo e prescrição.','Emendatio: mesmo fato, nova definição. Mutatio: fato novo, aditamento do MP.','Absolvição: inexistência do fato, falta de prova, atipicidade, insuficiência de provas.'])
+]);
+
+C.rw('pp4',[
+`<h4>Para começar: os ritos</h4>
+${F.scale([['Sumaríssimo','pena máx. ≤ 2 anos (Juizado, Lei 9.099)',5],['Sumário','pena máx. menor que 4 anos',3],['Ordinário','pena máx. ≥ 4 anos',1]],'O rito depende da pena máxima do crime.',{l:'crimes leves',r:'crimes graves'})}`,
+
+`<h4>O rito ordinário</h4>
+${F.flow([['Denúncia recebida','',1],['Citação','resposta à acusação em 10 dias',2],['Absolvição sumária?','',3],['Audiência de instrução','em até 60 dias',4],['Interrogatório','último ato da instrução',5]],'Até 8 testemunhas por parte no ordinário; 5 no sumário.',{dir:'v',w:320})}`,
+
+`<h4>Tribunal do Júri</h4>
+${F.hub('Júri (CF)',[['Plenitude de defesa',''],['Sigilo das votações',''],['Soberania dos veredictos',''],['Competência para crimes dolosos contra a vida','']],'',{cr:44,rx:178,ry:92,bw:150})}
+${F.cols([['1ª fase — sumário da culpa',1,['Juiz decide: pronunciar, impronunciar, desclassificar ou absolver sumariamente']],['2ª fase — plenário',3,['Conselho de Sentença: 7 jurados','Sorteados entre 25 convocados']]],'Procedimento bifásico.',{vs:'→'})}`,
+
+X.sum(['Sumaríssimo (≤ 2 anos), sumário (< 4), ordinário (≥ 4).','Ordinário: resposta em 10 dias; absolvição sumária; instrução em até 60 dias; 8 testemunhas; interrogatório por último.','Júri: plenitude de defesa, sigilo, soberania, crimes dolosos contra a vida.','Bifásico: pronúncia, impronúncia, desclassificação, absolvição sumária; plenário com 7 de 25 jurados.'])
+]);
+
+C.rw('pp5',[
+`<h4>Para começar: os tipos de flagrante</h4>
+${F.table(['Flagrante','Situação'],[['Próprio','Está cometendo ou acaba de cometer'],['Impróprio','É perseguido logo após'],['Presumido','É encontrado logo depois com objetos que façam presumir a autoria']],'Qualquer pessoa PODE, e a polícia DEVE, prender em flagrante. Audiência de custódia em até 24 horas.',{w:[12,30],left:true})}`,
+
+`<h4>Preventiva e temporária</h4>
+${F.cols([['Preventiva',6,['Garantia da ordem pública ou econômica, conveniência da instrução ou aplicação da lei penal','Exige prova do crime e indício de autoria','Após o Pacote Anticrime, o juiz não decreta de ofício']],['Temporária (Lei 7.960/89)',3,['5 + 5 dias','Hediondos: 30 + 30 dias']]],'',{vs:'×'})}`,
+
+`<h4>Fiança e habeas corpus</h4>
+${X.ul(['Liberdade provisória, com ou sem fiança. O <b>delegado</b> pode conceder fiança nos crimes com pena máxima de até <b>4 anos</b>.','<b>Inafiançáveis</b>: racismo, tortura, tráfico, terrorismo, hediondos e ação de grupos armados.','<b>Habeas corpus</b>: sempre que alguém sofrer ou estiver ameaçado de violência ou coação ilegal na liberdade de locomoção.','Crimes de responsabilidade de funcionário (arts. 513–518): nos afiançáveis, defesa preliminar em 15 dias antes do recebimento da denúncia (dispensável se houver inquérito — Súmula 330 do STJ).'])}`,
+
+X.sum(['Flagrante próprio, impróprio (perseguição), presumido (objetos). Custódia em 24h.','Preventiva: ordem pública/econômica, instrução, aplicação da lei; não de ofício. Temporária: 5+5; hediondos 30+30.','Delegado concede fiança até 4 anos. Inafiançáveis: racismo, tortura, tráfico, terrorismo, hediondos, grupos armados.','HC: liberdade de locomoção. Defesa preliminar de funcionário: 15 dias (Súmula 330 STJ).'])
+]);
+
+C.rw('rn1',[
+`<h4>Para começar: o estatuto dos servidores do RN</h4>
+<p>A <b>LC 122/1994</b> é o Regime Jurídico Único dos servidores civis do Estado do RN, de suas autarquias e fundações — e também dos servidores do Judiciário potiguar, salvo disposição especial (LC 643/2018). Ela se parece muito com a Lei 8.112, e a prova explora justamente as <b>diferenças</b>.</p>
+${F.table(['Tema','LC 122/94 (RN)','Lei 8.112/90 (União)'],[['Transferência','Ainda é forma de provimento','Não existe mais'],['Posse','30 dias, prorrogável por igual período a pedido','30 dias'],['Exercício','30 dias da posse','15 dias da posse'],['Licença-prêmio','3 meses por quinquênio','Trocada pela licença-capacitação']],'Estágio probatório e estabilidade: prevalece a regra da CF (3 anos).',{w:[12,20,18]})}`,
+
+`<h4>Provimento, vacância e movimentação</h4>
+${F.cols([['Provimento (art. 5º)',1,['Nomeação','Promoção','Transferência','Readaptação','Reversão','Aproveitamento','Reintegração','Recondução']],['Vacância (art. 33)',6,['Exoneração','Demissão','Promoção','Transferência','Readaptação','Aposentadoria','Posse em cargo inacumulável','Falecimento']]],'',{vs:'·'})}
+${X.ul(['<b>Remoção</b>: o servidor muda de lugar no mesmo quadro. <b>Redistribuição</b>: o servidor vai, com o cargo, para outro órgão do mesmo Poder.','<b>Substituição</b>: o substituto recebe a retribuição da chefia nos afastamentos do titular <b>superiores a 30 dias</b> consecutivos, proporcionalmente aos dias que excederem.'])}`,
+
+X.sum(['LC 122/94: RJU do RN e dos servidores do Judiciário potiguar.','Diferenças: transferência ainda existe; posse 30 dias prorrogáveis; exercício 30 dias; licença-prêmio. Estabilidade: 3 anos (CF).','Remoção (servidor) × redistribuição (servidor com o cargo).','Substituição remunerada após 30 dias consecutivos de afastamento do titular.'])
+]);
+
+C.rw('rn2',[
+`<h4>Para começar: direitos do servidor estadual</h4>
+${X.ul(['<b>Férias</b>: 30 dias consecutivos por ano, acumuláveis até 2 períodos por necessidade do serviço.','<b>Licença-prêmio por assiduidade</b> (art. 102): 3 meses após cada quinquênio ininterrupto de exercício.'])}
+${F.scale([['Advertência','',5],['Suspensão','até 90 dias',3],['Demissão','',6],['Cassação de aposentadoria ou disponibilidade','',6],['Destituição de cargo em comissão ou função','',6]],'Penalidades (art. 138).',{l:'leve',r:'grave'})}`,
+
+`<h4>Prazos disciplinares</h4>
+${F.table(['Item','Prazo'],[['Prescrição: demissão, cassação, destituição','5 anos'],['Prescrição: suspensão','2 anos'],['Prescrição: advertência','180 dias'],['Abandono de cargo','+30 dias consecutivos'],['Inassiduidade habitual','60 dias interpolados em 12 meses'],['Cancelamento de registro','Advertência 3 anos; suspensão 5 anos']],'',{w:[26,18],left:true})}
+${F.cols([['Sindicância',3,['30 dias + 30']],['PAD',1,['Comissão de 3 estáveis','60 dias + 60, da publicação do ato que constituir a comissão']],['Afastamento preventivo',4,['Até 60 dias + 60','Sem prejuízo da remuneração']]],'')}`,
+
+X.sum(['Férias 30 dias, acumula 2; licença-prêmio 3 meses por quinquênio.','Penalidades: advertência, suspensão (90 dias), demissão, cassação, destituição.','Prescrição 5 anos / 2 anos / 180 dias. Abandono +30 dias consecutivos; inassiduidade 60 interpolados.','Sindicância 30+30; PAD 60+60 (3 estáveis); afastamento preventivo 60+60 remunerado.'])
+]);
+
+C.rw('rn3',[
+`<h4>Para começar: como se organiza a Justiça do RN</h4>
+${F.tree('Judiciário do RN (LC 643/2018)',[['Tribunal de Justiça','15 Desembargadores',1,[]],['1º grau','',3,['Juízes de Direito e Substitutos','Tribunais do Júri','Auditoria Militar']],['Juizados e Turmas Recursais','',2,['Cíveis, Criminais e da Fazenda Pública']],['Justiça de Paz','',4,[]]],'',{rw:240})}
+${X.ul(['Presidente, Vice-Presidente e Corregedor-Geral são eleitos pela maioria dos membros, em votação secreta, para <b>2 anos</b>. O TJRN tem tratamento de Egrégio Tribunal.','Comarcas: entrância <b>inicial</b>, <b>intermediária</b> e <b>final</b>.'])}`,
+
+`<h4>A carreira do servidor do TJRN</h4>
+<p>A <b>LC 715/2022</b> é o PCCR do Judiciário do RN: cargos efetivos organizados em grupos ocupacionais, áreas, especialidades e padrões.</p>
+${X.def('Técnico Judiciário','Executa tarefas de nível intermediário de suporte técnico, judiciário e administrativo. Jornada de até <b>40 horas semanais</b>, entre 6 e 8 horas diárias.')}
+${X.tip('Esses textos mudam com frequência. Antes da prova, leia a versão compilada no site do TJRN.')}`,
+
+X.sum(['LC 643/2018: TJ (15 Desembargadores), Júri, Turmas Recursais, Juizados, Auditoria Militar, juízes, Justiça de Paz.','Cúpula eleita por 2 anos, votação secreta. Entrâncias inicial, intermediária, final.','LC 715/2022: PCCR; Técnico Judiciário nível intermediário; até 40h semanais (6 a 8h/dia).'])
+]);
+
+C.rw('cg1',[
+`<h4>Para começar: a história do RN em uma linha do tempo</h4>
+${F.timeline([['antes de 1500','Potiguara (tupis) no litoral; tapuias como os Tarairiú no sertão',5],['1535','Capitania doada a João de Barros e Aires da Cunha; tentativas fracassam',0],['1598–1599','Forte dos Reis Magos; Natal fundada em 25/12/1599',1],['1633–1654','Ocupação holandesa; massacres de Cunhaú e Uruaçu (1645)',6],['fim do séc. XVII','Guerra dos Bárbaros: resistência indígena à pecuária',3],['1817','Revolução Pernambucana chega ao RN (André de Albuquerque Maranhão)',4]],'',{v:true})}
+${X.ex('As vítimas de Cunhaú e Uruaçu foram canonizadas em 2017 como <b>protomártires do Brasil</b>.')}`,
+
+`<h4>Mossoró e o pioneirismo potiguar</h4>
+${F.timeline([['1883','Mossoró liberta seus escravizados (30/9), antes da Lei Áurea',5],['1927','Mossoró resiste a Lampião (13/6); Celina Guimarães, primeira eleitora do Brasil',3],['1928','Alzira Soriano (Lajes): primeira prefeita eleita da América Latina',4],['1935','Intentona Comunista: governo revolucionário em Natal por alguns dias',6],['1939–1945','Base de Parnamirim: o "Trampolim da Vitória"',1]],'',{v:true})}
+${X.q('Quem foi a primeira mulher a votar no Brasil?',['Nísia Floresta','Celina Guimarães Viana','Alzira Soriano'],1,'Celina Guimarães, em Mossoró, 1927. Alzira Soriano foi a primeira prefeita eleita.')}`,
+
+X.sum(['Potiguara no litoral, Tarairiú no sertão. Capitania de 1535.','Forte dos Reis Magos (1598); Natal em 25/12/1599.','Holandeses 1633–1654; Cunhaú e Uruaçu (1645), canonizados em 2017.','Guerra dos Bárbaros; 1817.','Mossoró: abolição em 1883, Lampião em 1927, Celina Guimarães (1927). Alzira Soriano (1928). Intentona 1935. Trampolim da Vitória.'])
+]);
+
+C.rw('cg2',[
+`<h4>Para começar: o RN em números</h4>
+${F.table(['Dado','Valor'],[['Área','~52,8 mil km²'],['Municípios','167'],['População (Censo 2022)','~3,3 milhões'],['Maiores cidades','Natal, Mossoró, Parnamirim, São Gonçalo do Amarante, Macaíba'],['Mesorregiões','Leste, Agreste, Central e Oeste Potiguar']],'',{w:[16,28],left:true})}`,
+
+`<h4>Clima, relevo e águas</h4>
+${F.cols([['Interior',3,['Semiárido','Caatinga']],['Litoral leste',2,['Mais úmido','Restos de Mata Atlântica, dunas e lagoas']],['Serras do Alto Oeste',5,['Martins, Portalegre','Clima mais ameno']]],'')}
+${X.ul(['Bacias principais: <b>Piranhas-Açu</b> (com a barragem Armando Ribeiro Gonçalves, o maior reservatório do estado) e <b>Apodi-Mossoró</b>.'])}`,
+
+`<h4>A economia potiguar</h4>
+${F.hub('Economia do RN',[['Sal marinho','maior produtor do país: Macau, Areia Branca, Mossoró',1],['Petróleo e gás','em terra, Bacia Potiguar',6],['Eólica e solar','entre os maiores geradores',2],['Fruticultura irrigada','melão no polo Mossoró–Açu',5],['Carcinicultura','camarão',3],['Turismo','Pipa, Genipabu, São Miguel do Gostoso',4],['Seridó','confecções, queijos, scheelita',0]],'',{cr:48,rx:192,ry:118,bw:136,cy:154})}`,
+
+X.sum(['~52,8 mil km², 167 municípios, ~3,3 milhões (2022); mesorregiões Leste, Agreste, Central, Oeste.','Semiárido e caatinga no interior; litoral úmido; serras amenas (Martins, Portalegre).','Piranhas-Açu (Armando Ribeiro Gonçalves) e Apodi-Mossoró.','Sal (maior do país), petróleo em terra, eólica/solar, melão, camarão, turismo, Seridó.'])
+]);
+
+C.rw('cg3',[
+`<h4>Para começar: personalidades potiguares</h4>
+${F.table(['Nome','Destaque'],[['Luís da Câmara Cascudo','Folclorista e historiador; Dicionário do Folclore Brasileiro'],['Nísia Floresta','Educadora e pioneira do feminismo no século XIX'],['Auta de Souza','Poeta, autora de "Horto"'],['Zila Mamede','Poeta e bibliotecária']],'',{w:[16,30],left:true})}`,
+
+`<h4>Festas, folguedos e sabores</h4>
+${F.cols([['Folguedos',1,['Boi de Reis','Pastoril','Fandango','Chegança','Congos','Bambelô']],['Festas',3,['Carnatal','Mossoró Cidade Junina','Chuva de Bala no País de Mossoró','Auto da Liberdade']],['Culinária',5,['Carne de sol','Queijo de manteiga e de coalho','Paçoca','Ginga com tapioca','Mungunzá']]],'')}
+${X.ul(['Artesanato: bordados do Seridó (Caicó), rendas e labirinto, cerâmica.','Atrações: Morro do Careca, Cajueiro de Pirangi (considerado o maior do mundo), Ponte Newton Navarro, dunas de Genipabu.'])}`,
+
+X.sum(['Câmara Cascudo (folclore), Nísia Floresta (feminismo, séc. XIX), Auta de Souza (Horto), Zila Mamede.','Folguedos: Boi de Reis, Pastoril, Fandango, Chegança, Congos, Bambelô.','Carnatal; Mossoró Cidade Junina; Chuva de Bala (Lampião); Auto da Liberdade.','Carne de sol, queijo de manteiga, ginga com tapioca. Cajueiro de Pirangi, Morro do Careca.'])
+]);
+
+C.rw('cg4',[
+`<h4>Para começar: como estudar atualidades</h4>
+<p>Atualidades cobra fatos dos <b>últimos 12 a 18 meses</b>, quase sempre ligados a temas estruturais. Estude o <b>tema</b> (por que importa), não só a manchete.</p>
+${F.flow([['Ler 15 min/dia','portal confiável',1],['Anotar 1 linha','fato + tema a que se liga',3],['Revisar o caderno','na semana da prova',5]],'Rotina sugerida.')}`,
+
+`<h4>Os grandes temas</h4>
+${F.cols([['Economia',1,['IPCA (inflação)','Selic (Copom/BC)','Câmbio','Reforma Tributária: IBS, CBS, Imposto Seletivo','Arcabouço fiscal','Desemprego (PNAD)']],['Política e mundo',3,['BRICS ampliado','Mercosul–União Europeia','Conflitos internacionais','ONU, COP30 (Belém, 2025), G20']],['Sociedade e tecnologia',5,['SUS e vacinação','Envelhecimento','Segurança pública','Novo Ensino Médio','IA e regulação, 5G, golpes digitais','Transição energética, hidrogênio verde']]],'')}`,
+
+X.sum(['Fatos dos últimos 12 a 18 meses, ligados a temas estruturais.','Economia: IPCA, Selic, câmbio, Reforma Tributária, arcabouço fiscal.','Mundo: BRICS, Mercosul–UE, COP30, G20.','Sociedade/tecnologia: SUS, envelhecimento, segurança, ensino médio, IA, energia.'])
 ]);
 
 /* ================= tracks, edital, weights ================= */
