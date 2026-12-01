@@ -317,6 +317,12 @@ input.in:focus,textarea.in:focus,select:focus{outline:3px solid color-mix(in srg
 .zoomfig svg{width:100%;max-width:none;min-width:0;height:auto}
 .zoomfig figcaption{font-size:15px;color:var(--mute);text-align:center;margin-top:10px}
 @media (max-width:600px) and (orientation:portrait){.zoomfig figure{width:auto}.zoomfig svg{width:auto;min-width:640px}}
+.foot .backb{flex:none;padding-left:14px;padding-right:16px}
+@media (max-width:600px){.foot .backb{padding-left:10px;padding-right:12px}.foot .msg{font-size:14px}}
+/* gerar trilha por edital */
+.edup{display:grid;gap:10px}.edup input[type=file]{font:inherit}.edup .row{flex-wrap:wrap}
+.edres{margin-top:12px;font-size:15px}.edres ul{margin:6px 0;padding-left:20px}
+.ed-item.miss{opacity:.75}.ed-item .nolesson{font-size:12.5px;color:var(--mute);font-style:italic}
 </style></head><body>
 <section class="screen" id="auth" hidden><div class="authbox"><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1c3fae"/><path d="M7 24 L14 12 L21 19 L27 9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="12" r="3" fill="#ff7a1a"/><circle cx="21" cy="19" r="3" fill="#fff"/></svg>Trilha Federal</div><div class="card" id="authCard"></div><p class="small" style="text-align:center;color:var(--mute)">Estudo gamificado para CNU, INSS, IFRN, UERN e TJRN</p></div></section>
 <section class="screen" id="onb" hidden><div class="onb"><div class="steps" id="onbSteps"></div><div class="card" id="onbCard"></div></div></section>
@@ -6563,7 +6569,7 @@ async function loadUser(user){
   if(data&&data.data&&(data.data.updatedAt||0)>(S.updatedAt||0))S=Object.assign(blank(),data.data);
   else if(S.updatedAt)push();setSync(true,'Sincronizado na nuvem')}
  catch(e){setSync(false,'Sem conexão: salvo neste aparelho')}
- S.email=user.email;loadReal();
+ S.email=user.email;regCustom();loadReal();
  if(!S.profile)startOnboarding();else enterApp();
 }
 function showAuth(mode='in',msg='',kind='err'){
@@ -6746,7 +6752,7 @@ function vTrilha(){
   <div class="bar" style="--c:${d.color};margin-bottom:8px"><i style="width:${c/d.lessons.length*100}%"></i></div>
   ${d.lessons.map((id,i)=>{const L=C.lessons[id],dn=S.done[id];
    return`<button class="st ${dn?'done':''} ${id===firstOpen?'next':''}" data-act="station" data-id="${id}"><span class="nd">${ICON.check}</span><span class="t">${esc(L.t)}${S.track!=='base'&&tracksOf(id).length>1?` <span class="small muted">· comum</span>`:''}</span>${dn?`<span class="sc">${Math.round(dn.best*100)}%</span>`:`<span class="inc ${L.inc||'media'}">${INC[L.inc]||'cobrado'}</span>`}</button>`}).join('')}</article>`}).join('')}</div>`
- :`<div class="grid2" style="grid-template-columns:1fr"><div class="card"><p class="small muted" style="margin-top:0">${esc(T.exam)}</p>${(t==='base'?trackDiscs('base').map(d=>[d.id,d.name,d.lessons.map(id=>['Conta para: '+tracksOf(id).map(x=>TRACKS[x].name).join(', '),[id]])]):EDITAL[t]).map(([d,name,items])=>`<h3 style="margin:18px 0 6px;color:${C.discs[d].color}">${esc(name)}</h3>${items.map(([txt,ids])=>{const all=ids.every(i=>S.done[i]);return`<div class="ed-item"><span>${all?'✓ ':''}${esc(txt)}</span><span class="inc ${C.lessons[ids[0]].inc||'media'}">${INC[C.lessons[ids[0]].inc]||''}</span><div class="ed-l">${ids.map(i=>`<button class="pill ${S.done[i]?'done':''}" style="--c:${C.discs[C.lessons[i].disc].color}" data-act="station" data-id="${i}"><i></i>${esc(C.lessons[i].t)}</button>`).join('')}</div></div>`}).join('')}`).join('')}</div></div>`}`;
+ :`<div class="grid2" style="grid-template-columns:1fr"><div class="card"><p class="small muted" style="margin-top:0">${esc(T.exam)}</p>${(t==='base'?trackDiscs('base').map(d=>[d.id,d.name,d.lessons.map(id=>['Conta para: '+tracksOf(id).map(x=>TRACKS[x].name).join(', '),[id]])]):(EDITAL[t]||[])).map(([d,name,items])=>`<h3 style="margin:18px 0 6px;color:${C.discs[d]?.color||'var(--mute)'}">${esc(name)}</h3>${items.map(([txt,ids])=>{if(!ids.length)return`<div class="ed-item miss"><span>${esc(txt)}</span><span class="nolesson">sem lição no app</span></div>`;const all=ids.every(i=>S.done[i]);return`<div class="ed-item"><span>${all?'✓ ':''}${esc(txt)}</span><span class="inc ${C.lessons[ids[0]].inc||'media'}">${INC[C.lessons[ids[0]].inc]||''}</span><div class="ed-l">${ids.map(i=>`<button class="pill ${S.done[i]?'done':''}" style="--c:${C.discs[C.lessons[i].disc].color}" data-act="station" data-id="${i}"><i></i>${esc(C.lessons[i].t)}</button>`).join('')}</div></div>`}).join('')}`).join('')}</div></div>`}`;
  if(trilhaTab==='jornada'&&J){const keep=JN&&JN.t===t?JN:null;JN={t,J,from:keep?Math.min(keep.from,J.start):Math.max(0,J.start),to:keep?Math.max(keep.to,J.start+10):J.start+10};mountJourney();
   if(!keep){const cur=document.querySelector('.node.cur')||document.querySelector('.dayhdr.today');if(cur&&cur.getBoundingClientRect().top>innerHeight*.8)cur.scrollIntoView({block:'center'})}}
 }
@@ -6820,6 +6826,13 @@ function vPerfil(){
  <div class="card">${ds.map(d=>{const c=d.lessons.filter(l=>S.done[l]).length,acc=discAcc(d.lessons),g=S.diag?.disc?.[d.id];return`<div class="drow" style="--c:${d.color}"><span>${esc(d.name)}${g?` <span class="muted small">(diag. ${g.c}/${g.n})</span>`:''}</span><div class="bar"><i style="width:${c/d.lessons.length*100}%"></i></div><b>${acc==null?'–':Math.round(acc*100)+'%'}</b></div>`}).join('')}</div>
  <div class="sec"><h2>Conquistas</h2><span class="muted small">${Object.keys(S.badges).length} de ${BADGES.length}</span></div>
  <div class="badges">${BADGES.map(([id,n,dsc],i)=>`<div class="bdg ${S.badges[id]?'':'off'}">${medal(i)}<b>${n}</b><span class="muted small">${dsc}</span></div>`).join('')}</div>
+ <div class="sec"><h2>Criar trilha a partir de um edital</h2><span class="muted small">PDF com o conteúdo programático</span></div>
+ <div class="card edup"><p class="small muted" style="margin:0">Envie o PDF do edital. O app lê o texto no seu aparelho, identifica as disciplinas e os tópicos do conteúdo programático e monta uma trilha ligando cada tópico às lições existentes. Tópicos que ainda não têm lição ficam marcados no edital verticalizado.</p>
+  <label class="f">PDF do edital<input class="in" type="file" id="edFile" accept="application/pdf,.pdf"></label>
+  <div class="formgrid"><label class="f">Nome da trilha (opcional)<input class="in" id="edName" maxlength="60" placeholder="ex.: Prefeitura de Natal 2027"></label><label class="f">Data prevista da prova (opcional)<input class="in" type="date" id="edDate"></label></div>
+  <div class="row"><button class="btn" data-act="edgen">Gerar trilha</button></div><div id="edOut" class="edres" aria-live="polite"></div>
+  ${Object.entries(S.custom||{}).length?`<div class="edres"><b>Suas trilhas de edital</b>${Object.entries(S.custom).map(([id,c])=>`<div class="row" style="justify-content:space-between;margin-top:8px"><span>${esc(c.name)} <span class="muted small">· ${c.nL} lições · criada em ${fmtD(c.created)}</span></span><span class="row"><button class="btn ghost" data-act="edopen" data-id="${id}">Abrir</button><button class="btn ghost" style="color:var(--bad)" data-act="eddel" data-id="${id}">Excluir</button></span></div>`).join('')}</div>`:''}
+ </div>
  <div class="sec"><h2>Conta e preferências</h2></div>
  <div class="card"><div class="chk" style="margin-bottom:14px"><label><input type="checkbox" id="free"${P.free?' checked':''}>Liberar todas as estações (estudar fora de ordem)</label></div>
  <div class="row"><button class="btn ghost" data-act="rediag">Refazer diagnóstico</button><button class="btn ghost" data-act="editprof">Editar concursos e datas</button><button class="btn ghost" data-act="logout">Sair</button><button class="btn ghost" style="color:var(--bad)" data-act="reset">Zerar progresso</button></div></div>`;
@@ -6866,10 +6879,13 @@ function step(){const s=R.steps[R.i],L=s.L,col=C.discs[L.disc].color;R.ans=null;
  if(s.k==='th')body=`<span class="tag">${esc(C.discs[L.disc].name)} · ${esc(L.t)} · teoria ${R.steps.filter(x=>x.k==='th').indexOf(s)+1}/${L.th.length}</span><div class="card theory">${s.h}</div>`;
  else if(s.k==='f')body=`<span class="tag">Flashcard · ${esc(L.t)}</span><div class="flash"><div><b>${s.f[0]}</b><div class="back" id="bk" hidden>${s.f[1]}</div></div></div>`;
  else body=qHTML(s.q,L,undefined,s.ord);
- RUN.innerHTML=header(R.i/R.steps.length*100)+`<div class="rbody" style="--c:${col}">${R.title?`<p class="small muted">${esc(R.title)} · ${R.i+1}/${R.steps.length}</p>`:''}${body}</div><div class="foot" id="ft">${footIdle(s)}</div>`;RUN.scrollTop=0}
-function footIdle(s){if(s.k==='th')return`<span class="msg muted">Leia com calma.</span><button class="btn" data-act="next">Continuar</button>`;
- if(s.k==='f')return`<span class="msg muted">Tente lembrar antes de virar.</span><button class="btn" data-act="flip">Mostrar resposta</button>`;
- return`<span class="msg muted">Escolha uma resposta.</span><button class="btn" data-act="check" disabled>Verificar</button>`}
+ RUN.innerHTML=header(R.i/R.steps.length*100)+`<div class="rbody" style="--c:${col}">${R.title?`<p class="small muted">${esc(R.title)} · ${R.i+1}/${R.steps.length}</p>`:''}${body}</div><div class="foot" id="ft">${footIdle(s)}</div>`;RUN.scrollTop=0;
+ const done=R.res&&R.res[R.i];if(done&&s.k==='q'){R.ans=done.ans;R.locked=true;RUN.querySelectorAll('.op').forEach(b=>b.classList.toggle('sel',b.dataset.o===String(done.ans===true?'c':done.ans===false?'e':done.ans)));showFeedback(s,done.ok)}
+ else if(done&&s.k==='f'){const bk=$('#bk');if(bk)bk.hidden=false;$('#ft').innerHTML=`${backBtn()}<span class="msg muted">Você já avaliou este cartão.</span><button class="btn" data-act="next">Continuar</button>`}}
+const backBtn=()=>R&&R.i>0?`<button class="btn ghost backb" data-act="back" aria-label="Voltar">‹ Voltar</button>`:'';
+function footIdle(s){if(s.k==='th')return`${backBtn()}<span class="msg muted">Leia com calma.</span><button class="btn" data-act="next">Continuar</button>`;
+ if(s.k==='f')return`${backBtn()}<span class="msg muted">Tente lembrar antes de virar.</span><button class="btn" data-act="flip">Mostrar resposta</button>`;
+ return`${backBtn()}<span class="msg muted">Escolha uma resposta.</span><button class="btn" data-act="check" disabled>Verificar</button>`}
 /* arrastar alternativa para o lado = riscar (eliminar) */
 let SW=null;
 RUN.addEventListener('pointerdown',e=>{const b=e.target.closest('.opts.mc .op');if(!b||b.disabled)return;SW={b,x:e.clientX,y:e.clientY,dx:0,id:e.pointerId,moved:false}});
@@ -6882,11 +6898,14 @@ function toggleElim(b){if(!R)return;const v=b.dataset.o;R.el=R.el||{};const set=
  if(on&&b.classList.contains('sel')){b.classList.remove('sel');if(R.type==='sim'||R.type==='diag')R.a[R.i]=null;else{R.ans=null;const c=$('#ft [data-act=check]');if(c)c.disabled=true}}
  if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}}
 function choose(v){const s=R.steps[R.i];if(s.k!=='q'||R.locked)return;R.ans=v;RUN.querySelectorAll('.op').forEach(b=>b.classList.toggle('sel',b.dataset.o===String(v===true?'c':v===false?'e':v)));$('#ft [data-act=check]').disabled=false}
-function check(){const s=R.steps[R.i],q=s.q;if(R.ans===null)return;R.locked=true;const ok=isCE(q)?R.ans===q.c:R.ans===q.a;
+function check(){const s=R.steps[R.i],q=s.q;if(R.ans===null)return;R.locked=true;const ok=isCE(q)?R.ans===q.c:R.ans===q.a;(R.res=R.res||{})[R.i]={ans:R.ans,ok};
  const st=S.stats[s.id]||(S.stats[s.id]={c:0,w:0});ok?st.c++:st.w++;ok?R.right++:R.wrong++;logAns(s.L.disc,ok);
  RUN.querySelectorAll('.op').forEach(b=>{b.disabled=true;const v=b.dataset.o,isR=isCE(q)?(v==='c')===q.c:+v===q.a;if(isR)b.classList.add('right');else if(b.classList.contains('sel'))b.classList.add('wrong')});
  if(R.type==='review')srsGrade(s.id,ok);else if(!ok)S.srs[s.id]={box:0,due:today()};else if(S.srs[s.id]&&R.type==='practice')srsGrade(s.id,true);
- const ft=$('#ft');ft.className='foot '+(ok?'good':'bad');ft.innerHTML=`<div class="msg"><b>${ok?'Isso aí!':'Não foi dessa vez'}</b><span>${q.e}</span></div><button class="btn" data-act="next">Continuar</button>`;$('#ft [data-act=next]').focus()}
+ showFeedback(s,ok);$('#ft [data-act=next]').focus()}
+function showFeedback(s,ok){const q=s.q;RUN.querySelectorAll('.op').forEach(b=>{b.disabled=true;const v=b.dataset.o,isR=isCE(q)?(v==='c')===q.c:+v===q.a;if(isR)b.classList.add('right');else if(b.classList.contains('sel'))b.classList.add('wrong')});
+ const ft=$('#ft');ft.className='foot '+(ok?'good':'bad');ft.innerHTML=`${backBtn()}<div class="msg"><b>${ok?'Isso aí!':'Não foi dessa vez'}</b><span>${q.e}</span></div><button class="btn" data-act="next">Continuar</button>`}
+function back(){if(!R||!R.steps||R.i<=0)return;R.i--;step()}
 function srsGrade(id,ok){const it=S.srs[id]||{box:0};if(ok){it.box=Math.min(BOXES.length-1,it.box+1);it.due=addDays(today(),BOXES[it.box])}else{it.box=0;it.due=addDays(today(),1)}S.srs[id]=it;S.reviews++}
 function next(){R.i++;if(R.i>=R.steps.length)finish();else step()}
 function flip(){$('#bk').hidden=false;$('#ft').innerHTML=`<span class="msg muted">Você lembrou?</span><button class="btn ghost" data-act="fg" data-v="0">Errei</button><button class="btn" data-act="fg" data-v="1">Lembrei</button>`}
@@ -7021,8 +7040,8 @@ document.addEventListener('click',e=>{
  else if(a==='sim')startSim();
  else if(a==='task')onTask(b);
  else if(a==='close'){if(ED){clearInterval(ED.tick);ED=null;closeRun();return}if(R&&R.type==='sim'&&R.tick){finishSim();return}if(R&&R.type==='diag'&&!S.diag){RUN.hidden=true;R=null;$('#onb').hidden=false;return}closeRun()}
- else if(a==='check')check();else if(a==='next')next();else if(a==='flip')flip();
- else if(a==='fg'){const s=R.steps[R.i];srsGrade(s.id,d.v==='1');d.v==='1'?R.right++:R.wrong++;next()}
+ else if(a==='check')check();else if(a==='next')next();else if(a==='back')back();else if(a==='flip')flip();
+ else if(a==='fg'){const s=R.steps[R.i];(R.res=R.res||{})[R.i]={f:1};srsGrade(s.id,d.v==='1');d.v==='1'?R.right++:R.wrong++;next()}
  else if(a==='blank'){R.a[R.i]=null;if(R.type==='diag'&&R.i<R.qs.length-1)R.i++;simStep()}
  else if(a==='jump'){R.i=+d.j;simStep()}else if(a==='snext'){R.i++;simStep()}else if(a==='prev'){R.i--;simStep()}else if(a==='finish')finishSim();
  else if(a==='jnprev'){JN.from=Math.max(0,JN.from-7);mountJourney()}
@@ -7054,6 +7073,7 @@ document.addEventListener('keydown',e=>{
  if(R.type==='sim'||R.type==='diag'){const s=R.qs[R.i];if(isCE(s.q)){if(k==='c')simChoose(true);if(k==='e')simChoose(false)}else{const j=Math.max('abcde'.indexOf(k),'12345'.indexOf(k));if(j>=0&&j<s.q.o.length)simChoose(s.ord[j])}
   if(k==='arrowright'&&R.i<R.qs.length-1){R.i++;simStep()}if(k==='arrowleft'&&R.i>0){R.i--;simStep()}return}
  const s=R.steps?.[R.i];
+ if(k==='arrowleft'&&R.steps&&R.i>0){e.preventDefault();back();return}
  if(k==='enter'){const btn=RUN.querySelector('#ft [data-act=next],#ft [data-act=check]:not([disabled]),#ft [data-act=flip],.foot [data-act=close]');if(btn){e.preventDefault();btn.click()}return}
  if(!s||s.k!=='q'||R.locked)return;if(isCE(s.q)){if(k==='c')choose(true);if(k==='e')choose(false)}else{const j=Math.max('abcde'.indexOf(k),'12345'.indexOf(k));if(j>=0&&j<s.q.o.length)choose(s.ord?s.ord[j]:j)}});
 addEventListener('hashchange',()=>{$('#sheet').hidden=true;render()});
@@ -7187,6 +7207,85 @@ document.addEventListener('click',e=>{const b=e.target.closest('.xq .qo');if(!b)
 // toque na ilustração para ampliar
 document.addEventListener('click',e=>{const z=e.target.closest('.zoomfig');if(z){z.remove();return}
  const sv=e.target.closest('.theory .ill svg');if(!sv)return;const f=sv.closest('figure').cloneNode(true);const d=document.createElement('div');d.className='zoomfig';d.appendChild(f);document.body.appendChild(d)});
+
+/* ================= trilha gerada a partir do PDF de um edital ================= */
+const PDFJS_URL=window.__PDFJS_URL||'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
+function loadPdfJs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);return new Promise((ok,bad)=>{const sc=document.createElement('script');sc.src=PDFJS_URL+'pdf.min.js';
+ sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_URL+'pdf.worker.min.js';ok(window.pdfjsLib)};sc.onerror=()=>bad(new Error('Não consegui carregar o leitor de PDF. Verifique a conexão com a internet.'));document.head.appendChild(sc)})}
+async function pdfLines(file){const lib=await loadPdfJs();const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;const lines=[];
+ for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p);const tc=await pg.getTextContent();const rows={};
+  tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const y=Math.round(it.transform[5]/2.5);(rows[y]=rows[y]||[]).push(it)});
+  Object.keys(rows).map(Number).sort((a,b)=>b-a).forEach(y=>{const t=rows[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(' ').replace(/\s+/g,' ').trim();if(t)lines.push(t)})}
+ return lines}
+const ED_STOP=new Set('que dos das com por nas nos uma uns sem seu sua ele ela sao ser ter foi mas ate art seg the and lei leis para pela pelo pelas pelos como sobre entre apos ate arts demais outros outras outro outra forma formas nocoes nocao conceito conceitos geral gerais aspectos principais tipos meio meios suas seus sua seu esta este estes estas nossa nosso dentre mesmo mesma acordo conforme respectivas respectivos relativas relativos alteracoes alteracao posteriores atualizada atualizado vigente redacao dada'.split(' '));
+function edTok(s){const n=String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/(\d)\.(\d{3})/g,'$1$2');
+ return n.split(/[^a-z0-9]+/).filter(w=>(/^\d{3,}$/.test(w))||(w.length>=3&&!/^\d/.test(w)&&!ED_STOP.has(w))).map(w=>/^\d/.test(w)?w:w.length>=7?w.slice(0,6):w.replace(/s$/,''))}
+let ED_IDX=null;
+function edIndex(){if(ED_IDX)return ED_IDX;const docs=[],df={};
+ for(const L of Object.values(C.lessons)){const head={},body={};edTok(L.t+' '+(L.ed||'')).forEach(t=>head[t]=(head[t]||0)+1);
+  edTok(L.th.join(' ').replace(/<[^>]+>/g,' ')).forEach(t=>body[t]=(body[t]||0)+1);
+  new Set([...Object.keys(head),...Object.keys(body)]).forEach(t=>df[t]=(df[t]||0)+1);docs.push({id:L.id,head,body})}
+ const N=docs.length,idf={};for(const t in df)idf[t]=Math.log(1+N/df[t]);return ED_IDX={docs,idf}}
+function edMatch(topic,idx,boost){const tk=[...new Set(edTok(topic))].filter(t=>idx.idf[t]);if(!tk.length)return[];
+ const sc=idx.docs.map(d=>{let s=0,hit=0,num=0,hh=0;for(const t of tk){const h=d.head[t]||0,b=d.body[t]||0;if(h||b){hit++;const isN=/^\d{4,}$/.test(t)&&!/^(19|20)\d\d$/.test(t);s+=idx.idf[t]*(3*Math.min(1,h)+Math.min(2,Math.log1p(b)))*(isN?3:1);if(isN&&h)num++;if(h)hh++}}if(boost&&boost.size){const dd=C.lessons[d.id].disc;s*=boost.has(dd)?1.6:.55}return{id:d.id,s,hit,num,hh}}).sort((a,b)=>b.s-a.s);
+ const best=sc[0];if(!best||best.s<4||(best.hit<2&&!best.num&&!best.hh))return[];
+ return sc.filter((x,i)=>i===0||(i<3&&x.s>=best.s*.85&&best.s>=7&&x.hit>=2&&x.hh>=1&&(!best.num||x.num)&&(!boost||!boost.size||C.lessons[x.id].disc===C.lessons[best.id].disc))).map(x=>x.id)}
+function edParse(lines){
+ const freq={};lines.forEach(l=>freq[l]=(freq[l]||0)+1);
+ let L=lines.filter(l=>freq[l]<4&&!/^(p[aá]gina\s*)?\d+(\s*(de|\/)\s*\d+)?$/i.test(l));
+ const i0=L.findIndex(l=>/conte[uú]dos?\s+program[aá]tic|objetos?\s+de\s+avalia|conhecimentos\s+exigidos/i.test(l));
+ if(i0>=0){L=L.slice(i0+1);const iEnd=L.findIndex((l,i)=>i>5&&/^(ANEXO\s+[IVXL]+\b(?!.*CONTE)|CRONOGRAMA\b)/i.test(l));if(iEnd>0)L=L.slice(0,iEnd)}
+ const headRe=/^([A-ZÀ-ÖØ-Þ0-9][A-ZÀ-ÖØ-Þ0-9 ,.\-–()\/ºª]{3,90}?)\s*[:\-–]\s+(.*)$/;
+ const isHead=l=>{const letters=l.replace(/[^A-Za-zÀ-ÿ]/g,'');if(letters.length<4||l.length>95)return false;return letters.replace(/[^A-ZÀ-ÖØ-Þ]/g,'').length/letters.length>.85};
+ const blocks=[];let cur=null;const push=()=>{if(cur&&cur.text.trim())blocks.push(cur)};
+ const subjRe=/^((?:L[ií]ngua Portuguesa|L[ií]ngua Inglesa|Matem[aá]tica(?: Financeira)?|Racioc[ií]nio L[oó]gico(?:[- ]Matem[aá]tico)?|Inform[aá]tica|Atualidades|Estat[ií]stica|Contabilidade(?: [A-ZÀ-ÿa-zà-ÿ]+)?|Arquivologia|Seguridade Social|Realidade (?:Brasileira|do [A-Z]{2})|(?:No[cç][oõ]es de |Conhecimentos (?:sobre |de |em )?)?(?:Direito|Legisla[cç][aã]o|Administra[cç][aã]o|[EÉ]tica|Inform[aá]tica|Gest[aã]o)(?: [A-Za-zÀ-ÿ\/]+){0,5}))\s*(?:[:\-–]\s*(.*))?$/;
+ for(let li=0;li<L.length;li++){const l=L[li];const m=l.match(headRe);const ms=!m&&l.length<160?l.match(subjRe):null;
+  const nx=L[li+1]||'';if(!m&&!ms&&l.length<90&&/^[A-ZÀ-Ý]/.test(l)&&!/[.;,:]$/.test(l.trim())&&/^\s*1\s*[.)\-–]/.test(nx)&&!/^\s*\d/.test(l)){push();cur={name:l.trim(),text:''};continue}
+  if(ms&&(ms[2]||ms[1].length===l.trim().length)){push();cur={name:ms[1].trim(),text:ms[2]||''};continue}
+  if(m&&isHead(m[1])){push();cur={name:m[1].trim(),text:m[2]};continue}
+  if(isHead(l)){push();cur={name:l.replace(/[:\-–]\s*$/,'').trim(),text:''};continue}
+  if(!cur)cur={name:'Conteúdo do edital',text:''};cur.text+=' '+l}
+ push();
+ const nice=s=>s.toLowerCase().replace(/(^|\s|\()([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E|Em|A|O)\b/g,w=>w.toLowerCase());
+ return blocks.map(b=>{let parts=b.text.replace(/\s+/g,' ').split(/\s(?=\d{1,2}(?:\.\d{1,2})*\.?\s+[A-ZÀ-ÖØ-Þ])/);
+  const tps=[];parts.forEach(p=>{p=p.replace(/^\d{1,2}(?:\.\d{1,2})*\.?\s+/,'').trim();if(!p)return;
+   const sub=p.length>200?p.split(/;\s+|\.\s+(?=[A-ZÀ-ÖØ-Þ])/):[p];sub.forEach(x=>{x=x.replace(/[.;,\s]+$/,'').trim();if(x.length>=8&&/[a-zà-ÿ]{3}/i.test(x))tps.push(x.length>240?x.slice(0,237)+'…':x)})});
+  return{name:nice(b.name),topics:tps}}).filter(b=>b.topics.length)}
+function edBuild(blocks,meta){const idx=edIndex(),order=[],ed=[];let nT=0,nM=0;
+ blocks.forEach(b=>{const pre={};b.topics.forEach(t=>{const m=edMatch(t,idx);if(m[0]){const d=C.lessons[m[0]].disc;pre[d]=(pre[d]||0)+1}});const mx=Math.max(0,...Object.values(pre));const boost=new Set(Object.keys(pre).filter(d=>pre[d]>=2&&pre[d]>=mx*.3));
+  const tps=b.topics.map(t=>{const m=edMatch(t,idx,boost);nT++;if(m.length)nM++;m.forEach(id=>{if(!order.includes(id))order.push(id)});return[t,m]});
+  const cnt={};tps.forEach(([,m])=>m.forEach(id=>{const d=C.lessons[id].disc;cnt[d]=(cnt[d]||0)+1}));
+  ed.push([Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]?.[0]||'ext',b.name,tps])});
+ const by={},dor=[];order.forEach(id=>{const d=C.lessons[id].disc;if(!by[d]){by[d]=[];dor.push(d)}by[d].push(id)});
+ const w={};dor.forEach(d=>w[d]=Math.max(.04,by[d].length/(order.length||1)));
+ const ce=meta.style==='ce',n=ce?60:Math.min(60,Math.max(20,Math.round(order.length*1.5)));
+ return{name:meta.name,full:'Trilha gerada a partir do edital',style:meta.style,red:false,discs:dor.map(d=>[d,by[d]]),w,
+  sim:{n,min:ce?Math.round(n*1.5):n*3,label:`${n} ${ce?'itens certo/errado':'questões de múltipla escolha'} (simulado do app)`},
+  exam:`Trilha gerada automaticamente a partir do PDF "${meta.file}": ${nT} tópicos lidos, ${nM} ligados a lições do app${nT-nM?` e ${nT-nM} ainda sem lição (aparecem no edital verticalizado como "sem lição no app")`:''}. Confira o edital verticalizado e ajuste os estudos com o edital oficial em mãos.`,
+  ed,created:today(),nT,nM,nL:order.length}}
+function regCustom(){for(const[id,t]of Object.entries(S.custom||{})){TRACKS[id]={id,custom:true,...t};EDITAL[id]=t.ed}}
+async function edGen(){const f=$('#edFile')?.files?.[0],out=$('#edOut');if(!f){out.innerHTML='<span style="color:var(--bad)">Escolha o PDF do edital.</span>';return}
+ const btn=$('[data-act=edgen]');btn.disabled=true;out.textContent='Lendo o PDF…';
+ try{const lines=await pdfLines(f);const all=lines.join(' ');if(all.replace(/\s/g,'').length<400)throw new Error('Não encontrei texto nesse PDF. Se ele for digitalizado (imagem), o app não consegue ler: procure a versão em texto no site da banca.');
+  out.textContent='Identificando disciplinas e tópicos…';await new Promise(r=>setTimeout(r,30));
+  const blocks=edParse(lines);if(!blocks.length)throw new Error('Não encontrei o conteúdo programático nesse PDF.');
+  const style=/cebraspe|cespe/i.test(all)?'ce':'mc';
+  const guess=(lines.slice(0,40).find(l=>/concurso|edital/i.test(l)&&l.length<120)||'').replace(/\s+/g,' ');
+  const name=($('#edName').value.trim()||guess||f.name.replace(/\.pdf$/i,'')).slice(0,60);
+  const T=edBuild(blocks,{name,style,file:f.name});if(!T.nL)throw new Error('Li o edital, mas nenhum tópico corresponde às lições do app.');
+  const id='u'+Date.now().toString(36);S.custom=S.custom||{};S.custom[id]=T;regCustom();
+  S.profile.tracks=[...new Set([...(S.profile.tracks||[]),id])];const dt=$('#edDate').value;S.profile.exam=S.profile.exam||{};
+  if(dt){S.profile.exam[id]=dt;S.plans[id]=genPlan(id,{exam:dt,hours:S.profile.hours||2,wdays:S.profile.wdays||[1,2,3,4,5,6],weak:[]})}
+  save();
+  out.innerHTML=`<b>Trilha "${esc(name)}" criada.</b><ul><li>${blocks.length} disciplinas e ${T.nT} tópicos encontrados no edital</li><li>${T.nM} tópicos ligados a ${T.nL} lições do app</li>${T.nT-T.nM?`<li>${T.nT-T.nM} tópicos ainda sem lição no app (ficam marcados no edital verticalizado)</li>`:''}<li>Estilo das questões: ${style==='ce'?'certo/errado (Cebraspe)':'múltipla escolha'}</li></ul><button class="btn" data-act="edopen" data-id="${id}">Abrir a trilha</button>`}
+ catch(e){out.innerHTML=`<span style="color:var(--bad)">${esc(e.message||String(e))}</span>`}
+ btn.disabled=false}
+function edDel(id){delete S.custom[id];delete TRACKS[id];delete EDITAL[id];delete S.plans[id];S.profile.tracks=(S.profile.tracks||[]).filter(t=>t!==id);if(S.profile.exam)delete S.profile.exam[id];
+ if(!S.profile.tracks.length)S.profile.tracks=['cnu'];if(S.track===id)S.track=S.profile.tracks[0];save();render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='edgen')edGen();
+ else if(a==='edopen'){S.track=b.dataset.id;save();location.hash='#trilha';render();scrollTo(0,0)}
+ else if(a==='eddel'){const id=b.dataset.id;dialog('Excluir esta trilha?',`A trilha "${S.custom?.[id]?.name||''}" e o cronograma dela serão removidos. As lições concluídas continuam valendo nas outras trilhas.`,'Excluir',()=>edDel(id))}});
 
 }
 </script></body></html>
