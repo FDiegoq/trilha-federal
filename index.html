@@ -6529,7 +6529,7 @@ const dow=s=>new Date(s+'T12:00:00').getDay();
 const fmtD=s=>s?s.split('-').reverse().join('/'):'';
 const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const isCE=q=>'c' in q;
+const isCE=q=>!!q&&typeof q==='object'&&'c' in q;
 const qKey=(id,k,i)=>id+'|'+k+'|'+i;
 function getItem(key){if(key.startsWith('R:')){const it=REAL.map[key];return it?{k:'q',...it}:null}const [id,k,i]=key.split('|'),L=C.lessons[id];if(!L)return null;
  if(k==='f')return L.f[+i]?{k:'f',f:L.f[+i],L,id:key}:null;const q=(k==='q'?L.q:L.b)[+i];return q?{k:'q',q,L,id:key}:null}
@@ -6856,7 +6856,7 @@ function stationSheet(id){
 let R=null;const RUN=$('#run');
 function openRun(){RUN.dataset.t0=Date.now();RUN.hidden=false;document.body.style.overflow='hidden';$('#sheet').hidden=true}
 function closeRun(){logMin(Date.now()-(+RUN.dataset.t0||Date.now()));RUN.dataset.t0='';save();RUN.hidden=true;document.body.style.overflow='';if(R&&R.tick)clearInterval(R.tick);R=null;render()}
-const withOrd=x=>{if(!isCE(x.q))x.ord=x.q.real?x.q.o.map((_,i)=>i):shuffle(x.q.o.map((_,i)=>i));return x};
+const withOrd=x=>{if(x.q&&!isCE(x.q))x.ord=x.q.real?x.q.o.map((_,i)=>i):shuffle(x.q.o.map((_,i)=>i));return x};
 function startLesson(id,theoryOnly){const L=C.lessons[id];
  const steps=[...L.th.map(h=>({k:'th',h,L})),...(theoryOnly?[]:L.q.map((q,i)=>withOrd({k:'q',q,L,id:qKey(id,'q',i)})))];
  R={type:theoryOnly?'theory':'lesson',L,steps,i:0,right:0,wrong:0,ans:null};openRun();step()}
