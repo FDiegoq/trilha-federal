@@ -4698,6 +4698,1168 @@ ${X.ul(['<b>Qualidade de vida no trabalho</b>: ergonomia, pausas, prevenção de
 X.sum(['O servidor do INSS é agente de desenvolvimento social: escuta, linguagem simples, empatia, orientação correta.','Prioridade (Lei 10.048): PcD, idosos 60+, gestantes, lactantes, criança de colo, obesos, mobilidade reduzida; 80+ têm prioridade especial.','QVT: ergonomia, pausas, LER/DORT, burnout; PASS/SIASS.','Assédio moral = conduta abusiva reiterada; denunciar nos canais.'])
 ]);
 
+// ===== Noções de Direito (CNU, INSS, UERN, TJRN, IFRN) — teoria didática =====
+C.rw('d1',[
+`<h4>Para começar: o artigo mais importante da Constituição</h4>
+<p>O <b>art. 5º</b> é a lista dos direitos que protegem cada pessoa contra abusos — inclusive do próprio Estado. Ele garante a <b>brasileiros e estrangeiros residentes</b> a inviolabilidade de cinco direitos-base, e o STF estende essa proteção também ao estrangeiro <b>em trânsito</b> (o turista).</p>
+${F.hub('Art. 5º',[['Vida',''],['Liberdade',''],['Igualdade',''],['Segurança',''],['Propriedade','']],'Os cinco direitos fundamentais do caput.',{cr:46,rx:170,ry:90,bw:110})}
+${X.ul(['Direitos fundamentais têm <b>aplicação imediata</b>.','Não são <b>absolutos</b>: quando colidem, um pode ser limitado em favor de outro.'])}`,
+
+`<h4>A casa é asilo inviolável</h4>
+<p>Ninguém pode entrar na sua casa sem o seu consentimento. As exceções dependem do <b>motivo</b> e da <b>hora</b>:</p>
+${F.table(['Motivo','Quando pode entrar'],[['Flagrante delito','A qualquer hora'],['Desastre','A qualquer hora'],['Prestar socorro','A qualquer hora'],['Ordem judicial','Só durante o DIA']],'',{w:[18,20]})}
+${X.q('A polícia tem um mandado judicial de busca. Pode cumpri-lo às 23h sem consentimento do morador?',['Sim, com ordem judicial vale qualquer hora','Não: por ordem judicial, só durante o dia','Sim, se houver testemunhas'],1,'Ordem judicial = só de dia. Flagrante, desastre ou socorro = qualquer hora.')}`,
+
+`<h4>Liberdades que mais caem</h4>
+${X.ul(['<b>Legalidade</b>: ninguém é obrigado a fazer ou deixar de fazer algo senão em virtude de <b>lei</b>.','<b>Manifestação do pensamento</b>: livre, mas é <b>vedado o anonimato</b>.','<b>Reunião</b>: pacífica, sem armas, em local aberto — <b>independe de autorização</b>, basta <b>aviso prévio</b>.','<b>Associação</b>: livre para fins lícitos; vedada a de caráter paramilitar.','Livre exercício de qualquer trabalho, atendidas as qualificações da lei; garantido o direito de herança; não haverá tribunal de exceção.','A lei não prejudicará o <b>direito adquirido</b>, o <b>ato jurídico perfeito</b> e a <b>coisa julgada</b>.'])}
+${F.cols([['Suspender uma associação',3,['Basta decisão judicial']],['Dissolver uma associação',6,['Só com decisão judicial TRANSITADA EM JULGADO']]],'',{vs:'×'})}`,
+
+`<h4>Os crimes mais graves</h4>
+${F.cols([['Inafiançáveis e IMPRESCRITÍVEIS',6,['Racismo','Ação de grupos armados contra a ordem constitucional e o Estado Democrático']],['Inafiançáveis e insuscetíveis de graça ou anistia',4,['Tortura','Tráfico de drogas','Terrorismo','Hediondos']]],'Macete: "RAÇÃO" é imprescritível (Racismo + AÇÃO armada); "TTTH" não tem graça nem anistia.')}
+${X.tip('Tortura <b>prescreve</b>; o que não prescreve é racismo e ação de grupos armados. Pegadinha clássica.')}`,
+
+`<h4>Prisão civil e sigilo telefônico</h4>
+<p>No Brasil, ninguém vai preso por dívida — com uma única exceção hoje admitida:</p>
+${F.cols([['Permitida',5,['Devedor de pensão alimentícia']],['Não permitida',6,['Depositário infiel (Súmula Vinculante 25)']]],'',{vs:'×'})}
+<p>O <b>sigilo das comunicações telefônicas</b> só pode ser quebrado por <b>ordem judicial</b>, para <b>investigação criminal</b> ou <b>instrução processual penal</b>.</p>`,
+
+X.sum(['Art. 5º: brasileiros e estrangeiros residentes (STF: também em trânsito); vida, liberdade, igualdade, segurança, propriedade. Aplicação imediata; não absolutos.','Casa: flagrante, desastre, socorro a qualquer hora; ordem judicial só de dia.','Pensamento livre, vedado anonimato. Reunião: aviso prévio, sem autorização. Associação: suspensão por decisão judicial; dissolução só com trânsito em julgado.','Imprescritíveis: racismo e ação armada. Sem graça/anistia: tortura, tráfico, terrorismo, hediondos.','Prisão civil só do devedor de alimentos (SV 25). Sigilo telefônico: ordem judicial, fins penais.'])
+]);
+
+C.rw('d2',[
+`<h4>Para começar: o que fazer quando um direito é violado</h4>
+<p>Ter direitos no papel não basta: é preciso um meio de exigi-los. Os <b>remédios constitucionais</b> são ações específicas para defender direitos fundamentais. A chave é saber <b>qual direito</b> cada um protege.</p>
+${F.table(['Remédio','Protege','Exemplo'],[['Habeas corpus','Liberdade de LOCOMOÇÃO','Preso ilegalmente'],['Habeas data','Acesso/retificação de dados DA PRÓPRIA PESSOA','Corrigir seus dados num cadastro público'],['Mandado de segurança','Direito líquido e certo (resto)','Candidato barrado ilegalmente'],['Mandado de injunção','Falta de norma que regulamente um direito','Direito que depende de lei nunca feita'],['Ação popular','Patrimônio público, moralidade, meio ambiente, patrimônio histórico','Cidadão contra contrato superfaturado']],'',{w:[13,20,18]})}`,
+
+`<h4>Habeas corpus e habeas data</h4>
+${F.cols([['Habeas corpus',1,['Liberdade de ir e vir','Qualquer pessoa pode impetrar','Não precisa de advogado','Gratuito']],['Habeas data',2,['Informações da PRÓPRIA pessoa','Em bancos de dados públicos ou de caráter público','Para conhecer ou retificar','Gratuito']]],'',{vs:'×'})}
+${X.tip('HC não cabe contra o <b>mérito</b> de punições disciplinares militares (art. 142, §2º), mas cabe para verificar a <b>legalidade</b> delas.')}`,
+
+`<h4>Mandado de segurança</h4>
+<p>É o remédio "residual": protege <b>direito líquido e certo</b> (comprovável por documentos, sem precisar de perícia ou testemunhas) que <b>não</b> seja amparado por HC ou HD, contra ilegalidade ou abuso de autoridade.</p>
+${X.ex('Você pede uma certidão a um órgão público e ela é negada sem motivo. O remédio é o <b>mandado de segurança</b> — não o habeas data, que é só para dados sobre você mesmo. (O direito de petição e a obtenção de certidões independem de taxas.)')}
+${F.hub('MS coletivo',[['Partido político','com representação no Congresso',1],['Organização sindical','',2],['Entidade de classe','',3],['Associação','constituída há pelo menos 1 ano',4]],'Quem pode impetrar o mandado de segurança coletivo.',{cr:50,rx:170,ry:90,bw:150})}`,
+
+`<h4>Mandado de injunção e ação popular</h4>
+${X.ul(['<b>Mandado de injunção</b>: a Constituição garante um direito, mas ele depende de uma lei que nunca foi feita. O MI combate essa omissão.','<b>Ação popular</b>: proposta por qualquer <b>cidadão</b> (eleitor) para anular ato lesivo ao patrimônio público, à moralidade administrativa, ao meio ambiente ou ao patrimônio histórico e cultural. O autor fica <b>isento de custas</b>, salvo má-fé comprovada.'])}
+${X.q('Um eleitor quer anular um contrato da prefeitura que lesa o patrimônio público. Qual ação?',['Mandado de segurança','Ação popular','Habeas data'],1,'Ação popular: cidadão + ato lesivo ao patrimônio público.')}`,
+
+X.sum(['HC: locomoção, qualquer pessoa, sem advogado, gratuito.','HD: dados da própria pessoa em bancos públicos, gratuito.','MS: direito líquido e certo não amparado por HC/HD; certidão negada → MS. Coletivo: partido com representação, sindicato, entidade de classe, associação com 1 ano.','MI: falta de norma regulamentadora. Ação popular: cidadão, isento de custas salvo má-fé.'])
+]);
+
+C.rw('d3',[
+`<h4>Para começar: direitos que exigem ação do Estado</h4>
+<p>Os direitos individuais pedem que o Estado <b>não atrapalhe</b> (não prenda ilegalmente, não censure). Já os <b>direitos sociais</b> exigem que o Estado <b>faça</b> algo: ofereça escola, posto de saúde, transporte.</p>
+${F.hub('Direitos sociais (art. 6º)',[['Educação',''],['Saúde',''],['Alimentação',''],['Trabalho',''],['Moradia',''],['Transporte',''],['Lazer',''],['Segurança',''],['Previdência',''],['Proteção à maternidade e à infância',''],['Assistência aos desamparados','']],'Os 11 direitos sociais do art. 6º.',{cr:58,rx:200,ry:126,bw:108,cy:156})}
+<p>Do art. 7º (trabalhadores): salário mínimo, 13º, férias com 1/3 a mais, licença-gestante de 120 dias, licença-paternidade, FGTS, seguro-desemprego.</p>`,
+
+`<h4>Quem é brasileiro nato</h4>
+${F.tree('Brasileiro nato',[['Nasceu no Brasil','',1,['Mesmo de pais estrangeiros','Salvo se os pais estrangeiros estiverem a serviço do país deles']],['Nasceu no exterior, pai ou mãe brasileiro a serviço do Brasil','',2,[]],['Nasceu no exterior, pai ou mãe brasileiro','',3,['Registrado em repartição brasileira','Ou vem morar no Brasil e opta']]],'',{rw:200})}
+<p><b>Cargos privativos de brasileiro nato</b>: Presidente e Vice, Presidentes da Câmara e do Senado, Ministro do STF, carreira diplomática, oficial das Forças Armadas e Ministro da Defesa.</p>
+${X.ana('Repare na lógica: são os cargos da <b>linha sucessória</b> da Presidência, mais quem cuida da <b>defesa</b> e da <b>diplomacia</b>.','Por que esses cargos?')}`,
+
+`<h4>Naturalização e perda da nacionalidade</h4>
+${F.cols([['Países de língua portuguesa',2,['1 ano ininterrupto de residência','Idoneidade moral']],['Demais estrangeiros',3,['15 anos ininterruptos de residência','Sem condenação penal']]],'Naturalização extraordinária/ordinária.',{vs:'×'})}
+<p>Perde-se a nacionalidade por <b>cancelamento da naturalização</b> por sentença judicial (fraude ou atentado contra a ordem constitucional) ou por <b>pedido expresso</b> do brasileiro (EC 131/2023).</p>`,
+
+`<h4>Voto e idades mínimas</h4>
+${F.cols([['Voto obrigatório',1,['18 a 70 anos']],['Voto facultativo',3,['16 e 17 anos','Maiores de 70','Analfabetos']]],'',{vs:'×'})}
+${F.scale([['18','Vereador',5],['21','Deputado, Prefeito, Vice, juiz de paz',2],['30','Governador e Vice',1],['35','Presidente, Vice e Senador',4]],'Idades mínimas para ser eleito.')}
+<p>São inelegíveis os inalistáveis e os analfabetos. É vedada a <b>cassação</b> de direitos políticos; só há perda ou suspensão nos casos do art. 15 (ex.: condenação criminal transitada em julgado, enquanto durarem os efeitos; improbidade).</p>`,
+
+X.sum(['Direitos sociais (art. 6º): educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência, maternidade/infância, assistência.','Nato: nascido no Brasil (salvo pais estrangeiros a serviço do seu país); no exterior com pai/mãe a serviço do Brasil; no exterior registrado ou que opta.','Privativos de nato: linha sucessória, STF, diplomacia, oficial das Forças Armadas, Ministro da Defesa.','Naturalização: língua portuguesa 1 ano; demais 15 anos sem condenação.','Voto obrigatório 18–70; facultativo 16–17, 70+, analfabetos. Idades: 35, 30, 21, 18. Vedada a cassação.'])
+]);
+
+C.rw('d4',[
+`<h4>Para começar: as regras do jogo para quem trabalha no Estado</h4>
+<p>Os arts. 37 a 41 da Constituição dizem como a Administração Pública deve funcionar e quais regras valem para os servidores. Tudo começa pelos <b>princípios</b> do art. 37:</p>
+${F.hub('LIMPE',[['Legalidade','só faz o que a lei permite',1],['Impessoalidade','sem favorecer ou perseguir',2],['Moralidade','ética e boa-fé',3],['Publicidade','transparência',4],['Eficiência','resultados (EC 19/98)',5]],'Princípios expressos da Administração Pública.',{cr:46,rx:180,ry:100,bw:140})}
+${X.ana('Para o particular, legalidade é "pode tudo o que a lei não proíbe". Para o administrador, é "só pode o que a lei autoriza".')}`,
+
+`<h4>Concurso, cargos em comissão e funções de confiança</h4>
+${F.raw(`<rect x="20" y="30" width="240" height="44" rx="10" class="k1"/><text x="140" y="52" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13.5px;font-weight:650">validade: até 2 anos</text>
+<rect x="264" y="30" width="236" height="44" rx="10" class="k3"/><text x="382" y="52" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13.5px;font-weight:650">prorrogação: 1 vez, por igual período</text>
+<text x="20" y="20" class="tm" style="font-size:12px">homologação</text><text x="500" y="96" text-anchor="end" class="tm" style="font-size:12px">máximo de 4 anos no total</text>`,104,'Prazo de validade do concurso.')}
+${F.cols([['Cargo em comissão',1,['Livre nomeação e exoneração','Direção, chefia e assessoramento','Pode ser ocupado por quem não é servidor']],['Função de confiança',3,['Exclusiva de servidor efetivo','Direção, chefia e assessoramento']]],'',{vs:'×'})}`,
+
+`<h4>Acumulação de cargos</h4>
+<p>A regra é <b>não</b> acumular cargos públicos remunerados. As exceções exigem <b>compatibilidade de horários</b>:</p>
+${F.cols([['Permitido',5,['2 cargos de professor','1 de professor + 1 técnico ou científico','2 de profissionais de saúde com profissão regulamentada']],['Não permitido',6,['2 cargos administrativos','Técnico + técnico','Qualquer combinação fora da lista']]],'',{vs:'×'})}
+${X.q('Uma enfermeira concursada no hospital estadual pode assumir também um cargo de enfermeira no município?',['Não, nunca','Sim, se houver compatibilidade de horários','Só com autorização do prefeito'],1,'Dois cargos de profissionais de saúde regulamentados, com horários compatíveis.')}`,
+
+`<h4>Estabilidade e disponibilidade</h4>
+${F.flow([['Posse e exercício','',1],['3 anos de efetivo exercício','+ avaliação especial de desempenho',3],['Estável','',5]],'')}
+${F.cols([['O estável só perde o cargo por',6,['Sentença judicial transitada em julgado','Processo administrativo com ampla defesa','Avaliação periódica de desempenho']],['Cargo extinto ou desnecessário',2,['O estável fica em DISPONIBILIDADE','Remuneração proporcional ao tempo de serviço','Até ser aproveitado em outro cargo']]],'')}`,
+
+`<h4>Responsabilidade, teto e mandato eletivo</h4>
+${X.ul(['<b>Responsabilidade do Estado</b> (art. 37, §6º): <b>objetiva</b> — a vítima não precisa provar culpa. O Estado pode cobrar do agente (regresso) se ele agiu com dolo ou culpa.','<b>Teto</b>: subsídio dos Ministros do STF. Subteto do Executivo estadual: Governador; municipal: Prefeito.','<b>Greve</b> do servidor: nos termos de lei específica (até ela existir, aplica-se a lei do setor privado, segundo o STF). Sindicalização é livre.'])}
+${F.table(['Mandato','O que acontece com o cargo'],[['Federal, estadual ou distrital','Afasta-se do cargo'],['Prefeito','Afasta-se; pode optar pela remuneração'],['Vereador','Com compatibilidade de horários, acumula; sem ela, afasta-se e opta']],'Servidor eleito (art. 38).',{w:[16,26]})}`,
+
+X.sum(['LIMPE: legalidade, impessoalidade, moralidade, publicidade, eficiência (EC 19/98).','Concurso: até 2 anos + 1 prorrogação igual. Comissão: livre nomeação; função de confiança: só efetivos.','Acumulação só com horários compatíveis: 2 professor; professor + técnico/científico; 2 de saúde.','Estabilidade após 3 anos + avaliação especial; perda por sentença transitada, PAD ou avaliação periódica. Disponibilidade com remuneração proporcional.','Responsabilidade objetiva com regresso. Teto: STF. Mandato: vereador acumula se compatível.'])
+]);
+
+C.rw('d5',[
+`<h4>Para começar: como o Estado se organiza para trabalhar</h4>
+<p>A União não consegue fazer tudo diretamente. Ela pode <b>dividir tarefas internamente</b>, criando ministérios e secretarias, ou <b>transferir tarefas</b> para outras pessoas jurídicas, como o INSS. Essas duas técnicas têm nomes que confundem:</p>
+${F.cols([['Desconcentração',1,['Divide DENTRO da mesma pessoa jurídica','Cria ÓRGÃOS (ministérios, secretarias)','Órgão não tem personalidade jurídica','Há hierarquia']],['Descentralização',3,['Transfere para OUTRA pessoa','Administração indireta ou particulares','A nova pessoa tem personalidade própria','Não há hierarquia: há supervisão (tutela)']]],'Desconcentrar = criar órgão. Descentralizar = criar ou usar outra pessoa.',{vs:'×'})}`,
+
+`<h4>A administração indireta</h4>
+${F.tree('Administração indireta',[['Autarquia','pessoa de direito público',1,['Criada por LEI específica','Ex.: INSS, universidades e institutos federais']],['Fundação pública','',2,['Criação autorizada por lei']],['Empresa pública','',3,['Capital 100% público','Qualquer forma societária','Criação autorizada por lei']],['Soc. de economia mista','',4,['Sempre S.A.','Maioria do capital votante público','Criação autorizada por lei']]],'',{rw:220})}
+${X.tip('<b>Autarquia é CRIADA por lei</b>. Empresa pública, sociedade de economia mista e fundação têm a criação <b>AUTORIZADA</b> por lei. Agências reguladoras são autarquias em regime especial (dirigentes com mandato fixo).')}`,
+
+`<h4>Outorga e delegação</h4>
+${F.cols([['Outorga (por serviços)',1,['Lei cria a entidade','Transfere a TITULARIDADE e a execução','Ex.: autarquias']],['Delegação (por colaboração)',3,['Contrato ou ato','Transfere só a EXECUÇÃO','Ex.: concessionárias de serviço público']]],'',{vs:'×'})}
+<p>As entidades da indireta se ligam ao ministério por <b>supervisão ministerial</b> (tutela), <b>sem hierarquia</b>. Consórcios públicos podem ter personalidade de direito público (associação pública) ou privado.</p>`,
+
+`<h4>Fontes e princípios implícitos</h4>
+${F.cols([['Fontes',1,['Lei (a principal)','Doutrina','Jurisprudência','Costumes']],['Princípios implícitos',2,['Supremacia do interesse público → prerrogativas','Indisponibilidade → limites (licitar, concurso)','Razoabilidade e proporcionalidade','Autotutela: rever os próprios atos','Segurança jurídica']]],'')}`,
+
+X.sum(['Desconcentração = órgãos na mesma pessoa (hierarquia). Descentralização = outra pessoa (supervisão, sem hierarquia).','Indireta: autarquia (criada por lei, direito público), fundação, empresa pública (100% público), sociedade de economia mista (S.A., maioria votante pública) — as três com criação autorizada por lei.','Outorga transfere titularidade (autarquia); delegação só execução (concessionária).','Fontes: lei, doutrina, jurisprudência, costumes. Supremacia (prerrogativas) e indisponibilidade (limites); autotutela.'])
+]);
+
+C.rw('d6',[
+`<h4>Para começar: quem age em nome do Estado</h4>
+<p>O Estado é uma ficção: quem age por ele são pessoas, os <b>agentes públicos</b>. A categoria é ampla — inclui desde o Presidente até o mesário da eleição.</p>
+${F.table(['Agente','Quem é'],[['Políticos','Chefes de Poder, ministros, parlamentares'],['Servidores estatutários','Ocupam CARGO (regime estatutário)'],['Empregados públicos','Ocupam EMPREGO (CLT)'],['Temporários','Contratados por tempo determinado'],['Particulares em colaboração','Mesários, jurados']],'Cargo = estatutário; emprego = CLT; função = conjunto de atribuições.',{w:[16,26],left:true})}`,
+
+`<h4>Os poderes administrativos</h4>
+${F.hub('Poderes',[['Hierárquico','ordenar, fiscalizar, delegar, avocar, rever',1],['Disciplinar','punir servidores e quem tem vínculo especial',2],['Regulamentar','decretos para fiel execução das leis',3],['De polícia','limitar liberdades em prol do coletivo',4]],'',{cr:40,rx:178,ry:96,bw:160})}
+${X.ex('Diretor dá ordem a um subordinado: <b>hierárquico</b>. Servidor recebe suspensão: <b>disciplinar</b>. Presidente edita decreto que detalha uma lei: <b>regulamentar</b>. Vigilância sanitária interdita um restaurante: <b>de polícia</b>.')}`,
+
+`<h4>Poder de polícia em detalhe</h4>
+<p>Atributos: <b>discricionariedade</b>, <b>autoexecutoriedade</b> (age sem precisar do Judiciário) e <b>coercibilidade</b> (impõe-se à força, se preciso).</p>
+${F.flow([['Ordem','a regra',1],['Consentimento','licença, autorização',2],['Fiscalização','',3],['Sanção','multa, interdição',6]],'Ciclo de polícia. Ordem e sanção são indelegáveis a particulares (o STF admite delegar a estatais de direito privado em certos casos).')}
+${F.cols([['Licença',1,['Ato VINCULADO','Cumpriu os requisitos, tem direito','Ex.: licença para construir']],['Autorização',3,['Ato DISCRICIONÁRIO','A administração avalia','Ex.: porte de arma']]],'',{vs:'×'})}`,
+
+`<h4>Delegar, avocar e abusar</h4>
+${X.ul(['<b>Delegar</b>: transferir temporariamente parte da competência a subordinado — ou até a quem não é subordinado (Lei 9.784).','<b>Avocar</b>: o superior chama para si a competência do subordinado. É <b>excepcional e temporária</b>.'])}
+${F.cols([['Excesso de poder',6,['Vai além da sua competência']],['Desvio de finalidade',4,['Age dentro da competência, mas com objetivo diferente do interesse público']]],'As duas formas de abuso de poder.',{vs:'×'})}
+<p>Deveres do agente: <b>agir</b>, prestar contas, eficiência e probidade.</p>`,
+
+X.sum(['Agentes: políticos, servidores (cargo), empregados (emprego, CLT), temporários, particulares em colaboração.','Hierárquico (ordenar, delegar, avocar), disciplinar (punir), regulamentar (decretos), polícia (limitar liberdades).','Polícia: discricionariedade, autoexecutoriedade, coercibilidade; ciclo ordem-consentimento-fiscalização-sanção.','Licença vinculada; autorização discricionária.','Abuso: excesso de poder (fora da competência) ou desvio de finalidade.'])
+]);
+
+C.rw('d7',[
+`<h4>Para começar: o que é um ato administrativo</h4>
+<p>Uma nomeação, uma multa, uma licença para construir, uma certidão: tudo isso são <b>atos administrativos</b> — manifestações da Administração que produzem efeitos jurídicos. Para serem válidos, precisam de cinco elementos.</p>
+${F.table(['Elemento','Pergunta','Vinculado?'],[['COmpetência','Quem pode praticar?','Sempre'],['FInalidade','Para quê? (interesse público)','Sempre'],['FOrma','Como se exterioriza?','Sempre'],['Motivo','Por quê? (fato + fundamento)','Pode ser discricionário'],['OBjeto','O que o ato determina?','Pode ser discricionário']],'Macete: CO-FI-FO-M-OB. Motivo e objeto formam o mérito nos atos discricionários.',{w:[12,20,12]})}`,
+
+`<h4>Os atributos: PATI</h4>
+${F.hub('PATI',[['Presunção de legitimidade','vale até prova em contrário',1],['Autoexecutoriedade','executa sem o Judiciário',2],['Tipicidade','corresponde a um tipo previsto em lei',3],['Imperatividade','impõe-se mesmo sem concordância',4]],'Atributos do ato administrativo.',{cr:40,rx:176,ry:96,bw:160})}`,
+
+`<h4>Anulação × revogação</h4>
+${F.cols([['Anulação',6,['Motivo: ILEGALIDADE','Quem: administração ou Judiciário','Efeitos: retroativos (ex tunc)']],['Revogação',3,['Motivo: conveniência e oportunidade','Quem: só a administração','Efeitos: daqui em diante (ex nunc)']]],'Súmula 473 do STF.',{vs:'×'})}
+${X.ul(['A administração tem <b>5 anos</b> para anular atos favoráveis ao destinatário, salvo má-fé (Lei 9.784, art. 54).','<b>Convalidação</b>: corrige vícios sanáveis de <b>competência</b> (não exclusiva) e de <b>forma</b> (não essencial).','<b>Cassação</b>: retira o ato porque o beneficiário descumpriu as condições.'])}
+${X.q('O Judiciário pode revogar um ato do Executivo por considerá-lo inconveniente?',['Sim','Não: revogação é só da administração; o Judiciário só anula por ilegalidade','Só se for ato vinculado'],1,'O Judiciário controla legalidade, não mérito.')}`,
+
+`<h4>Motivo, motivação e motivos determinantes</h4>
+${F.cols([['Motivo',1,['O fato e o fundamento que levam ao ato']],['Motivação',3,['A explicação ESCRITA desses motivos']]],'',{vs:'×'})}
+${X.def('Teoria dos motivos determinantes','O motivo declarado <b>vincula</b> a validade do ato. Se ele for falso ou inexistente, o ato é nulo — mesmo que fosse discricionário.')}
+${X.ex('O chefe exonera um comissionado (ato que nem precisaria de motivo) dizendo "por falta de verba". Se fica provado que havia verba, a exoneração é nula.')}`,
+
+`<h4>Espécies e classificação</h4>
+${F.table(['Espécie','Exemplos'],[['Normativos','Decretos, regulamentos'],['Ordinatórios','Portarias, ordens de serviço'],['Negociais','Licença, autorização, permissão'],['Enunciativos','Certidões, atestados, pareceres'],['Punitivos','Multas, advertências']],'',{w:[14,24]})}
+${F.cols([['Simples',1,['Um órgão']],['Complexo',2,['Vontades de órgãos diferentes se FUNDEM num ato só']],['Composto',3,['Ato principal + acessório (aprovação, visto)']]],'')}`,
+
+X.sum(['Elementos: competência, finalidade, forma (vinculados), motivo e objeto (mérito).','Atributos PATI: presunção de legitimidade, autoexecutoriedade, tipicidade, imperatividade.','Anulação: ilegalidade, administração ou Judiciário, ex tunc. Revogação: mérito, só administração, ex nunc. Prazo de 5 anos para anular atos favoráveis.','Convalidação: competência não exclusiva e forma não essencial. Cassação: descumprimento.','Motivos determinantes vinculam. Simples, complexo, composto.'])
+]);
+
+C.rw('d8',[
+`<h4>Para começar: a vida funcional do servidor federal</h4>
+<p>A <b>Lei 8.112/90</b> é o estatuto dos servidores civis da União, das autarquias (INSS, universidades, institutos federais) e das fundações públicas federais. Ela regula como o servidor entra, se movimenta e sai do cargo.</p>
+${F.flow([['Aprovação no concurso','',0],['Nomeação','publicada no Diário Oficial',1],['Posse','em até 30 dias da publicação',3],['Exercício','em até 15 dias da posse',5]],'Os prazos de entrada.')}
+${F.cols([['Não tomou posse em 30 dias',6,['A nomeação fica SEM EFEITO']],['Não entrou em exercício em 15 dias',3,['O servidor é EXONERADO']]],'',{vs:'×'})}`,
+
+`<h4>Requisitos para tomar posse</h4>
+${F.hub('Requisitos (art. 5º)',[['Nacionalidade brasileira',''],['Gozo dos direitos políticos',''],['Quitação militar e eleitoral',''],['Escolaridade exigida',''],['Idade mínima de 18 anos',''],['Aptidão física e mental','']],'Até 20% das vagas são reservadas a pessoas com deficiência, com atribuições compatíveis.',{cr:56,rx:186,ry:110,bw:140})}`,
+
+`<h4>As formas de provimento</h4>
+${F.table(['Forma','Situação'],[['Nomeação','Primeira investidura'],['Promoção','Sobe na carreira'],['Readaptação','Cargo compatível com limitação física ou mental'],['Reversão','Volta do APOSENTADO'],['Aproveitamento','Volta de quem estava em DISPONIBILIDADE'],['Reintegração','Volta após a DEMISSÃO ser invalidada'],['Recondução','Volta ao cargo anterior (inabilitado no estágio de outro cargo, ou reintegração do antigo ocupante)']],'',{w:[12,30],left:true})}
+${X.ana('Associe pela palavra: <b>RE</b>versão = <b>RE</b>tirado (aposentado) volta; reinte<b>GRA</b>ção = <b>GRA</b>nde injustiça corrigida (demissão anulada); apro<b>VEITA</b>mento = aproveita quem estava parado (disponibilidade).','Para memorizar')}`,
+
+`<h4>Vacância e movimentação</h4>
+<p><b>Vacância</b> é o cargo ficar vago: exoneração, demissão, promoção, readaptação, aposentadoria, posse em outro cargo inacumulável e falecimento.</p>
+${F.cols([['Exoneração',2,['NÃO é punição','A pedido ou de ofício']],['Demissão',6,['É PENALIDADE','Após processo disciplinar']]],'',{vs:'×'})}
+${F.table(['Instituto','O que se move'],[['Remoção','O SERVIDOR, no mesmo quadro, com ou sem mudança de sede'],['Redistribuição','O CARGO, para outro órgão do mesmo Poder'],['Substituição','O servidor ocupa a chefia no afastamento do titular']],'',{w:[12,30],left:true})}
+<p><b>Estágio probatório</b>: a lei fala em 24 meses, mas a jurisprudência aplica os 3 anos da CF. Avalia assiduidade, disciplina, capacidade de iniciativa, produtividade e responsabilidade.</p>`,
+
+X.sum(['Posse em até 30 dias da nomeação (senão, sem efeito); exercício em até 15 dias da posse (senão, exoneração).','Requisitos: nacionalidade, direitos políticos, quitação militar/eleitoral, escolaridade, 18 anos, aptidão. Até 20% das vagas para PcD.','Provimento: nomeação, promoção, readaptação, reversão (aposentado), aproveitamento (disponível), reintegração (demissão anulada), recondução.','Exoneração não é punição; demissão é. Remoção = servidor; redistribuição = cargo.','Estágio probatório: 3 anos (jurisprudência).'])
+]);
+
+C.rw('d9',[
+`<h4>Para começar: direitos e deveres andam juntos</h4>
+<p>A Lei 8.112 garante direitos ao servidor (férias, licenças, vantagens) e, do outro lado, estabelece deveres e punições para quem os descumpre.</p>
+${F.table(['Direito','Regra'],[['Férias','30 dias/ano; 12 meses para o 1º período; acumula até 2; parcela em até 3'],['Licença para capacitação','Até 3 meses a cada 5 anos'],['Licença para interesse particular','Até 3 anos, SEM remuneração, fora do estágio probatório'],['Outras licenças','Doença em pessoa da família, afastamento do cônjuge, serviço militar, atividade política, mandato classista']],'',{w:[16,30],left:true})}
+${X.tip('As <b>indenizações</b> (ajuda de custo, diárias, transporte, auxílio-moradia) <b>não se incorporam</b> ao vencimento. Gratificações e adicionais são outras vantagens.')}`,
+
+`<h4>As penalidades, da mais leve à mais grave</h4>
+${F.scale([['Advertência','',5],['Suspensão','até 90 dias',3],['Demissão','',6],['Cassação de aposentadoria ou disponibilidade','',6],['Destituição de cargo ou função comissionada','',6]],'Penalidades do art. 127.',{l:'leve',r:'grave'})}
+${F.table(['Penalidade','Prescrição da ação','Registro cancelado após'],[['Advertência','180 dias','3 anos sem nova infração'],['Suspensão','2 anos','5 anos'],['Demissão, cassação, destituição','5 anos','—']],'',{w:[16,14,16]})}`,
+
+`<h4>O que leva à demissão</h4>
+${F.cols([['Faltas',6,['Abandono de cargo: mais de 30 dias CONSECUTIVOS','Inassiduidade habitual: 60 dias INTERPOLADOS em 12 meses']],['Condutas',4,['Crime contra a administração','Improbidade, corrupção','Insubordinação grave, ofensa física em serviço','Aplicação irregular de dinheiro público','Valer-se do cargo para proveito pessoal']]],'Algumas hipóteses do art. 132.')}
+${X.q('Servidor faltou 35 dias seguidos sem justificativa. A infração é…',['inassiduidade habitual','abandono de cargo','advertência'],1,'Mais de 30 dias consecutivos = abandono. Inassiduidade = 60 dias interpolados em 12 meses.')}`,
+
+`<h4>Sindicância e PAD</h4>
+${F.cols([['Sindicância',3,['Até 30 dias + 30','Resultado: arquivamento, advertência, suspensão de até 30 dias ou abertura de PAD']],['PAD',1,['Comissão de 3 servidores estáveis','60 dias + 60','Para penas mais graves']]],'',{vs:'→'})}
+${X.def('Independência das instâncias','As responsabilidades civil, penal e administrativa são independentes. Mas a absolvição penal que <b>nega o fato</b> ou <b>nega a autoria</b> afasta a responsabilidade administrativa.')}`,
+
+X.sum(['Férias 30 dias (12 meses p/ o 1º; acumula 2; 3 etapas). Capacitação 3 meses/5 anos. Interesse particular até 3 anos, sem remuneração.','Penalidades: advertência, suspensão (até 90 dias), demissão, cassação, destituição.','Prescrição: 180 dias, 2 anos, 5 anos. Registros cancelados: advertência 3 anos; suspensão 5.','Abandono: +30 dias consecutivos; inassiduidade: 60 interpolados em 12 meses.','Sindicância 30+30; PAD: 3 estáveis, 60+60. Absolvição penal por inexistência do fato ou negativa de autoria afasta a administrativa.'])
+]);
+
+C.rw('d10',[
+`<h4>Para começar: o serviço que chega até você</h4>
+<p>Luz, água, transporte coletivo, coleta de lixo: são <b>serviços públicos</b> — atividades prestadas pelo Estado, ou por quem faça as vezes dele, para satisfazer necessidades coletivas. Para ser <b>adequado</b>, precisa cumprir vários princípios:</p>
+${F.hub('Serviço adequado',[['Regularidade',''],['Continuidade',''],['Eficiência',''],['Segurança',''],['Atualidade',''],['Generalidade',''],['Cortesia',''],['Modicidade das tarifas','']],'Princípios do serviço público adequado (Lei 8.987/95).',{cr:54,rx:194,ry:112,bw:110})}`,
+
+`<h4>Como o serviço é delegado</h4>
+${F.table(['Forma','Instrumento','Para quem'],[['Concessão','Contrato, com licitação (concorrência ou diálogo competitivo)','Pessoa jurídica ou consórcio'],['Permissão','Contrato de adesão, precário','Pessoa física ou jurídica'],['Autorização','Ato unilateral e discricionário','—']],'',{w:[10,26,14]})}`,
+
+`<h4>Quem controla a Administração</h4>
+${F.cols([['Administrativo',1,['A própria administração','Autotutela','Controle interno (CGU)']],['Legislativo',2,['Congresso, com auxílio do TCU','Controle externo']],['Judicial',3,['Só legalidade','Precisa ser provocado']]],'')}
+${X.tip('O TCU <b>julga</b> as contas dos administradores, mas as contas do <b>Presidente</b> ele apenas <b>aprecia</b>, com parecer prévio. Quem julga as do Presidente é o <b>Congresso</b>.')}`,
+
+`<h4>Responsabilidade civil do Estado</h4>
+<p>Se um ônibus de uma concessionária atropela alguém, ou uma viatura bate num carro, quem indeniza? A regra é a <b>responsabilidade objetiva</b> (teoria do risco administrativo): a vítima só precisa provar o <b>dano</b> e o <b>nexo</b> com a atuação estatal — não precisa provar culpa.</p>
+${F.flow([['Vítima','',0],['Processa o Estado (ou concessionária)','responsabilidade objetiva',1],['Estado cobra do agente','ação regressiva, se houve dolo ou culpa',3]],'Segundo o STF, a vítima não processa diretamente o agente.')}
+${X.ul(['<b>Excludentes</b>: culpa exclusiva da vítima, caso fortuito e força maior.','Concessionária responde objetivamente perante <b>usuários e não usuários</b> (STF, RE 591.874).','Na <b>omissão</b>, exige-se em regra falha do serviço; mas, se o Estado tinha dever específico de agir (ex.: preso sob custódia), a responsabilidade é objetiva.'])}`,
+
+X.sum(['Serviço adequado: regularidade, continuidade, eficiência, segurança, atualidade, generalidade, cortesia, modicidade.','Concessão (contrato com licitação, PJ/consórcio); permissão (adesão, precária, PF/PJ); autorização (ato unilateral).','Controle administrativo (autotutela, CGU), legislativo (Congresso + TCU), judicial (legalidade). TCU só aprecia as contas do Presidente.','Responsabilidade objetiva (risco administrativo); regresso contra o agente; excludentes: culpa exclusiva da vítima, caso fortuito, força maior.'])
+]);
+
+C.rw('d11',[
+`<h4>Para começar: improbidade é desonestidade com o dinheiro público</h4>
+<p>A <b>Lei 8.429/92</b>, muito alterada pela <b>Lei 14.230/21</b>, pune o agente desonesto. Depois de 2021, toda improbidade exige <b>dolo</b> (intenção).</p>
+${F.stack([['Enriquecimento ilícito (art. 9º)','o agente ganha vantagem indevida — ex.: recebe propina',6],['Prejuízo ao erário (art. 10)','os cofres públicos perdem — ex.: pagamento sem observar as normas',3],['Violação de princípios (art. 11)','rol TAXATIVO — ex.: revelar segredo, frustrar concurso',2]],'As três modalidades, da mais grave à menos grave.')}
+${X.ul(['Sanções: perda dos bens acrescidos, ressarcimento, perda da função, suspensão dos direitos políticos, multa e proibição de contratar com o poder público.','Prescrição: <b>8 anos</b>. Mas o <b>ressarcimento</b> ao erário por ato <b>doloso</b> de improbidade é <b>imprescritível</b> (STF, Tema 897).'])}`,
+
+`<h4>Processo administrativo federal (Lei 9.784/99)</h4>
+<p>Quando você faz um pedido a um órgão federal, ou é alvo de um processo, a Lei 9.784 dita as regras e os prazos.</p>
+${F.flow([['Atos do processo','5 dias (regra geral)',1],['Fim da instrução','',2],['Decisão','até 30 dias (+30)',3],['Recurso','10 dias',4],['Reconsideração','autoridade tem 5 dias',5]],'Os prazos principais.')}
+${X.ul(['O recurso vai à autoridade que decidiu, que pode reconsiderar em 5 dias; se não, encaminha ao superior. Tramita por no máximo <b>3 instâncias</b> e, em regra, <b>não</b> tem efeito suspensivo.','Atos feitos em dias úteis, no horário normal. A desistência do interessado não impede a administração de continuar, se houver interesse público.'])}`,
+
+`<h4>O que não pode ser delegado</h4>
+${F.hub('Não se delega',[['Atos NOrmativos','',6],['Decisão de REcursos','',6],['Competência Exclusiva','',6]],'Macete: CE-NO-RE.',{cr:46,rx:160,ry:80,bw:150})}
+${F.cols([['Impedimento',6,['Interesse direto na matéria','Participou como perito ou testemunha','Litiga com o interessado']],['Suspeição',3,['Amizade íntima','Inimizade notória']]],'',{vs:'×'})}`,
+
+`<h4>Reformatio in pejus</h4>
+${F.cols([['No recurso',3,['PODE agravar a situação do recorrente','Desde que ele seja cientificado para se manifestar (art. 64)']],['Na revisão de sanção',5,['NÃO pode agravar']]],'',{vs:'×'})}
+${X.q('Na Lei 9.784, o prazo para interpor recurso administrativo é de…',['5 dias','10 dias','15 dias'],1,'10 dias, dirigido à autoridade que decidiu.')}`,
+
+X.sum(['Improbidade exige dolo: enriquecimento ilícito (9º), prejuízo ao erário (10), violação de princípios (11, rol taxativo). Prescrição 8 anos; ressarcimento doloso imprescritível.','Lei 9.784: atos 5 dias; decisão 30 (+30); recurso 10 dias; reconsideração 5; até 3 instâncias; sem efeito suspensivo em regra.','Indelegáveis: normativos, recursos, competência exclusiva (CE-NO-RE).','Impedimento × suspeição. Reformatio in pejus: pode no recurso (com ciência), não na revisão.'])
+]);
+
+C.rw('d12',[
+`<h4>Para começar: transparência e privacidade</h4>
+<p>Duas leis parecem opostas, mas se completam: a <b>LAI</b> garante ao cidadão acesso às informações do Estado; a <b>LGPD</b> protege os dados pessoais de cada um. O Estado deve ser transparente <b>sobre si</b> e cuidadoso <b>com os seus dados</b>.</p>
+${F.cols([['LAI — Lei 12.527/11',1,['Publicidade é a regra, sigilo a exceção','Transparência ativa: divulgar sem pedido','Transparência passiva: responder pedidos']],['LGPD — Lei 13.709/18',4,['Protege dados pessoais','Regras para tratar dados','Direitos do titular']]],'',{vs:'+'})}`,
+
+`<h4>Pedindo uma informação pela LAI</h4>
+${F.flow([['Pedido','sem justificativa',1],['Resposta','imediata ou em até 20 dias (+10)',2],['Negado?','recurso em 10 dias',6],['Superior decide','em 5 dias',3]],'No Executivo federal, cabe ainda recurso à CGU. O serviço é gratuito, salvo o custo de reprodução.')}
+${F.bars([['Ultrassecreta',25,6],['Secreta',15,3],['Reservada',5,2]],'Prazos máximos de sigilo, em anos. Informações pessoais: acesso restrito por até 100 anos.',{unit:' anos'})}
+<p>A LAI vale para todos os Poderes e entes, e para entidades privadas sem fins lucrativos que recebem recursos públicos (quanto a esses recursos).</p>`,
+
+`<h4>LGPD: os personagens</h4>
+${F.table(['Agente','Papel'],[['Titular','A pessoa dona dos dados'],['Controlador','Toma as decisões sobre o tratamento'],['Operador','Trata os dados em nome do controlador'],['Encarregado','Canal de comunicação com titulares e ANPD'],['ANPD','Autoridade fiscalizadora']],'',{w:[12,30],left:true})}
+${X.def('Dado sensível','Origem racial ou étnica, convicção religiosa, opinião política, filiação sindical, saúde, vida sexual, dado genético ou biométrico.')}
+${X.tip('O consentimento é <b>só uma</b> das bases legais. O poder público pode tratar dados para executar políticas públicas. Dado <b>anonimizado</b> não é dado pessoal (salvo se a anonimização puder ser revertida).')}`,
+
+`<h4>Princípios e direitos na LGPD</h4>
+${X.ul(['Princípios: finalidade, adequação, necessidade, livre acesso, qualidade dos dados, transparência, segurança, prevenção, não discriminação e responsabilização.','Direitos do titular: confirmação, acesso, correção, anonimização, portabilidade e eliminação.'])}`,
+
+X.sum(['LAI: publicidade é regra; transparência ativa e passiva; pedido sem justificativa; 20 + 10 dias; recurso em 10 dias, decisão em 5; CGU no federal.','Sigilo: ultrassecreta 25, secreta 15, reservada 5; pessoais até 100 anos.','LGPD: titular, controlador, operador, encarregado, ANPD. Dados sensíveis. Consentimento é só uma base; anonimizado não é pessoal.'])
+]);
+
+C.rw('d13',[
+`<h4>Para começar: a relação de consumo</h4>
+<p>O <b>Código de Defesa do Consumidor</b> (CDC) parte de uma ideia: o consumidor é a parte mais fraca da relação, e por isso recebe proteção especial.</p>
+${F.cols([['Consumidor',1,['Adquire ou usa produto ou serviço como DESTINATÁRIO FINAL']],['Fornecedor',3,['Desenvolve atividade de produção, comercialização ou serviços no mercado']]],'',{vs:'↔'})}
+${X.ul(['A responsabilidade por <b>fato do produto</b> (acidente de consumo) é <b>objetiva</b>.','O juiz pode <b>inverter o ônus da prova</b> a favor do consumidor.'])}`,
+
+`<h4>Os prazos do consumidor</h4>
+${F.table(['Situação','Prazo'],[['Arrependimento (compra fora da loja: internet, telefone)','7 dias'],['Reclamar de vício aparente — produto não durável','30 dias'],['Reclamar de vício aparente — produto durável','90 dias'],['Reparação por fato do produto','5 anos (prescrição)']],'',{w:[30,12],left:true})}
+${X.ex('Comprou um celular pelo site e se arrependeu: 7 dias. O celular (durável) veio com a tela riscada: 90 dias para reclamar. Uma panela de pressão explodiu e feriu você (fato do produto): 5 anos para pedir indenização.')}`,
+
+`<h4>Práticas abusivas e publicidade</h4>
+${X.ul(['Práticas abusivas (art. 39): <b>venda casada</b>, enviar produto sem pedido (vira amostra grátis), exigir vantagem excessiva, elevar preço sem justa causa.'])}
+${F.cols([['Publicidade enganosa',3,['Informação falsa ou omissa','Induz o consumidor em erro']],['Publicidade abusiva',6,['Discriminatória, incita violência, explora o medo','Aproveita-se da criança']]],'',{vs:'×'})}`,
+
+`<h4>Defesa da concorrência e o CADE</h4>
+<p>A <b>Lei 12.529/11</b> estrutura o Sistema Brasileiro de Defesa da Concorrência. O <b>CADE</b> é autarquia federal formada pelo Tribunal Administrativo, pela Superintendência-Geral e pelo Departamento de Estudos Econômicos.</p>
+${X.ul(['Infrações: <b>cartel</b>, preço predatório, venda casada, abuso de posição dominante.','O CADE analisa previamente fusões e aquisições (atos de concentração) acima dos limites de faturamento, e pode firmar acordo de leniência.','A lei reprime o <b>abuso</b> do poder econômico, não a conquista de mercado por maior eficiência.'])}`,
+
+X.sum(['Consumidor = destinatário final. Fato do produto: responsabilidade objetiva; inversão do ônus da prova.','Arrependimento 7 dias; vício aparente 30 (não durável) e 90 (durável); fato do produto prescreve em 5 anos.','Abusivas: venda casada, produto não pedido = amostra grátis. Enganosa (falsa/omissa) × abusiva (discrimina, explora).','CADE: autarquia; Tribunal, Superintendência, DEE; cartel; atos de concentração; leniência.'])
+]);
+
+C.rw('d14',[
+`<h4>Para começar: Estado, governo e Administração não são a mesma coisa</h4>
+${F.cols([['Estado',1,['Povo + território + governo soberano','Permanente']],['Governo',3,['Atividade POLÍTICA e discricionária','Fixa diretrizes','Muda com as eleições']],['Administração',2,['Atividade EXECUTÓRIA e técnica','Subordinada à lei','Coloca as diretrizes em prática']]],'')}
+${X.ex('O governo decide criar um programa de habitação (decisão política). A Administração cadastra as famílias, faz a licitação e entrega as casas (execução).')}`,
+
+`<h4>Os três Poderes e suas funções</h4>
+${F.table(['Poder','Função típica','Exemplo de função atípica'],[['Legislativo','Legislar (e fiscalizar)','Administrar seus servidores; julgar o Presidente por crime de responsabilidade'],['Executivo','Administrar','Editar medida provisória'],['Judiciário','Julgar','Administrar seus servidores; fazer seu regimento']],'Cada Poder exerce também, em menor medida, funções dos outros.',{w:[10,14,26]})}`,
+
+`<h4>Os dois sentidos de "Administração Pública"</h4>
+${F.cols([['Subjetivo, formal ou orgânico',1,['QUEM administra','Entes, órgãos e agentes','Escreve-se com maiúsculas: Administração Pública']],['Objetivo, material ou funcional',3,['A ATIVIDADE administrativa','Serviço público, polícia administrativa, fomento, intervenção']]],'',{vs:'×'})}
+${X.def('Regime jurídico-administrativo','Suas duas "pedras de toque": <b>supremacia do interesse público</b> (gera prerrogativas, como desapropriar) e <b>indisponibilidade do interesse público</b> (gera sujeições, como licitar e fazer concurso).')}`,
+
+X.sum(['Estado: povo, território, governo soberano. Governo: político e discricionário. Administração: executória, técnica, subordinada à lei.','Funções típicas: legislar, administrar, julgar; cada Poder tem funções atípicas.','Sentido subjetivo (quem) × objetivo (atividade: serviço público, polícia, fomento, intervenção).','Pedras de toque: supremacia (prerrogativas) e indisponibilidade (sujeições).'])
+]);
+
+// ===== Língua Portuguesa — teoria didática =====
+C.rw('lp1',[
+`<h4>Para começar: ler para a prova não é ler para si</h4>
+<p>No dia a dia, você lê e completa o texto com o que sabe. Na prova, a regra muda: <b>vale só o que o texto diz ou permite concluir</b>. A sua opinião, mesmo correta, não conta.</p>
+${F.cols([['Explícito',1,['Está escrito com todas as letras','Você localiza no texto']],['Implícito',3,['Não está escrito','Você deduz (infere) a partir de pistas']]],'',{vs:'×'})}
+${X.ex('Texto: "Depois da reforma, o posto passou a atender em metade do tempo." Explícito: o atendimento ficou mais rápido. Implícito (inferência válida): antes da reforma, o atendimento era mais lento.')}`,
+
+`<h4>Pressuposto × subentendido</h4>
+${F.cols([['Pressuposto',2,['Está marcado NA FRASE por uma palavra','"Ele PAROU de fumar" → fumava antes','"Ele CONTINUA atrasado" → já se atrasava']],['Subentendido',4,['Depende do CONTEXTO','"Está calor aqui, né?" → pode ser um pedido para ligar o ventilador','Quem fala pode negar que quis dizer isso']]],'',{vs:'×'})}
+${X.q('"Finalmente o servidor entregou o relatório." O que está pressuposto?',['Que o relatório estava ótimo','Que havia demora ou expectativa pela entrega','Que o servidor será promovido'],1,'"Finalmente" marca que a entrega era esperada/demorada.')}`,
+
+`<h4>As três armadilhas da banca</h4>
+${F.cols([['Extrapolação',6,['Vai ALÉM do texto','Afirma o que o texto não autoriza']],['Redução',3,['Fica só com uma PARTE','Toma o detalhe pelo todo']],['Contradição',4,['Diz o CONTRÁRIO do texto']]],'Quase toda alternativa errada cai numa dessas três.')}
+${X.tip('Desconfie de palavras absolutas — <b>sempre, nunca, todos, apenas, somente</b>: elas costumam tornar a alternativa errada, porque o texto raramente é tão categórico.')}`,
+
+`<h4>Como cada banca pergunta</h4>
+${F.cols([['Cesgranrio / FGV (CNU)',1,['Texto de 3 a 5 parágrafos','Ideia central','Sentido de um trecho','Função de um parágrafo']],['Cebraspe (INSS)',3,['Julgue CERTO ou ERRADO','"A paráfrase mantém o sentido e a correção?"','"O texto permite inferir que…"']]],'')}
+<p>Na <b>paráfrase</b>, a reescrita precisa manter <b>o sentido e a correção gramatical</b>. Os erros típicos são: trocar um conector por outro de valor diferente ("embora" → "porque"), mudar o tempo verbal e quebrar a concordância.</p>
+<p>Sentido de palavras: leia sempre <b>dentro da frase</b>. "Grave" pode ser "sério" (problema grave) ou "solene" (tom grave).</p>`,
+
+X.sum(['Vale o que o texto diz (explícito) ou permite deduzir (implícito); opinião pessoal não conta.','Pressuposto: marcado na frase ("parou de"); subentendido: depende do contexto.','Armadilhas: extrapolação, redução, contradição. Palavras absolutas são suspeitas.','Paráfrase correta mantém sentido e correção; cuidado com conector, tempo verbal e concordância.'])
+]);
+
+C.rw('lp2',[
+`<h4>Para começar: todo texto tem uma intenção</h4>
+<p>Uma receita quer que você faça algo; uma notícia quer contar um fato; um editorial quer convencer. A intenção define o <b>tipo textual</b>:</p>
+${F.table(['Tipo','Intenção','Onde aparece'],[['Narração','Contar fatos no tempo, com personagens','Contos, crônicas, relatos'],['Descrição','Retratar características','Anúncios de imóveis, perfis'],['Dissertação','Expor ou defender uma tese','Artigos, editoriais, redação'],['Injunção','Instruir, ordenar','Receitas, manuais, editais'],['Diálogo','Troca de falas','Entrevistas, peças']],'Tipo = estrutura. Gênero = o texto concreto do dia a dia (notícia, ofício, editorial). Um gênero pode misturar tipos.',{w:[10,20,18]})}`,
+
+`<h4>Coesão e coerência</h4>
+${F.cols([['Coesão',1,['A LIGAÇÃO entre as partes','Pronomes, sinônimos, conectivos','"Ana chegou. ELA trouxe os documentos."']],['Coerência',3,['O SENTIDO lógico do todo','As ideias não se contradizem','Um texto pode ter coesão e não ter coerência']]],'',{vs:'×'})}
+${X.ex('"Choveu muito; portanto, as ruas ficaram secas." Os conectivos estão lá (coesão), mas o sentido é absurdo (falta coerência).')}`,
+
+`<h4>O valor dos conectivos</h4>
+<p>Conectivo é a "dobradiça" do texto: muda totalmente o sentido. Decore os grupos:</p>
+${F.table(['Valor','Conectivos'],[['Adversidade (oposição)','mas, porém, contudo, todavia, no entanto'],['Conclusão','logo, portanto, por isso, assim'],['Concessão','embora, ainda que, mesmo que (+ subjuntivo)'],['Causa','porque, visto que, já que, como (no início)'],['Conformidade','conforme, segundo, consoante'],['Consequência','de modo que, tanto… que'],['Finalidade','para que, a fim de que'],['Proporção','à medida que, à proporção que'],['Condição','se, caso, desde que (+ subjuntivo)']],'',{w:[16,28],left:true})}
+${X.tip('"<b>Desde que</b>" pode ser temporal ("desde que cheguei", indicativo) ou condicional ("desde que pague", subjuntivo). "<b>Como</b>" pode ser causal ("Como choveu, adiou-se"), comparativo ou conformativo.')}
+${X.q('"Embora estivesse cansado, terminou o relatório." Troca que mantém o sentido:',['Porque estava cansado','Ainda que estivesse cansado','Portanto estava cansado'],1,'"Embora" e "ainda que" são concessivos.')}`,
+
+`<h4>Discurso direto, indireto e indireto livre</h4>
+${F.cols([['Direto',1,['A fala literal','Travessão ou aspas','— Vou amanhã, disse ele.']],['Indireto',2,['O narrador reproduz','Ele disse que iria no dia seguinte.']],['Indireto livre',4,['Fala e narração se misturam','Sem marcação']]],'')}
+${F.table(['No direto','No indireto'],[['presente (estou)','imperfeito (estava)'],['futuro (irei)','futuro do pretérito (iria)'],['eu','ele'],['aqui / amanhã','ali, lá / no dia seguinte']],'Transposições ao passar para o indireto.',{w:[16,20]})}`,
+
+X.sum(['Narração, descrição, dissertação, injunção, diálogo. Tipo = estrutura; gênero = texto concreto.','Coesão = ligação; coerência = sentido lógico.','Adversativos (mas, porém, contudo, todavia, no entanto); conclusivos; concessivos (embora); causais; conformativos; consecutivos; finais; proporcionais; condicionais.','"Desde que" temporal ou condicional; "como" causal no início.','Direto → indireto: presente→imperfeito; futuro→futuro do pretérito; eu→ele; aqui→lá.'])
+]);
+
+C.rw('lp3',[
+`<h4>Para começar: o acento segue regras, não sorte</h4>
+<p>Toda palavra tem uma sílaba mais forte, a <b>tônica</b>. Saber onde ela cai é o primeiro passo para acentuar certo:</p>
+${F.raw(`${(()=>{let s='';const W=[['pú','bli','co',0,'Proparoxítona','antepenúltima'],['ca','rá','ter',1,'Paroxítona','penúltima'],['so','fá','',1,'Oxítona','última']];W.forEach((w,j)=>{const y=12+j*50;s+=`<text x="10" y="${y+20}" class="t" style="font-size:14px;font-weight:700">${w[4]}</text><text x="10" y="${y+38}" class="tm" style="font-size:12px">${w[5]}</text>`;
+const syl=w.slice(0,3).filter(Boolean);syl.forEach((x,i)=>{const X0=230+i*80;const ton=i===w[3];s+=`<rect x="${X0}" y="${y}" width="74" height="40" rx="8" class="${ton?'k3':'k0'}"/><text x="${X0+37}" y="${y+20}" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:17px;font-weight:${ton?700:400}">${x}</text>`})});return s})()}`,162,'A sílaba tônica pode ser a antepenúltima, a penúltima ou a última.')}`,
+
+`<h4>As regras básicas</h4>
+${F.table(['Tipo','Quando acentuar','Exemplos'],[['Proparoxítonas','TODAS','público, médico, lâmpada'],['Oxítonas','terminadas em a(s), e(s), o(s), em, ens','sofá, você, avô, também, parabéns'],['Paroxítonas','terminadas em l, n, r, x, ps, ã(s), ão(s), i(s), us, um, uns, ditongo','útil, hífen, caráter, tórax, órfã, júri, vírus, álbum, história']],'',{w:[12,22,22],left:true})}
+${X.ana('As paroxítonas são acentuadas justamente quando terminam <b>diferente</b> das oxítonas. "Café" (oxítona em -e) leva acento; "fácil" (paroxítona em -l) também. Uma regra é o espelho da outra.')}`,
+
+`<h4>O que o Acordo Ortográfico mudou</h4>
+${F.cols([['Perderam o acento',6,['Ditongos abertos ei/oi nas paroxítonas: ideia, assembleia, heroico','Hiatos oo e ee: voo, leem, creem','"para" (verbo)']],['Continuam com acento',5,['pôr (verbo) × por (preposição)','pôde (passado) × pode (presente)','têm, vêm (plural)','Ditongos abertos em OXÍTONAS: herói, papéis, chapéu','i/u tônico sozinho no hiato: saúde, país, baú']]],'',{vs:'×'})}`,
+
+`<h4>Os porquês e outras duplas</h4>
+${F.table(['Forma','Uso','Exemplo'],[['por que','Pergunta ou "pelo qual"','Por que faltou? / O motivo por que saí'],['por quê','Fim de frase','Faltou por quê?'],['porque','Explicação, causa','Faltei porque estava doente'],['porquê','Substantivo ("o motivo")','Não sei o porquê da falta']],'',{w:[10,16,22]})}
+${X.ul(['<b>Mal</b> × bem; <b>mau</b> × bom.','<b>Há</b> = tempo passado ("há dois anos"); <b>a</b> = futuro ou distância ("daqui a dois dias").','<b>Aonde</b> com verbos de movimento ("Aonde você vai?"); <b>onde</b> = lugar fixo.'])}`,
+
+`<h4>Hífen com prefixos</h4>
+${F.table(['Situação','Regra','Exemplo'],[['2ª palavra começa por h','Com hífen','anti-higiênico'],['Mesma vogal','Com hífen','micro-ondas, anti-inflamatório'],['Vogais diferentes','Junta','autoestima, infraestrutura'],['Prefixo em vogal + r ou s','Junta e dobra','antirrábico, ultrassom']],'',{w:[16,10,18]})}
+${X.q('Qual está correta?',['auto-estima','micro-ondas','anti-rábico'],1,'Mesma vogal (o + o) pede hífen. Autoestima e antirrábico se escrevem juntos.')}`,
+
+X.sum(['Proparoxítonas: todas acentuadas. Oxítonas: a, e, o, em, ens. Paroxítonas: l, n, r, x, ps, ã, ão, i, us, um, ditongo.','Sem acento: ideia, heroico, voo, leem, para (verbo). Com acento: pôr, pôde, têm, herói, saúde.','Por que (pergunta), por quê (fim), porque (causa), porquê (substantivo). Mal/mau; há/a; onde/aonde.','Hífen: h ou mesma vogal; vogais diferentes juntam; r/s dobram.'])
+]);
+
+C.rw('lp4',[
+`<h4>Para começar: como nascem as palavras</h4>
+<p>O português cria palavras novas a partir de outras, colando pedaços (afixos) ou juntando palavras inteiras.</p>
+${F.table(['Processo','Como funciona','Exemplo'],[['Prefixal','Prefixo + radical','infeliz'],['Sufixal','Radical + sufixo','felizmente'],['Prefixal e sufixal','Os dois, mas a palavra existe sem um deles','deslealdade (desleal, lealdade)'],['Parassintética','Prefixo e sufixo AO MESMO TEMPO','entristecer (não existe "entriste")'],['Regressiva','Encurta: verbo vira substantivo','o ataque (de atacar)'],['Imprópria','Muda de classe sem mudar a forma','o jantar']],'Derivação.',{w:[14,20,16]})}
+${F.cols([['Justaposição',1,['As palavras não se alteram','guarda-chuva, girassol']],['Aglutinação',3,['Há perda de som','planalto (plano + alto), aguardente']]],'Composição.',{vs:'×'})}`,
+
+`<h4>As 10 classes de palavras</h4>
+${F.cols([['Variáveis',1,['Substantivo','Adjetivo','Artigo','Numeral','Pronome','Verbo']],['Invariáveis',3,['Advérbio','Preposição','Conjunção','Interjeição']]],'',{vs:'×'})}
+${X.tip('A classe depende do <b>uso</b>. Em "Ele fala <b>alto</b>", alto é advérbio (modifica o verbo). Em "prédio <b>alto</b>", é adjetivo (caracteriza o substantivo).')}`,
+
+`<h4>Pronomes</h4>
+${X.ul(['Pessoais (eu, me, o, lhe), possessivos, demonstrativos (este/esse/aquele), indefinidos (algum, nenhum, todo), interrogativos e relativos.','<b>Esse</b> retoma o que já foi dito; <b>este</b> anuncia o que será dito ou indica proximidade de quem fala.'])}
+${X.ex('"Estudar todos os dias: <b>este</b> é o segredo." (anuncia) · "Estudar todos os dias — <b>esse</b> foi o segredo dela." (retoma)')}`,
+
+`<h4>O camaleão "que"</h4>
+<p>Preposição liga <b>termos</b>; conjunção liga <b>orações</b>. E a mesma palavra pode mudar de classe — o "que" é o campeão:</p>
+${F.cols([['Pronome relativo',1,['Troque por "o qual / a qual"','"O processo QUE analisei" → o processo o qual analisei']],['Conjunção integrante',3,['Troque a oração por "isso"','"Espero QUE venha" → Espero isso']]],'O "que" também pode ser consecutivo, advérbio de intensidade ("Que lindo!") etc.',{vs:'×'})}
+${X.q('Em "Disse que o prazo acabou", o "que" é…',['pronome relativo','conjunção integrante','advérbio'],1,'"Disse isso" → a oração é objeto: conjunção integrante.')}`,
+
+X.sum(['Derivação: prefixal, sufixal, prefixal e sufixal, parassintética (entristecer), regressiva (ataque), imprópria (o jantar). Composição: justaposição × aglutinação (planalto).','Variáveis: substantivo, adjetivo, artigo, numeral, pronome, verbo. Invariáveis: advérbio, preposição, conjunção, interjeição.','Classe depende do uso ("fala alto" = advérbio).','Este anuncia, esse retoma. Relativo = "o qual"; integrante = "isso".'])
+]);
+
+C.rw('lp5',[
+`<h4>Para começar: a anatomia da oração</h4>
+<p>Toda oração tem um núcleo — o <b>verbo</b> — e termos que giram em torno dele. Classificá-los é saber a "função" de cada parte da frase.</p>
+${F.tree('Termos da oração',[['Essenciais','',1,['Sujeito','Predicado']],['Integrantes','completam o sentido',2,['Objeto direto','Objeto indireto','Complemento nominal','Agente da passiva']],['Acessórios','acrescentam informação',3,['Adjunto adnominal','Adjunto adverbial','Aposto']]],'O vocativo fica à parte: é o chamamento ("Senhor Diretor, …").',{rw:200})}`,
+
+`<h4>Tipos de sujeito e de predicado</h4>
+${F.table(['Sujeito','Exemplo'],[['Simples','O servidor chegou.'],['Composto','Ana e Bruno chegaram.'],['Oculto (desinencial)','Chegamos cedo. (nós)'],['Indeterminado','Roubaram o carro. / Precisa-se de técnicos.'],['Oração sem sujeito','Havia vagas. / Faz dois anos. / Choveu.']],'',{w:[14,24],left:true})}
+${F.cols([['Verbal',1,['Núcleo é verbo de ação','"Ele estudou."']],['Nominal',3,['Verbo de ligação + predicativo','"O servidor está cansado."']],['Verbo-nominal',4,['Ação + estado','"Ele saiu irritado."']]],'Tipos de predicado.')}`,
+
+`<h4>Coordenação e subordinação</h4>
+${F.cols([['Coordenação',1,['Orações independentes','Aditivas, adversativas, alternativas, conclusivas, explicativas','"Estudou E passou."']],['Subordinação',3,['Uma oração depende da outra','Funciona como substantivo, adjetivo ou advérbio','"Passou PORQUE estudou."']]],'',{vs:'×'})}
+<p>As subordinadas adverbiais seguem os valores dos conectivos: causal, concessiva, condicional, conformativa, consecutiva, final, temporal, proporcional, comparativa. As substantivas fazem papel de sujeito, objeto, predicativo, aposto…</p>`,
+
+`<h4>Voz passiva e figuras de linguagem</h4>
+${F.cols([['Passiva analítica',1,['ser + particípio','"O edital foi publicado pela banca."']],['Passiva sintética',2,['verbo + se (apassivador)','"Publicou-se o edital."']]],'',{vs:'='})}
+${F.table(['Figura','O que faz','Exemplo'],[['Metáfora','Comparação implícita','"Ele é uma rocha."'],['Metonímia','Troca por proximidade','"Li Machado." (a obra)'],['Hipérbole','Exagero','"Já disse mil vezes."'],['Eufemismo','Suaviza','"Ele partiu." (morreu)'],['Ironia','Diz o contrário','"Que pontualidade!" (atrasou)'],['Antítese','Ideias opostas','"Riso e choro."'],['Paradoxo','Opostos no mesmo ser','"Silêncio ensurdecedor."']],'',{w:[10,16,18]})}`,
+
+X.sum(['Essenciais: sujeito e predicado. Integrantes: OD, OI, complemento nominal, agente da passiva. Acessórios: adjuntos e aposto. Vocativo à parte.','Sujeito: simples, composto, oculto, indeterminado, oração sem sujeito (haver = existir, fazer tempo, fenômenos).','Predicado verbal, nominal (ligação + predicativo), verbo-nominal.','Coordenação (independentes) × subordinação (dependentes).','Passiva analítica × sintética (se apassivador). Metáfora, metonímia, hipérbole, eufemismo, ironia, antítese, paradoxo.'])
+]);
+
+C.rw('lp6',[
+`<h4>Para começar: o verbo acompanha o sujeito</h4>
+<p>A regra geral é simples: o verbo concorda com o <b>núcleo do sujeito</b> em número e pessoa. O problema é quando o sujeito está longe, escondido ou é especial.</p>
+${F.raw(`<rect x="20" y="20" width="230" height="44" rx="10" class="k1"/><text x="135" y="42" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px">A lista dos <tspan style="font-weight:700">aprovados</tspan></text>
+<rect x="300" y="20" width="180" height="44" rx="10" class="k6"/><text x="390" y="42" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px">✗ saíram</text>
+<rect x="300" y="78" width="180" height="44" rx="10" class="k5"/><text x="390" y="100" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px">✓ saiu</text>
+<text x="135" y="100" text-anchor="middle" class="tm" style="font-size:12.5px">núcleo do sujeito = "lista"</text>`,130,'Não se deixe levar pela palavra mais próxima: ache o núcleo.')}`,
+
+`<h4>O verbo haver e o "se"</h4>
+${F.cols([['Haver = existir ou tempo',6,['Impessoal: fica no SINGULAR','"Havia muitas vagas."','"Faz dois anos."','"Deve haver problemas." (o auxiliar também)']],['Existir',2,['Pessoal: concorda','"Existiam muitas vagas."']]],'',{vs:'×'})}
+${F.cols([['Se apassivador',1,['Verbo transitivo direto','"Alugam-se casas." (casas são alugadas)','Concorda: plural']],['Se indeterminador',3,['Verbo com preposição','"Precisa-se de funcionários."','Fica no singular']]],'',{vs:'×'})}
+${X.q('Qual está correta?',['Haviam muitos candidatos.','Houve muitos candidatos.','Deviam haver muitos candidatos.'],1,'Haver = existir é impessoal; o auxiliar também fica no singular.')}`,
+
+`<h4>Casos especiais da concordância verbal</h4>
+${F.table(['Caso','Como fica'],[['A maioria dos servidores…','aprovou / aprovaram (ambos aceitos)'],['Mais de um candidato…','faltou (singular)'],['Um dos que…','fizeram (plural, preferencialmente)'],['Eu e ele…','fomos (1ª pessoa do plural)'],['Horas e datas com ser','"São dez horas" / "É uma hora"'],['Ser + pronome pessoal','"O culpado sou eu"']],'',{w:[18,24],left:true})}`,
+
+`<h4>Concordância nominal</h4>
+<p>O adjetivo concorda com o substantivo. Algumas palavras confundem:</p>
+${F.cols([['Variam',1,['anexo, incluso, obrigado: "seguem anexas as cópias"','mesmo, próprio: "elas mesmas"','meio (numeral): "meia hora"','bastante (adjetivo): "bastantes provas"','só (= sozinho): "elas ficaram sós"']],['Não variam',3,['menos, alerta','meio (advérbio): "ela ficou meio cansada"','bastante (advérbio): "estudaram bastante"','só (= apenas)']]],'',{vs:'×'})}
+${X.tip('"É <b>proibido</b> entrada" (sem artigo, invariável) × "É <b>proibida a</b> entrada" (com artigo, concorda).')}`,
+
+X.sum(['Verbo concorda com o núcleo do sujeito; sujeito composto anteposto → plural.','Haver = existir/tempo: singular, inclusive o auxiliar. Existir concorda.','"Alugam-se casas" (passiva, plural); "Precisa-se de" (singular).','A maioria de: singular ou plural; mais de um: singular; eu e ele: fomos; "São dez horas".','Anexo, incluso, obrigado, mesmo variam; menos e alerta não; meio/bastante/só dependem da classe; "é proibido entrada" × "é proibida a entrada".'])
+]);
+
+C.rw('lp7',[
+`<h4>Para começar: alguns verbos "pedem" preposição</h4>
+<p><b>Regência</b> é a relação entre um verbo (ou nome) e o seu complemento: se ele exige ou não preposição, e qual. Mudar a preposição pode mudar o sentido.</p>
+${F.table(['Verbo','Sentido','Regência'],[['Assistir','ver','a: "assisti ao filme"'],['Visar','objetivar','a: "visa ao cargo"'],['Aspirar','desejar','a: "aspira ao cargo"'],['Obedecer','','a: "obedecer ao regulamento"'],['Preferir','','algo A algo (nunca "do que")'],['Implicar','acarretar','direto: "implica risco"'],['Chegar','','a: "chegou a Natal" (não "em")'],['Simpatizar','','com (não é pronominal)']],'',{w:[10,10,24]})}`,
+
+`<h4>Mais regências que caem</h4>
+${X.ul(['Agradar (satisfazer) <b>a</b>; proceder (realizar) <b>a</b> ("procedeu-se à análise"); responder <b>a</b> ("responder ao ofício").','Pagar e perdoar: <b>algo</b> (OD) <b>a alguém</b> (OI) — "paguei a conta ao fornecedor".','Informar: alguém <b>de</b> algo ou algo <b>a</b> alguém.','Nomes: apto a/para, favorável a, contrário a, residente em, situado em, acessível a, compatível com, constituído de/por.'])}`,
+
+`<h4>Crase: o encontro de dois "a"</h4>
+${F.flow([['preposição a','exigida pelo verbo',1],['+ artigo a','exigido pelo substantivo feminino',3],['= à','',5]],'Crase é a fusão de duas vogais iguais.')}
+${X.ana('Troque a palavra feminina por uma <b>masculina</b>. Se aparecer "<b>ao</b>", há crase. "Fui <b>à</b> escola" → "Fui <b>ao</b> colégio" ✓. "Comprei <b>a</b> blusa" → "Comprei <b>o</b> casaco" (sem "ao") → sem crase.','O truque infalível')}`,
+
+`<h4>Quando há e quando não há crase</h4>
+${F.cols([['Nunca há',6,['Antes de masculino','Antes de verbo','Entre palavras repetidas (cara a cara)','Antes da maioria dos pronomes (a ela, a você)','"a" singular antes de plural ("a pessoas")']],['Sempre há',5,['Horas: às 10h','Locuções femininas: à noite, às vezes, à medida que, às pressas']],['Facultativa',3,['Antes de possessivo feminino ("a/à sua sala")','Antes de nome de mulher','Depois de "até"']]],'')}
+${X.ex('"Vou <b>a</b> Natal" (volto <b>de</b> Natal) × "Vou <b>à</b> Bahia" (volto <b>da</b> Bahia). Regra: "vou a, volto da, crase há; vou a, volto de, crase pra quê?"','Nomes de lugar')}
+${X.q('Qual frase tem crase correta?',['Fui à pé.','Chegou às 8h.','Refiro-me à você.'],1,'Hora exata leva crase. "A pé" é masculino; "a você" é pronome.')}`,
+
+X.sum(['Assistir (ver) a; visar a; aspirar a; obedecer a; preferir A a B; implicar direto; chegar a; simpatizar com.','Proceder a; responder a; pagar/perdoar algo a alguém.','Crase = preposição a + artigo a. Teste: troque por masculino; virou "ao" → crase.','Não há: masculino, verbo, palavras repetidas, pronomes, a + plural. Há: horas, locuções femininas. Facultativa: possessivo, nome de mulher, até.','Vou a/volto da → crase.'])
+]);
+
+C.rw('lp8',[
+`<h4>Para começar: o pronome relativo evita repetição</h4>
+<p>"Li o processo. O processo estava atrasado." → "Li o processo <b>que</b> estava atrasado." O <b>relativo</b> retoma um termo anterior e liga as orações.</p>
+${F.table(['Relativo','Uso','Exemplo'],[['que / o qual','Geral','A lei que aprovaram'],['quem','Pessoas, com preposição','O chefe a quem me reportei'],['cujo','POSSE; concorda com o possuído; sem artigo depois','O servidor cujo cargo foi extinto'],['onde','Só lugar físico','A cidade onde moro']],'A preposição exigida pelo verbo vem ANTES do relativo: "a lei a que me referi".',{w:[10,20,20]})}
+${X.tip('"O servidor cujo <s>o</s> cargo…" está errado: depois de cujo nunca vem artigo.')}`,
+
+`<h4>Vírgula: quando é proibida e quando é obrigatória</h4>
+${F.cols([['Proibida',6,['Entre sujeito e verbo','Entre verbo e complemento']],['Obrigatória',5,['Vocativo: "Senhor Diretor, …"','Aposto explicativo','Adjunto adverbial longo deslocado','Antes de "mas"']]],'',{vs:'×'})}
+${X.ex('✗ "Os candidatos aprovados no concurso<b>,</b> tomarão posse." (separa sujeito e verbo)<br>✓ "Na próxima segunda-feira pela manhã<b>,</b> os aprovados tomarão posse." (adjunto adverbial longo deslocado)')}`,
+
+`<h4>Explicativa × restritiva</h4>
+${F.cols([['Explicativa (com vírgulas)',1,['"Os servidores, que estudaram, passaram."','Generaliza: TODOS estudaram e passaram']],['Restritiva (sem vírgulas)',3,['"Os servidores que estudaram passaram."','Restringe: SÓ os que estudaram passaram']]],'A vírgula muda o sentido.',{vs:'×'})}
+${X.ul(['<b>Ponto e vírgula</b>: separa itens de enumeração longa e orações coordenadas extensas.','<b>Dois-pontos</b>: anunciam explicação, enumeração ou citação.','<b>Travessão duplo e parênteses</b>: isolam intercalações.','"porém, contudo, todavia, entretanto" deslocados vão entre vírgulas; "portanto" depois do verbo também ("foi, portanto, aprovado").'])}`,
+
+`<h4>Colocação pronominal</h4>
+${F.cols([['Próclise (antes)',1,['Com palavra atrativa: não, nunca, que, quem, advérbios, indefinidos','"Não ME disseram."']],['Ênclise (depois)',2,['No início da frase','"Disseram-ME."','Nunca com particípio']],['Mesóclise (no meio)',3,['Futuro do presente ou do pretérito sem atrativa','"Far-se-á a análise."']]],'')}
+${X.q('Qual está correta?',['Me disseram que sim.','Nunca disseram-me isso.','Disseram-me que sim.'],2,'Não se começa frase com oblíquo; "nunca" atrai o pronome (nunca me disseram).')}`,
+
+X.sum(['Relativos: que, quem, o qual, cujo (posse, sem artigo depois), onde (lugar). Preposição antes do relativo.','Vírgula proibida entre sujeito-verbo e verbo-complemento; obrigatória no vocativo, aposto, adjunto longo deslocado, antes de "mas".','Explicativa (com vírgulas, generaliza) × restritiva (sem vírgulas, restringe).','Próclise com atrativas; não se inicia frase com oblíquo; mesóclise no futuro sem atrativa; nada de ênclise com particípio.'])
+]);
+
+C.rw('lp9',[
+`<h4>Para começar: como o serviço público escreve</h4>
+<p>Um ofício do INSS para um tribunal não pode ser escrito como uma mensagem de WhatsApp. A referência é o <b>Manual de Redação da Presidência da República</b> (3ª edição, 2018).</p>
+${F.hub('Redação oficial',[['Clareza e precisão',''],['Objetividade',''],['Concisão',''],['Coesão e coerência',''],['Impessoalidade',''],['Formalidade e padronização',''],['Norma-padrão','']],'Atributos da redação oficial.',{cr:56,rx:188,ry:110,bw:130})}`,
+
+`<h4>O padrão ofício</h4>
+<p>Desde a 3ª edição, os antigos memorando, aviso e ofício viraram um só: o <b>ofício</b>. Muda apenas quem envia e quem recebe.</p>
+${F.raw(`<rect x="110" y="6" width="300" height="300" rx="8" class="k0"/>
+${[['Cabeçalho (brasão, órgão)',22],['OFÍCIO Nº 123/2026/SIGLA',50],['Brasília, 30 de novembro de 2026.',76],['A Sua Senhoria o Senhor … (endereçamento)',104],['Assunto: Solicitação de dados.',132],['Texto: introdução, desenvolvimento, conclusão',172],['Atenciosamente,',236],['Nome e cargo do signatário',270]].map((r,i)=>`<rect x="124" y="${r[1]-10}" width="272" height="${i===5?46:22}" rx="5" class="k${[1,2,2,3,3,0,4,5][i]}"/><text x="260" y="${r[1]+(i===5?13:1)}" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:12px">${r[0]}</text>`).join('')}`,312,'A estrutura de um ofício.')}`,
+
+`<h4>Fechos e pronomes de tratamento</h4>
+${F.cols([['Respeitosamente',1,['Para autoridades de hierarquia SUPERIOR','Inclusive o Presidente da República']],['Atenciosamente',3,['Para MESMA hierarquia','Ou hierarquia inferior']]],'',{vs:'×'})}
+${X.ul(['O verbo e os pronomes ficam na <b>3ª pessoa</b>: "Vossa Senhoria sabe que <b>seu</b> pedido…".','<b>Vossa</b> = falando <b>com</b> a autoridade; <b>Sua</b> = falando <b>sobre</b> ela.','A 3ª edição aboliu "digníssimo" e "Ilustríssimo". Vocativo padrão: "<b>Senhor</b> + cargo" ("Senhor Presidente,").'])}
+${X.q('Falando diretamente com o ministro, usa-se…',['Sua Excelência','Vossa Excelência','Vossa Senhoria Ilustríssima'],1,'Vossa = com a autoridade. Sua = sobre ela.')}`,
+
+X.sum(['Manual da Presidência, 3ª ed. (2018): clareza, precisão, objetividade, concisão, coesão, impessoalidade, formalidade, norma-padrão.','Padrão ofício unificou memorando, aviso e ofício.','Partes: cabeçalho, identificação, local e data, endereçamento, assunto, texto, fecho, signatário.','Respeitosamente (superior, inclusive Presidente); Atenciosamente (igual ou inferior).','3ª pessoa; Vossa (com) × Sua (sobre); sem "digníssimo"; "Senhor + cargo".'])
+]);
+
+C.rw('lp10',[
+`<h4>Para começar: os modos dizem a atitude de quem fala</h4>
+${F.cols([['Indicativo',1,['Certeza, fato','"Eu estudo."']],['Subjuntivo',3,['Hipótese, desejo, dúvida','"que eu estude", "se eu estudasse", "quando eu estudar"']],['Imperativo',6,['Ordem, pedido','"Estude!"']]],'')}`,
+
+`<h4>A correlação de tempos</h4>
+<p>Alguns tempos "andam juntos". Errar a dupla é um dos erros mais cobrados:</p>
+${F.table(['Condição','Consequência','Exemplo'],[['Imperfeito do subjuntivo (se eu estudasse)','Futuro do pretérito (passaria)','Se eu estudasse, passaria.'],['Futuro do subjuntivo (quando eu estudar)','Futuro do presente (passarei)','Quando eu estudar, passarei.']],'',{w:[18,16,16]})}
+${X.q('Complete: "Se ele ___ mais cedo, ___ o ônibus."',['sair / pegaria','saísse / pegaria','saísse / pegará'],1,'Imperfeito do subjuntivo + futuro do pretérito.')}`,
+
+`<h4>Verbos que derrubam</h4>
+${F.table(['Verbo','Segue o modelo de','Certo'],[['intervir','vir','ele interveio; se ele intervier'],['manter, deter, obter','ter','se ele mantiver; quando detiver'],['ver (futuro do subjuntivo)','—','quando eu vir o resultado'],['vir (futuro do subjuntivo)','—','quando eu vier aqui']],'Derivados seguem o verbo primitivo.',{w:[16,12,22]})}`,
+
+`<h4>As vozes do verbo</h4>
+${F.table(['Voz','Exemplo'],[['Ativa','A banca publicou o edital.'],['Passiva analítica','O edital foi publicado pela banca.'],['Passiva sintética','Publicou-se o edital.'],['Reflexiva','Ele se feriu.']],'Só verbo transitivo direto vai para a passiva.',{w:[14,26]})}`,
+
+X.sum(['Indicativo (certeza), subjuntivo (hipótese), imperativo (ordem).','Se + imperfeito do subjuntivo → futuro do pretérito; quando + futuro do subjuntivo → futuro do presente.','Intervir como vir (interveio, intervier); manter/deter/obter como ter (mantiver). Quando eu vir (ver) × vier (vir).','Ativa, passiva analítica, sintética, reflexiva; passiva só com VTD.'])
+]);
+
+C.rw('lp11',[
+`<h4>Para começar: letra não é som</h4>
+${F.cols([['Fonema',1,['O SOM']],['Letra',3,['O SINAL gráfico']]],'',{vs:'×'})}
+${F.table(['Palavra','Letras','Fonemas','Por quê'],[['hora','4','3','o h não soa'],['táxi','4','5','o x vale /ks/'],['chuva','5','4','ch = um som só']],'',{w:[8,8,8,16]})}`,
+
+`<h4>Encontros vocálicos</h4>
+${F.table(['Encontro','O que é','Exemplos'],[['Ditongo crescente','semivogal + vogal na mesma sílaba','qua-tro, cá-rie'],['Ditongo decrescente','vogal + semivogal','pai, lei'],['Tritongo','semivogal + vogal + semivogal','Pa-ra-guai, sa-guão'],['Hiato','vogais em sílabas diferentes','sa-ú-de, co-o-pe-rar']],'',{w:[14,20,16]})}`,
+
+`<h4>Dígrafos</h4>
+<p>Dígrafo: <b>duas letras para um só som</b>.</p>
+${F.cols([['Consonantais',1,['ch, lh, nh, rr, ss','sc, sç, xc','qu e gu (quando o u NÃO soa): querer, guerra']],['Vocálicos (nasais)',3,['am, an, em, en, im, in, om, on, um, un','campo, ponte']]],'"Quatro" e "aguentar" não têm dígrafo: o u é pronunciado.')}`,
+
+`<h4>Divisão silábica</h4>
+${F.cols([['Separam-se',5,['rr, ss, sc, sç, xc: car-ro, pas-so, nas-cer, ex-ce-to','Vogais de hiato: sa-ú-de']],['Não se separam',6,['ch, lh, nh, qu, gu','Ditongos e tritongos']]],'',{vs:'×'})}
+${X.q('Divisão correta:',['ca-rro','nas-cer','sa-ú-de e pá-ss-aro'],1,'sc se separa: nas-cer. rr também: car-ro.')}`,
+
+X.sum(['Fonema = som; letra = sinal. hora (4 letras, 3 fonemas); táxi (4, 5).','Ditongo crescente/decrescente, tritongo, hiato.','Dígrafos: ch, lh, nh, rr, ss, sc, sç, xc, qu/gu (u mudo), nasais am/an/em…','Separam: rr, ss, sc, sç, xc, hiatos. Não separam: ch, lh, nh, qu, gu, ditongos.'])
+]);
+
+C.rw('lp12',[
+`<h4>Para começar: palavras parecidas, sentidos diferentes</h4>
+${F.table(['Relação','O que é','Exemplos'],[['Sinônimos','Sentido próximo','iniciar / começar'],['Antônimos','Sentido oposto','deferir / indeferir'],['Homônimos','Mesma pronúncia ou grafia, sentidos diferentes','sessão / seção / cessão; concerto / conserto; cela / sela'],['Parônimos','Parecidas, mas diferentes','eminente / iminente; descrição / discrição; ratificar / retificar; mandado / mandato; deferir / diferir; flagrante / fragrante']],'',{w:[10,16,26],left:true})}
+${X.q('"O perigo é ___: pode acontecer a qualquer momento."',['eminente','iminente','emitente'],1,'Iminente = prestes a acontecer. Eminente = ilustre.')}`,
+
+`<h4>Sentido literal, figurado e múltiplo</h4>
+${F.cols([['Denotação',1,['Sentido literal','"O gelo derreteu."']],['Conotação',3,['Sentido figurado','"Meu coração derreteu."']]],'',{vs:'×'})}
+${X.ul(['<b>Polissemia</b>: uma palavra com vários sentidos ("banco" da praça e "banco" financeiro).','<b>Hiperônimo</b> (geral: veículo) e <b>hipônimo</b> (específico: carro) — muito usados para retomar termos com coesão.'])}`,
+
+`<h4>Gêneros e intertextualidade</h4>
+<p>Tipo textual é a estrutura; <b>gênero</b> é o texto concreto: notícia, editorial, crônica, artigo de opinião, ofício, requerimento, petição, bula.</p>
+${F.table(['Intertextualidade','Como é'],[['Citação','Trecho literal, entre aspas'],['Paráfrase','Mesmo sentido, outras palavras'],['Paródia','Subverte com humor ou crítica'],['Alusão','Referência indireta'],['Epígrafe','Trecho que abre um texto']],'Formas de um texto dialogar com outro.',{w:[14,24],left:true})}`,
+
+X.sum(['Sinônimos, antônimos, homônimos (sessão/seção/cessão), parônimos (eminente/iminente, ratificar/retificar, mandado/mandato).','Denotação (literal) × conotação (figurado). Polissemia. Hiperônimo × hipônimo.','Gênero = texto concreto. Citação, paráfrase, paródia, alusão, epígrafe.'])
+]);
+
+C.rw('lp13',[
+`<h4>Para começar: quem está falando no texto?</h4>
+<p>Num artigo de jornal, além da voz do autor aparecem outras: especialistas citados, uma pesquisa, "críticos dizem que…". Isso se chama <b>polifonia</b>. As questões perguntam <b>quantas vozes</b> há e se elas <b>concordam ou divergem</b>.</p>
+${F.raw(`<circle cx="260" cy="70" r="46" class="k1"/><text x="260" y="70" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px;font-weight:700">Autora</text>
+<rect x="20" y="20" width="150" height="44" rx="10" class="k3"/><text x="95" y="42" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">Hinton: "serão mais inteligentes"</text>
+<rect x="350" y="20" width="150" height="44" rx="10" class="k4"/><text x="425" y="42" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">Mitchell: "não serão"</text>
+<line x1="172" y1="44" x2="214" y2="60" class="ln"/><line x1="348" y1="44" x2="306" y2="60" class="ln"/><text x="260" y="136" text-anchor="middle" class="tm" style="font-size:12.5px">duas vozes citadas, em discordância</text>`,146,'Cada fonte citada é uma voz. Veja também como o autor se posiciona diante delas.')}`,
+
+`<h4>Discurso direto → indireto</h4>
+${F.table(['No direto','No indireto'],[['"Eu vou resolver isso amanhã", disse.','Disse que iria resolver aquilo no dia seguinte.'],['1ª pessoa (eu)','3ª pessoa (ele)'],['presente','pretérito imperfeito'],['pretérito perfeito','mais-que-perfeito'],['futuro do presente','futuro do pretérito'],['este, aqui, amanhã','aquele, ali, no dia seguinte'],['imperativo','subjuntivo']],'O indireto livre mistura as vozes, sem verbo dicendi.',{w:[22,22]})}
+${X.q('"Estou cansado", disse o técnico. No indireto:',['O técnico disse que estou cansado.','O técnico disse que estava cansado.','O técnico disse: estava cansado.'],1,'Presente (estou) vira imperfeito (estava); 1ª pessoa vira 3ª.')}`,
+
+`<h4>Modalização: a atitude de quem escreve</h4>
+<p>Palavras e expressões mostram o grau de certeza ou a avaliação do autor:</p>
+${F.cols([['Possibilidade / certeza',1,['talvez, provavelmente, é possível, certamente']],['Necessidade / obrigação',3,['é imprescindível, é preciso, deve']],['Avaliação',4,['felizmente, infelizmente, lamentavelmente']]],'')}
+${X.ex('"<b>É imprescindível</b> padronizar os critérios." — "É imprescindível" é a oração principal; "padronizar os critérios" é oração subordinada substantiva <b>subjetiva</b> (o sujeito). A estrutura toda funciona como modalizador de necessidade.')}`,
+
+`<h4>Operadores argumentativos</h4>
+${F.scale([['mas, porém','contraposição — o que vem depois prevalece',3],['embora, ainda que','concessão — admite, mas não muda a conclusão',2],['portanto, logo','conclusão',1],['até mesmo, inclusive','o argumento MAIS FORTE da escala',6]],'',{top:true})}
+<p>Palavras que caem: <b>açodamento</b> = pressa, precipitação.</p>`,
+
+`<h4>Variação linguística e figuras</h4>
+${F.table(['Variação','Ligada a'],[['Diatópica','Lugar (sotaques, regionalismos)'],['Diastrática','Grupo social'],['Diafásica','Situação (formal × informal)'],['Diacrônica','Tempo (mudanças históricas)']],'Não há variedade "errada": há adequação ao contexto.',{w:[14,26]})}
+${X.ul(['Metáfora, comparação (com "como"), <b>metonímia</b> (o lugar pelo governo: "o Planalto anunciou"), hipérbole, eufemismo, ironia, antítese, <b>paradoxo</b> ("silêncio barulhento"), personificação, catacrese ("pé da mesa"), gradação, sinestesia.','<b>Polissemia</b> (vários sentidos da palavra) × <b>ambiguidade</b> (duplo sentido da construção).'])}`,
+
+X.sum(['Polifonia: conte as vozes citadas e veja se concordam ou divergem.','Direto → indireto: 1ª→3ª; presente→imperfeito; futuro→futuro do pretérito; isso→aquilo; amanhã→no dia seguinte.','Modalizadores: talvez, é imprescindível (subjetiva), felizmente.','Até mesmo = argumento mais forte; embora = concessão; mas = contraposição.','Variação diatópica, diastrática, diafásica, diacrônica. Metonímia, paradoxo, catacrese.'])
+]);
+
+// ===== Raciocínio Lógico, Ética e Matemática — teoria didática =====
+C.rw('r1',[
+`<h4>Para começar: o que é uma proposição</h4>
+<p>A lógica trabalha com frases que podem ser julgadas <b>verdadeiras ou falsas</b> — as <b>proposições</b>.</p>
+${F.cols([['É proposição',5,['"Natal é a capital do RN." (V)','"2 + 2 = 5." (F)','Frase declarativa com valor V ou F']],['Não é proposição',6,['Perguntas: "Que horas são?"','Exclamações e ordens: "Estude!"','Sentenças abertas: "x + 2 = 5", "Ele é servidor"']]],'',{vs:'×'})}
+${X.q('Qual é proposição?',['Feche a porta.','O INSS é uma autarquia.','x é maior que 3.'],1,'É declarativa e tem valor lógico. As outras são ordem e sentença aberta.')}`,
+
+`<h4>Os conectivos</h4>
+${F.table(['Conectivo','Símbolo','É verdadeiro quando…','É falso quando…'],[['e','∧','as duas são V','pelo menos uma é F'],['ou','∨','pelo menos uma é V','as duas são F'],['se… então','→','qualquer caso, exceto V→F','só em V → F'],['se e somente se','↔','valores iguais','valores diferentes'],['ou… ou','⊻','valores diferentes','valores iguais']],'',{w:[12,7,16,16]})}
+${X.ana('A condicional é uma <b>promessa</b>: "Se fizer sol, vou à praia". Só há mentira se fez sol (V) e não fui (F). Se não fez sol, posso ir ou não — a promessa não foi quebrada.')}`,
+
+`<h4>A tabela-verdade</h4>
+${F.table(['p','q','p ∧ q','p ∨ q','p → q','p ↔ q'],[['V','V','V','V','V','V'],['V','F','F','V','F','F'],['F','V','F','V','V','F'],['F','F','F','F','V','V']],'Número de linhas = 2ⁿ (n = proposições simples). Com 3 proposições, 8 linhas.',{first:false})}
+${F.cols([['Tautologia',5,['Sempre V','p ∨ ~p']],['Contradição',6,['Sempre F','p ∧ ~p']],['Contingência',3,['Ora V, ora F']]],'')}`,
+
+`<h4>Lendo condicionais disfarçadas</h4>
+${F.raw(`<rect x="20" y="30" width="140" height="56" rx="12" class="k1"/><text x="90" y="58" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:16px;font-weight:700">P</text>
+<rect x="360" y="30" width="140" height="56" rx="12" class="k3"/><text x="430" y="58" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:16px;font-weight:700">Q</text>
+<line x1="162" y1="58" x2="356" y2="58" class="ar" marker-end="url(#ah)"/>
+<text x="90" y="108" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">condição SUFICIENTE</text><text x="430" y="108" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">condição NECESSÁRIA</text>
+<text x="260" y="22" text-anchor="middle" class="tm" style="font-size:12.5px">"Se P, então Q" = "Quando P, Q" = "P implica Q" = "Q, se P"</text>`,118,'P basta para Q; Q é indispensável para P.')}
+${X.ex('"Se é servidor do INSS, então é servidor federal." Ser do INSS é <b>suficiente</b> para ser federal; ser federal é <b>necessário</b> para ser do INSS.')}`,
+
+X.sum(['Proposição = declarativa com valor V ou F; não são: perguntas, ordens, exclamações, sentenças abertas.','∧ só V se ambas V; ∨ só F se ambas F; → só F em V→F; ↔ V quando iguais; ⊻ V quando diferentes.','Linhas = 2ⁿ. Tautologia, contradição, contingência.','P → Q: P suficiente, Q necessária.'])
+]);
+
+C.rw('r2',[
+`<h4>Para começar: negar não é dizer o contrário qualquer</h4>
+<p>Negar uma proposição é dizer exatamente o que a torna falsa. As leis de <b>De Morgan</b> mostram como negar "e" e "ou": <b>nega as partes e troca o conectivo</b>.</p>
+${F.table(['Proposição','Negação'],[['p ∧ q — "Estudo e trabalho"','~p ∨ ~q — "Não estudo ou não trabalho"'],['p ∨ q — "Vou ao cinema ou ao teatro"','~p ∧ ~q — "Não vou ao cinema e não vou ao teatro"'],['p → q — "Se chover, fico em casa"','p ∧ ~q — "Chove e não fico em casa"'],['p ↔ q','p ⊻ q (ou… ou)']],'',{w:[22,24],left:true})}
+${X.tip('Para negar a condicional, <b>mantenha a primeira e negue a segunda</b>, trocando por "e". Nunca vira outra condicional.')}`,
+
+`<h4>Equivalências da condicional</h4>
+${F.cols([['Equivalentes a p → q',5,['~q → ~p (contrapositiva)','~p ∨ q']],['NÃO equivalentes',6,['q → p (recíproca)','~p → ~q (inversa)']]],'',{vs:'×'})}
+${X.ex('"Se estudo, passo." ≡ "Se não passo, não estudei." ≡ "Não estudo ou passo." Mas "Se passo, estudei" (recíproca) <b>não</b> é equivalente.')}
+${X.q('Equivalente a "Se é servidor, então é concursado":',['Se é concursado, então é servidor.','Se não é concursado, então não é servidor.','Se não é servidor, não é concursado.'],1,'Contrapositiva: inverte e nega as duas.')}`,
+
+`<h4>Quantificadores</h4>
+${F.table(['Proposição','Negação'],[['Todo A é B','Algum A não é B'],['Nenhum A é B','Algum A é B'],['Algum A é B','Nenhum A é B'],['∀x P(x)','∃x ~P(x)']],'Negar troca o quantificador e nega o predicado.',{w:[18,18]})}
+${X.tip('A negação de "Todos os servidores são pontuais" <b>não</b> é "Nenhum servidor é pontual". Basta um não ser: "Algum servidor não é pontual".')}`,
+
+X.sum(['De Morgan: ~(p∧q) = ~p∨~q; ~(p∨q) = ~p∧~q.','~(p→q) = p ∧ ~q. ~(p↔q) = p⊻q.','p→q ≡ ~q→~p ≡ ~p∨q; recíproca e inversa não são equivalentes.','Todo A é B ↔ negação: algum A não é B. Nenhum ↔ algum.'])
+]);
+
+C.rw('r3',[
+`<h4>Para começar: conjuntos no diagrama</h4>
+${F.raw(`${(()=>{let s='';const panels=[['A ∪ B','união: A ou B',[1,1,1]],['A ∩ B','interseção: A e B',[0,1,0]],['A − B','diferença: só A',[1,0,0]]];
+panels.forEach((p,i)=>{const cx=90+i*170,cy=60,r=38;s+=`<clipPath id="r3c${i}"><circle cx="${cx-20}" cy="${cy}" r="${r}"/></clipPath>`;
+if(p[2][0])s+=`<circle cx="${cx-20}" cy="${cy}" r="${r}" class="bar1" style="opacity:.75"/>`;if(p[2][2])s+=`<circle cx="${cx+20}" cy="${cy}" r="${r}" class="bar1" style="opacity:.75"/>`;
+if(p[2][1])s+=`<circle cx="${cx+20}" cy="${cy}" r="${r}" clip-path="url(#r3c${i})" class="bar3"/>`;else if(p[2][0])s+=`<circle cx="${cx+20}" cy="${cy}" r="${r}" clip-path="url(#r3c${i})" style="fill:var(--bg)"/>`;
+s+=`<circle cx="${cx-20}" cy="${cy}" r="${r}" class="fr" style="stroke:var(--mute)"/><circle cx="${cx+20}" cy="${cy}" r="${r}" class="fr" style="stroke:var(--mute)"/><text x="${cx}" y="122" text-anchor="middle" class="t" style="font-size:14px;font-weight:700">${p[0]}</text><text x="${cx}" y="140" text-anchor="middle" class="tm" style="font-size:12px">${p[1]}</text>`});return s})()}`,148,'União, interseção e diferença.')}
+${X.def('Fórmula da união','n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Subtrai-se a interseção porque ela foi contada duas vezes.')}`,
+
+`<h4>Resolvendo problemas com Venn</h4>
+${X.ex('Numa turma de 40 alunos, 25 estudam Direito, 20 estudam Informática e 10 estudam os dois. Quantos não estudam nenhum?','Problema')}
+${F.venn([['Direito',1],['Informática',3]],{a:'15',ab:'10',b:'10',out:'nenhum: 5'},'Comece pela interseção (10). Só Direito: 25 − 10 = 15. Só Informática: 20 − 10 = 10. União: 35. Nenhum: 40 − 35 = 5.')}
+${X.tip('Com três conjuntos, preencha <b>de dentro para fora</b>: primeiro a interseção dos três, depois as de dois, depois os "só".')}`,
+
+`<h4>Diagramas para frases lógicas</h4>
+${F.raw(`<circle cx="90" cy="70" r="56" class="k3"/><circle cx="90" cy="82" r="28" class="k1"/><text x="90" y="82" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px;font-weight:700">A</text><text x="90" y="32" text-anchor="middle" class="t" style="font-size:13px;font-weight:700">B</text><text x="90" y="146" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">Todo A é B</text>
+<circle cx="230" cy="70" r="34" class="k1"/><circle cx="310" cy="70" r="34" class="k3"/><text x="230" y="70" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px;font-weight:700">A</text><text x="310" y="70" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px;font-weight:700">B</text><text x="270" y="146" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">Nenhum A é B</text>
+<circle cx="420" cy="70" r="40" class="k1 vn"/><circle cx="460" cy="70" r="40" class="k3 vn"/><text x="400" y="70" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px;font-weight:700">A</text><text x="482" y="70" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px;font-weight:700">B</text><text x="440" y="146" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">Algum A é B</text>`,156,'')}
+${X.ul(['Um conjunto com n elementos tem <b>2ⁿ subconjuntos</b>.','Complementar: o que está no universo e fora de A. "Nenhum dos dois" = total − n(A ∪ B).','Diferença simétrica: "só A" + "só B".'])}`,
+
+X.sum(['União (ou), interseção (e), diferença (só A).','n(A∪B) = n(A) + n(B) − n(A∩B). Comece pela interseção.','Três conjuntos: de dentro para fora.','Todo A é B (A dentro de B); nenhum (separados); algum (interseção). 2ⁿ subconjuntos.'])
+]);
+
+C.rw('r4',[
+`<h4>Para começar: contar sem listar tudo</h4>
+<p>Quantas senhas de 4 dígitos existem? Listar seria impossível. O <b>Princípio Fundamental da Contagem</b> resolve: quando há etapas independentes, <b>multiplique</b> as possibilidades de cada uma.</p>
+${F.raw(`${(()=>{let s='';const C2=['Camisa A','Camisa B','Camisa C'];C2.forEach((c,i)=>{const y=14+i*52;s+=`<rect x="20" y="${y+6}" width="110" height="34" rx="8" class="k1"/><text x="75" y="${y+23}" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:12.5px">${c}</text>`;
+for(let j=0;j<4;j++){const yy=y+j*12;s+=`<line x1="132" y1="${y+23}" x2="230" y2="${yy+5}" class="ln"/>`}});s+=`<text x="240" y="40" class="t" style="font-size:13px">4 calças para cada camisa</text><text x="240" y="90" class="t" style="font-size:16px;font-weight:700">3 × 4 = 12 combinações</text>`;return s})()}`,170,'Árvore de possibilidades: cada escolha se ramifica.')}`,
+
+`<h4>Arranjo, combinação e permutação</h4>
+${F.table(['Tipo','Quando usar','Fórmula'],[['Permutação','Ordenar TODOS os elementos','n!'],['Arranjo','Escolher p de n e a ORDEM IMPORTA (pódio, senha, cargos diferentes)','n! / (n−p)!'],['Combinação','Escolher p de n e a ordem NÃO importa (comissão, grupo)','n! / [p!(n−p)!]']],'',{w:[12,26,14]})}
+${X.ana('Troque a ordem dos escolhidos. Ana-presidente e Bruno-vice é diferente de Bruno-presidente e Ana-vice? Então a ordem importa: <b>arranjo</b>. Uma comissão com Ana e Bruno é a mesma que Bruno e Ana: <b>combinação</b>.','O teste rápido')}
+${X.q('De 5 servidores, quantas comissões de 3 pessoas podem ser formadas?',['60','10','15'],1,'Ordem não importa: C(5,3) = 5!/(3!·2!) = 10.')}`,
+
+`<h4>Casos especiais</h4>
+${X.ul(['Anagramas com letras repetidas: divida pelo fatorial das repetições. ARARA = 5! / (3!·2!) = <b>10</b>.','Permutação circular (mesa redonda): <b>(n − 1)!</b>.','Com restrição (alguém deve ou não deve participar): trate primeiro quem tem a restrição.','"Ou" entre casos que não se sobrepõem: <b>some</b>. "E" entre etapas: <b>multiplique</b>.'])}
+<p>Probabilidade com contagem: P = (casos favoráveis) ÷ (casos possíveis), muitas vezes calculando cada um com combinações.</p>`,
+
+X.sum(['PFC: etapas independentes se multiplicam.','Permutação n!; arranjo (ordem importa) n!/(n−p)!; combinação (ordem não importa) n!/[p!(n−p)!].','Repetições: divida pelos fatoriais; circular (n−1)!.','"Ou" soma; "e" multiplica.'])
+]);
+
+C.rw('e1',[
+`<h4>Para começar: moral e ética não são sinônimos</h4>
+${F.cols([['Moral',3,['Normas e costumes de um grupo','Variam com o tempo e o lugar','"O que se faz aqui"']],['Ética',1,['Reflexão crítica sobre a moral','Busca princípios válidos','"Por que fazemos assim? Está certo?"']]],'',{vs:'×'})}
+<p><b>Valores</b> orientam escolhas; <b>princípios</b> são bases mais estáveis de conduta. No serviço público, os valores centrais são a dignidade, o decoro, o zelo, a eficácia e a consciência de que o cargo serve ao cidadão.</p>`,
+
+`<h4>Ética pública vai além da lei</h4>
+${F.raw(`${[['legal','ilegal',1],['honesto','desonesto',2],['justo','injusto',3],['conveniente','inconveniente',4]].map((p,i)=>`<rect x="40" y="${10+i*40}" width="200" height="32" rx="8" class="k${p[2]}"/><text x="140" y="${26+i*40}" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13.5px;font-weight:650">${p[0]}</text><text x="260" y="${26+i*40}" text-anchor="middle" dominant-baseline="central" class="tm" style="font-size:14px">×</text><rect x="280" y="${10+i*40}" width="200" height="32" rx="8" class="k0"/><text x="380" y="${26+i*40}" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13.5px">${p[1]}</text>`).join('')}`,172,'O servidor não decide só entre o legal e o ilegal.')}
+${X.ul(['Ética e democracia: participação, controle social, transparência, respeito aos direitos.','O servidor é um meio para o cidadão exercer direitos.'])}
+${X.tip('O Cebraspe costuma cobrar de 1 a 3 itens de ética, quase sempre <b>literais</b> do Decreto 1.171/94. O anexo é curto: vale ler uma vez.')}`,
+
+X.sum(['Moral = costumes de um grupo; ética = reflexão crítica sobre a moral.','Valores do serviço público: dignidade, decoro, zelo, eficácia, consciência do serviço ao cidadão.','Ética pública: legal × ilegal, honesto × desonesto, justo × injusto, conveniente × inconveniente.'])
+]);
+
+C.rw('e2',[
+`<h4>Para começar: o que o Código espera de você</h4>
+<p>O <b>Decreto 1.171/94</b> é o Código de Ética do servidor civil do Executivo federal. Ele parte de uma ideia: a função pública <b>se integra à vida particular</b> — fatos da vida privada podem aumentar ou diminuir o bom conceito do servidor.</p>
+${F.hub('Primados maiores',[['Dignidade',''],['Decoro',''],['Zelo',''],['Eficácia',''],['Consciência dos princípios morais','']],'Regras deontológicas do Código.',{cr:50,rx:180,ry:96,bw:130})}`,
+
+`<h4>Deveres × vedações</h4>
+${F.cols([['Deveres',5,['Rapidez e rendimento','Cortesia, atenção, respeito','Assiduidade','Comunicar ao superior atos contra o interesse público','Manter-se atualizado','Tratar todos sem preconceito (raça, sexo, cor, idade, religião, política, posição social)']],['Vedações',6,['Usar o cargo para favorecimento','Prejudicar a reputação de cidadãos ou colegas','Receber presentes ou vantagens indevidas','Retirar documentos sem autorização','Usar informação privilegiada','Ser conivente com erro ou infração']]],'',{vs:'×'})}
+${X.tip('O <b>atraso</b> na prestação do serviço é chamado de "atitude contra a ética" e caracteriza <b>dano moral</b> aos usuários. Omitir ou retardar a publicidade dos atos também compromete a ética.')}`,
+
+`<h4>Comissão de Ética e a pena de censura</h4>
+${F.flow([['Toda entidade federal tem uma Comissão de Ética','',1],['Apura a conduta','',2],['Pena: CENSURA','parecer assinado por todos os integrantes + ciência do faltoso',6]],'')}
+${X.q('Qual pena a Comissão de Ética pode aplicar pelo Decreto 1.171/94?',['Suspensão','Censura','Demissão'],1,'A única pena prevista é a censura.')}`,
+
+X.sum(['Dignidade, decoro, zelo, eficácia e consciência moral; vida privada pesa no conceito do servidor.','Deveres: rapidez, cortesia, assiduidade, comunicar irregularidades, atualizar-se, sem preconceito.','Vedações: favorecimento, presentes, informação privilegiada, retirar documentos, conivência.','Atraso = atitude contra a ética, dano moral. Comissão de Ética aplica censura.'])
+]);
+
+C.rw('e3',[
+`<h4>Para começar: um sistema para cuidar da ética</h4>
+<p>O <b>Decreto 6.029/2007</b> criou o Sistema de Gestão da Ética do Executivo federal, para que a ética não fique só no papel.</p>
+${F.tree('Sistema de Gestão da Ética',[['Comissão de Ética Pública (CEP)','',1,['7 membros','Nomeados pelo Presidente','Mandato de 3 anos, 1 recondução','Não remunerado']],['Comissões de Ética dos órgãos','',3,['3 titulares + 3 suplentes','Servidores do quadro permanente','Mandato de 3 anos']],['Demais comissões','',2,[]]],'Mandatos não coincidentes; o trabalho é considerado prestação de relevante serviço público.',{rw:220})}`,
+
+`<h4>O procedimento</h4>
+${F.flow([['Instauração','de ofício ou por denúncia (inclusive de cidadão)',1],['Apuração','com sigilo até o fim',2],['Resultado','censura; ACPP; recomendação de exoneração de comissionado',3]],'',{dir:'v',w:320})}
+${X.ul(['<b>ACPP</b>: Acordo de Conduta Pessoal e Profissional.','A pena é a <b>censura</b>; a comissão pode recomendar a exoneração de cargo em comissão.'])}`,
+
+X.sum(['Decreto 6.029/07: CEP, comissões dos órgãos e demais.','CEP: 7 membros, nomeados pelo Presidente, 3 anos, 1 recondução, não remunerado.','Comissões dos órgãos: 3 titulares + 3 suplentes do quadro permanente, 3 anos.','De ofício ou por denúncia; sigilo; censura, ACPP, recomendação de exoneração.'])
+]);
+
+// ===== Matemática =====
+C.rw('m1',[
+`<h4>Para começar: os conjuntos numéricos</h4>
+<p>Os números foram surgindo conforme as necessidades: contar (naturais), dever (negativos), dividir (frações) e medir coisas como a diagonal de um quadrado (irracionais).</p>
+${F.raw(`<rect x="10" y="10" width="500" height="200" rx="18" class="k4"/><text x="30" y="34" class="t" style="font-size:15px;font-weight:700">ℝ reais</text>
+<rect x="30" y="46" width="330" height="152" rx="16" class="k3"/><text x="46" y="68" class="t" style="font-size:14px;font-weight:700">ℚ racionais (frações, dízimas periódicas)</text>
+<rect x="50" y="80" width="210" height="106" rx="14" class="k2"/><text x="66" y="102" class="t" style="font-size:14px;font-weight:700">ℤ inteiros (…, −2, −1)</text>
+<rect x="70" y="114" width="130" height="60" rx="12" class="k1"/><text x="135" y="140" text-anchor="middle" class="t" style="font-size:14px;font-weight:700">ℕ naturais</text><text x="135" y="160" text-anchor="middle" class="tm" style="font-size:12px">0, 1, 2, 3…</text>
+<rect x="378" y="60" width="118" height="80" rx="12" class="k5"/><text x="437" y="88" text-anchor="middle" class="t" style="font-size:13.5px;font-weight:700">Irracionais</text><text x="437" y="110" text-anchor="middle" class="tm" style="font-size:12.5px">√2, π</text>`,218,'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ. Os irracionais completam os reais.')}
+${X.ul(['<b>Primo</b>: exatamente dois divisores (1 e ele mesmo). 2 é o único primo par; 1 não é primo.','Divisibilidade: por 3 e 9 → soma dos algarismos; por 4 → dois últimos algarismos; por 5 → termina em 0 ou 5.'])}`,
+
+`<h4>MMC: quando as coisas voltam a coincidir</h4>
+${X.ex('Um ônibus passa a cada 12 min e outro a cada 18 min. Saíram juntos às 8h. Quando voltam a sair juntos?','Problema')}
+${F.raw(`${(()=>{let s='';const W2=480/72;for(let t=0;t<=72;t+=12)s+=`<circle cx="${20+t*W2}" cy="40" r="7" class="k1"/>`;for(let t=0;t<=72;t+=18)s+=`<circle cx="${20+t*W2}" cy="80" r="7" class="k3"/>`;
+s+=`<line x1="20" y1="40" x2="500" y2="40" class="ln"/><line x1="20" y1="80" x2="500" y2="80" class="ln"/><text x="10" y="24" class="tm" style="font-size:12px">a cada 12</text><text x="10" y="104" class="tm" style="font-size:12px">a cada 18</text>`;
+[0,36,72].forEach(t=>{s+=`<line x1="${20+t*W2}" y1="28" x2="${20+t*W2}" y2="92" class="ar ad" style="stroke:var(--ink)"/><text x="${20+t*W2}" y="120" text-anchor="middle" class="t" style="font-size:13px;font-weight:700">${t} min</text>`});return s})()}`,128,'Os pontos coincidem a cada MMC(12, 18) = 36 minutos → 8h36.')}
+${F.cols([['Pistas de MMC',1,['"voltam a coincidir"','"intervalos", "se repetem"','"simultaneamente"']],['Pistas de MDC',3,['"maior tamanho possível"','"sem sobras"','"dividir igualmente"']]],'O enunciado raramente diz "calcule o MMC".',{vs:'×'})}`,
+
+`<h4>MDC: dividir no maior pedaço possível</h4>
+${X.ex('Duas fitas de 48 cm e 36 cm devem ser cortadas em pedaços iguais, do maior tamanho possível, sem sobras. MDC(48, 36) = <b>12 cm</b> → 4 + 3 = 7 pedaços.','Problema')}
+${X.ul(['<b>Número de divisores</b>: fatore e multiplique (expoentes + 1). 72 = 2³·3² → (3+1)(2+1) = <b>12</b>.','Para dois números: <b>MMC × MDC = produto</b>. MMC(12,18) = 36; MDC = 6; 36 × 6 = 216 = 12 × 18.'])}
+${X.q('Kits iguais com 24 canetas e 36 lápis, o maior número de kits sem sobra:',['6','12','72'],1,'MDC(24, 36) = 12 kits (2 canetas e 3 lápis cada).')}`,
+
+X.sum(['ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ; irracionais (√2, π).','Primo: 2 divisores; 2 é o único par; 1 não é primo.','MMC: coincidências que se repetem. MDC: maior divisão sem sobra.','Divisores: (expoentes + 1) multiplicados. MMC × MDC = produto (dois números).'])
+]);
+
+C.rw('m2',[
+`<h4>Para começar: potência é multiplicação repetida</h4>
+<p>2⁵ = 2 × 2 × 2 × 2 × 2 = 32. A <b>base</b> é o número multiplicado; o <b>expoente</b> diz quantas vezes.</p>
+${F.table(['Propriedade','Exemplo'],[['aᵐ · aⁿ = aᵐ⁺ⁿ','2³ · 2² = 2⁵ = 32'],['aᵐ ÷ aⁿ = aᵐ⁻ⁿ','3⁵ ÷ 3³ = 3² = 9'],['(aᵐ)ⁿ = aᵐ·ⁿ','(2³)² = 2⁶ = 64'],['a⁰ = 1 (a ≠ 0)','7⁰ = 1'],['a⁻ⁿ = 1/aⁿ','2⁻³ = 1/8']],'',{w:[16,20]})}`,
+
+`<h4>Cuidado com o sinal</h4>
+${F.cols([['(−2)² = 4',5,['O parêntese inclui o sinal','Base negativa, expoente par → positivo']],['−2² = −4',6,['Sem parêntese, só o 2 é elevado','O sinal fica de fora']]],'',{vs:'≠'})}
+${X.ul(['Base negativa com expoente <b>ímpar</b> → resultado negativo: (−2)³ = −8.','<b>Comparar potências</b>: ponha na mesma base. 8² = (2³)² = 2⁶ e 4³ = (2²)³ = 2⁶ → iguais.'])}
+${X.q('Quanto vale 2³ · 2⁴ ÷ 2⁵?',['2','4','8'],1,'2³⁺⁴⁻⁵ = 2² = 4.')}`,
+
+`<h4>Raízes e notação científica</h4>
+${X.ul(['Raiz é potência de expoente fracionário: ⁿ√aᵐ = a^(m/n).','√a · √b = √(ab). Simplificar: √50 = √(25·2) = <b>5√2</b>.','<b>Racionalizar</b>: tirar a raiz do denominador. 1/√2 = √2/2.'])}
+${F.scale([['0,00042','= 4,2 × 10⁻⁴',2],['1','= 10⁰',0],['3.500.000','= 3,5 × 10⁶',1]],'Multiplicar por 10ⁿ desloca a vírgula n casas para a direita; por 10⁻ⁿ, para a esquerda.',{l:'menores',r:'maiores'})}`,
+
+X.sum(['Somam-se expoentes na multiplicação, subtraem-se na divisão, multiplicam-se na potência de potência; a⁰ = 1; a⁻ⁿ = 1/aⁿ.','(−2)² = 4, mas −2² = −4. Ímpar mantém o sinal negativo.','√50 = 5√2; 1/√2 = √2/2.','Notação científica: a × 10ⁿ, com 1 ≤ a < 10.'])
+]);
+
+C.rw('m3',[
+`<h4>Para começar: a escada das unidades</h4>
+${F.raw(`${(()=>{let s='';const u=['km','hm','dam','m','dm','cm','mm'];u.forEach((x,i)=>{const X0=10+i*72,Y=10+i*18;s+=`<rect x="${X0}" y="${Y}" width="66" height="34" rx="7" class="${x==='m'?'k3':'k1'}"/><text x="${X0+33}" y="${Y+17}" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:14px;font-weight:700">${x}</text>`});
+s+=`<text x="380" y="40" class="t" style="font-size:13px">descer um degrau: × 10</text><text x="380" y="60" class="t" style="font-size:13px">subir um degrau: ÷ 10</text><text x="30" y="160" class="tm" style="font-size:12.5px">Área (m²): cada degrau × 100 · Volume (m³): cada degrau × 1.000</text>`;return s})()}`,170,'2,5 km = 2.500 m (desceu 3 degraus: × 1.000).')}`,
+
+`<h4>Volume, capacidade e massa</h4>
+${F.table(['Equivalência','Valor'],[['1 dm³','1 litro'],['1 m³','1.000 litros'],['1 cm³','1 mL'],['1 kg','1.000 g'],['1 tonelada','1.000 kg'],['1 hectare','10.000 m²']],'',{w:[14,14]})}
+${X.ex('Uma caixa-d\'água de 2 m × 1,5 m × 1 m tem 3 m³ = <b>3.000 litros</b>.')}`,
+
+`<h4>Tempo e velocidade</h4>
+${F.cols([['Tempo é base 60',3,['1 h = 60 min = 3.600 s','1,5 h = 1h30 (não 1h50!)','2h50 + 1h20 = 4h10 (não 3h70)','Para dividir tempo, passe tudo para minutos']],['Velocidade',1,['km/h ÷ 3,6 = m/s','m/s × 3,6 = km/h','72 km/h = 20 m/s']]],'',{vs:'·'})}
+${X.def('Escala','Escala = medida no desenho ÷ medida real (na mesma unidade). Na escala 1:50.000, 1 cm no mapa = 50.000 cm = <b>500 m</b> reais.')}
+${X.q('Quanto é 2,25 h?',['2h25','2h15','2h20'],1,'0,25 h = 15 min.')}`,
+
+X.sum(['km, hm, dam, m, dm, cm, mm: ×10 por degrau; área ×100; volume ×1.000.','1 dm³ = 1 L; 1 m³ = 1.000 L; 1 cm³ = 1 mL; 1 ha = 10.000 m².','Tempo em base 60: 1,5 h = 1h30.','km/h ÷ 3,6 = m/s. Escala 1:50.000 → 1 cm = 500 m.'])
+]);
+
+C.rw('m4',[
+`<h4>Para começar: comparar por divisão</h4>
+<p><b>Razão</b> é a comparação de duas grandezas por divisão (a/b). <b>Proporção</b> é a igualdade de duas razões — e nela o produto dos meios é igual ao produto dos extremos.</p>
+${F.cols([['Diretamente proporcionais',1,['Um aumenta, o outro aumenta na mesma razão','Mais horas trabalhadas → mais salário']],['Inversamente proporcionais',3,['Um aumenta, o outro diminui','Mais operários → menos dias de obra']]],'',{vs:'×'})}`,
+
+`<h4>Regra de três composta, passo a passo</h4>
+${X.ex('6 servidores analisam 120 processos em 5 dias. Quantos dias 10 servidores levam para analisar 200 processos?','Problema')}
+${F.table(['Servidores','Processos','Dias'],[['6','120','5'],['10','200','x']],'',{w:[12,12,12]})}
+${F.flow([['Mais servidores → menos dias','INVERSA: inverta 6/10 → 10/6',3],['Mais processos → mais dias','DIRETA: mantém 120/200',1],['5/x = (10/6)·(120/200)','x = 5 dias',5]],'Compare cada grandeza com a incógnita, inverta as inversas e multiplique.',{dir:'v',w:330})}`,
+
+`<h4>Divisão proporcional</h4>
+${F.raw(`<rect x="20" y="20" width="480" height="40" rx="10" class="k0"/>${[0,1,2,3,4].map(i=>`<rect x="${20+i*96}" y="20" width="94" height="40" rx="8" class="${i<2?'k1':'k3'}"/><text x="${67+i*96}" y="40" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13px">180</text>`).join('')}
+<text x="116" y="84" text-anchor="middle" class="t" style="font-size:13.5px;font-weight:700">2 partes = 360</text><text x="356" y="84" text-anchor="middle" class="t" style="font-size:13.5px;font-weight:700">3 partes = 540</text>`,96,'Dividir R$ 900 na proporção de 2 e 3: 5 partes de R$ 180.')}
+${X.ul(['<b>Inversamente proporcional</b>: divida em partes proporcionais aos inversos. 300 inversamente a 2 e 3 → 1/2 e 1/3 → × 6 → 3 e 2 → <b>180 e 120</b>.','Roupagens preferidas da banca: escalas, velocidade, produtividade e misturas.'])}
+${X.q('Dividir R$ 1.200 entre A e B na proporção de 1 e 3. Quanto recebe B?',['R$ 400','R$ 900','R$ 800'],1,'4 partes de 300; B fica com 3 × 300 = 900.')}`,
+
+X.sum(['Razão a/b; proporção: produto dos meios = produto dos extremos.','Direta: crescem juntas; inversa: uma cresce e a outra diminui.','Composta: compare cada grandeza com a incógnita, inverta as inversas, multiplique.','Divisão proporcional: some as partes; inversa: use os inversos.'])
+]);
+
+C.rw('m5',[
+`<h4>Para começar: porcentagem é fração de 100</h4>
+<p>x% = x/100. O jeito mais rápido de calcular aumentos e descontos é usar o <b>fator multiplicador</b>:</p>
+${F.cols([['Aumentar 20%',5,['× 1,20','R$ 200 → R$ 240']],['Descontar 20%',6,['× 0,80','R$ 200 → R$ 160']]],'',{vs:'·'})}
+${X.tip('Aumentos sucessivos se <b>multiplicam</b>: +10% e +10% = 1,1 × 1,1 = 1,21 → <b>+21%</b>, não 20%. E +20% seguido de −20% não volta ao original: 1,2 × 0,8 = 0,96 (−4%).')}`,
+
+`<h4>Achando percentuais e voltando ao original</h4>
+${X.ul(['Percentual: parte ÷ todo × 100. 30 de 120 = <b>25%</b>.','Variação: (novo − antigo) ÷ antigo × 100.','Voltar ao original: com aumento de 20%, o preço é R$ 240 → original = 240 ÷ 1,2 = <b>R$ 200</b> (não 240 − 20%).','Lucro sobre o custo × sobre a venda: lucro de 25% sobre custo de R$ 80 = R$ 20 → venda R$ 100. Veja qual base o enunciado usa.'])}
+${X.q('Um produto subiu de R$ 50 para R$ 60. Aumento percentual?',['10%','20%','16,7%'],1,'(60 − 50) ÷ 50 = 0,2 = 20%.')}`,
+
+`<h4>Juros simples × compostos</h4>
+${F.raw(`<line x1="40" y1="160" x2="500" y2="160" class="ar" marker-end="url(#ah)"/><line x1="40" y1="160" x2="40" y2="10" class="ar" marker-end="url(#ah)"/>
+<path d="M40,130 L480,40" class="ar" style="stroke:light-dark(#3d63d8,#7f9cff);stroke-width:3"/><path d="M40,130 C200,118 360,80 480,14" class="ar" style="stroke:light-dark(#e8701a,#ffa25c);stroke-width:3"/>
+<text x="400" y="74" class="t" style="font-size:13px;font-weight:650">simples (reta)</text><text x="330" y="40" class="t" style="font-size:13px;font-weight:650">compostos (curva)</text><text x="490" y="178" text-anchor="end" class="tm" style="font-size:12px">tempo</text><text x="46" y="20" class="tm" style="font-size:12px">montante</text>`,184,'Simples crescem em linha reta; compostos, juros sobre juros.')}
+${F.table(['','Fórmula','Exemplo: R$ 1.000 a 10% por 2 meses'],[['Simples','J = C · i · t','J = 1000 · 0,1 · 2 = 200 → M = 1.200'],['Compostos','M = C · (1 + i)ᵗ','M = 1000 · 1,1² = 1.210']],'Taxa e tempo na mesma unidade. No 1º período, simples e compostos rendem igual.',{w:[10,14,26]})}`,
+
+X.sum(['Fator: aumento de x% → × (1 + x/100); desconto → × (1 − x/100).','Sucessivos se multiplicam (+10% +10% = +21%).','Percentual = parte/todo; variação = (novo − antigo)/antigo; original = valor ÷ fator.','Simples J = Cit (reta); compostos M = C(1+i)ᵗ (curva). Mesma unidade de taxa e tempo.'])
+]);
+
+C.rw('m6',[
+`<h4>Para começar: a chance de algo acontecer</h4>
+${X.def('Probabilidade','P = casos favoráveis ÷ casos possíveis. Fica sempre entre 0 (impossível) e 1 (certo) — ou 0% e 100%.')}
+${F.raw(`${(()=>{let s='';for(let i=0;i<10;i++){const red=i<3;s+=`<circle cx="${50+i*46}" cy="40" r="18" class="${red?'bar6':'bar1'}"/>`}s+=`<text x="260" y="88" text-anchor="middle" class="t" style="font-size:15px">P(vermelha) = <tspan style="font-weight:700">3/10</tspan> = 30%</text>`;return s})()}`,100,'Uma urna com 3 bolas vermelhas e 7 azuis.')}
+${X.ul(['<b>Complementar</b>: P(não A) = 1 − P(A). Use sempre que aparecer "<b>pelo menos um</b>".'])}
+${X.ex('Probabilidade de sair pelo menos uma cara em 3 lançamentos de moeda: 1 − P(nenhuma cara) = 1 − (1/2)³ = 1 − 1/8 = <b>7/8</b>.')}`,
+
+`<h4>"E" multiplica, "ou" soma</h4>
+${F.raw(`<rect x="10" y="80" width="80" height="36" rx="8" class="k0"/><text x="50" y="98" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:12.5px">início</text>
+<line x1="92" y1="98" x2="170" y2="50" class="ln"/><line x1="92" y1="98" x2="170" y2="146" class="ln"/>
+<rect x="172" y="32" width="110" height="36" rx="8" class="k6"/><text x="227" y="50" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:12.5px">vermelha 3/10</text>
+<rect x="172" y="128" width="110" height="36" rx="8" class="k1"/><text x="227" y="146" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:12.5px">azul 7/10</text>
+<line x1="284" y1="50" x2="350" y2="30" class="ln"/><line x1="284" y1="50" x2="350" y2="72" class="ln"/>
+<rect x="352" y="14" width="160" height="32" rx="8" class="k6"/><text x="432" y="30" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:12px">vermelha 2/9 → 6/90</text>
+<rect x="352" y="56" width="160" height="32" rx="8" class="k1"/><text x="432" y="72" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:12px">azul 7/9 → 21/90</text>`,170,'Duas retiradas SEM reposição: multiplique ao longo do galho. P(duas vermelhas) = 3/10 × 2/9 = 6/90.')}
+${X.ul(['Eventos independentes, "<b>e</b>": multiplique. Mutuamente exclusivos, "<b>ou</b>": some.','Caso geral: P(A ou B) = P(A) + P(B) − P(A e B).','<b>Com reposição</b>: as retiradas são independentes. <b>Sem reposição</b>: o total diminui a cada retirada.'])}`,
+
+`<h4>Probabilidade condicional</h4>
+<p>P(A | B) = P(A e B) ÷ P(B). Na prática: <b>reduza o universo</b> só aos casos em que B aconteceu.</p>
+${F.table(['','Aprovados','Reprovados','Total'],[['Estudaram','40','10','50'],['Não estudaram','5','45','50'],['Total','45','55','100']],'',{w:[14,12,12,10]})}
+${X.q('Sabendo que o candidato estudou, qual a probabilidade de ter sido aprovado?',['40%','80%','45%'],1,'Universo = 50 que estudaram; 40 aprovados → 40/50 = 80%.')}`,
+
+X.sum(['P = favoráveis ÷ possíveis (0 a 1).','"Pelo menos um" → 1 − P(nenhum).','"E" independentes multiplica; "ou" exclusivos soma; geral: P(A)+P(B)−P(A e B).','Sem reposição o total diminui. Condicional: reduza o universo.'])
+]);
+
+C.rw('m7',[
+`<h4>Para começar: resumir muitos números em um</h4>
+${F.raw(`${(()=>{let s='';const v=[2,3,3,4,5,6,15];v.forEach((x,i)=>{const X0=40+i*64;s+=`<rect x="${X0}" y="${140-x*7}" width="44" height="${x*7}" rx="5" class="${x===3?'bar3':x===4?'bar5':'bar1'}"/><text x="${X0+22}" y="158" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">${x}</text>`});
+s+=`<line x1="30" y1="${140-5.43*7}" x2="500" y2="${140-5.43*7}" class="ar ad"/><text x="496" y="${134-5.43*7}" text-anchor="end" class="t" style="font-size:12.5px">média ≈ 5,4</text>`;return s})()}`,170,'Dados: 2, 3, 3, 4, 5, 6, 15. Moda = 3 (laranja); mediana = 4 (verde, o valor do meio); média ≈ 5,4 — puxada pelo 15.')}
+${F.table(['Medida','Como calcular'],[['Média','Soma ÷ quantidade'],['Mediana','Valor central do rol ordenado (com quantidade par, média dos dois centrais)'],['Moda','Valor mais frequente']],'A média é sensível a valores extremos; a mediana não. Por isso a renda costuma ser descrita pela mediana.',{w:[10,30],left:true})}`,
+
+`<h4>Média ponderada e dispersão</h4>
+${X.ex('Prova com peso 2 nota 6 e trabalho com peso 3 nota 8: (6·2 + 8·3) ÷ (2 + 3) = 36 ÷ 5 = <b>7,2</b>.','Média ponderada')}
+${X.ul(['<b>Amplitude</b> = maior − menor.','<b>Variância</b> e <b>desvio-padrão</b> medem o quanto os dados se espalham: maiores = mais dispersos.','Somar uma constante a todos os dados soma à média, mas <b>não muda</b> o desvio-padrão. Multiplicar por k multiplica os dois por k.','Em tabela de frequência: média = Σ(valor × frequência) ÷ Σ frequência.'])}`,
+
+`<h4>Qual gráfico para quê</h4>
+${F.cols([['Colunas / barras',1,['Comparar categorias']],['Linhas',2,['Evolução no tempo']],['Setores (pizza)',3,['Partes de um todo (somam 100%)']]],'Leia sempre o título, os eixos e as unidades.')}
+${X.q('Notas: 7, 8, 8, 9, 10, 10, 10. Qual é a mediana?',['8','9','10'],1,'7 valores ordenados: o 4º é 9.')}`,
+
+X.sum(['Média (soma/quantidade), mediana (valor central), moda (mais frequente). Média é sensível a extremos.','Ponderada: Σ(valor × peso)/Σ pesos.','Amplitude, variância, desvio-padrão. Somar constante não altera o desvio.','Barras comparam; linhas mostram tempo; pizza mostra partes de 100%.'])
+]);
+
+C.rw('m8',[
+`<h4>Para começar: equação é uma balança</h4>
+${F.raw(`<line x1="260" y1="40" x2="260" y2="150" class="ln" style="stroke-width:4"/><path d="M230,160 h60 l-30,-12z" class="k0"/><line x1="80" y1="60" x2="440" y2="60" class="ln" style="stroke-width:4"/>
+<rect x="70" y="72" width="140" height="44" rx="8" class="k1"/><text x="140" y="94" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:17px;font-weight:700">3x + 5</text>
+<rect x="310" y="72" width="140" height="44" rx="8" class="k3"/><text x="380" y="94" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:17px;font-weight:700">20</text>`,170,'O que você faz de um lado, faz do outro, e a balança continua equilibrada.')}
+${X.ex('3x + 5 = 20 → tire 5 dos dois lados: 3x = 15 → divida os dois lados por 3: <b>x = 5</b>.')}
+<p>Problemas de texto: traduza frase a frase. "O dobro de um número menos 4" = 2x − 4; "a idade de João daqui a 5 anos" = x + 5.</p>`,
+
+`<h4>Sistemas de equações</h4>
+${F.cols([['Substituição',1,['Isole uma variável numa equação','Substitua na outra']],['Adição',3,['Some as equações','Para eliminar uma variável']]],'',{vs:'ou'})}
+${X.ex('x + y = 10 e x − y = 4. Somando: 2x = 14 → x = 7; logo y = 3.')}
+${X.q('Ingressos: inteira R$ 20, meia R$ 10. Venderam 30 ingressos e arrecadaram R$ 450. Quantas inteiras?',['10','15','20'],1,'x + y = 30 e 20x + 10y = 450 → 10x = 150 → x = 15.')}`,
+
+`<h4>Equação do 2º grau</h4>
+${F.raw(`<line x1="20" y1="120" x2="500" y2="120" class="ln"/><path d="M80,30 Q160,250 240,30" class="ar" style="stroke:light-dark(#3d63d8,#7f9cff);stroke-width:3"/><circle cx="111" cy="120" r="5" class="bar1"/><circle cx="209" cy="120" r="5" class="bar1"/><text x="160" y="170" text-anchor="middle" class="t" style="font-size:12.5px">Δ &gt; 0: duas raízes</text>
+<path d="M290,30 Q370,210 450,30" class="ar" style="stroke:light-dark(#e8701a,#ffa25c);stroke-width:3"/><circle cx="370" cy="120" r="5" class="bar3"/><text x="370" y="170" text-anchor="middle" class="t" style="font-size:12.5px">Δ = 0: uma raiz</text>`,180,'O sinal do Δ diz quantas vezes a parábola toca o eixo x. Com Δ < 0, não toca: nenhuma raiz real.')}
+${X.ul(['ax² + bx + c = 0 → Δ = b² − 4ac; x = (−b ± √Δ) ÷ 2a.','Soma das raízes = −b/a; produto = c/a.'])}`,
+
+X.sum(['Equação: mesma operação dos dois lados. Traduza o texto frase a frase.','Sistemas: substituição ou adição.','2º grau: Δ = b² − 4ac; x = (−b ± √Δ)/2a; soma −b/a; produto c/a.','Δ > 0 duas raízes; Δ = 0 uma; Δ < 0 nenhuma real.'])
+]);
+
+C.rw('m9',[
+`<h4>Para começar: sequências com padrão</h4>
+${F.raw(`${(()=>{let s='';const pa=[2,5,8,11,14],pg=[2,4,8,16,32];pa.forEach((v,i)=>{s+=`<rect x="${30+i*44}" y="${140-v*4}" width="34" height="${v*4}" rx="4" class="bar1"/><text x="${47+i*44}" y="156" text-anchor="middle" class="t" style="font-size:12px">${v}</text>`});
+pg.forEach((v,i)=>{s+=`<rect x="${290+i*44}" y="${140-v*3.6}" width="34" height="${v*3.6}" rx="4" class="bar3"/><text x="${307+i*44}" y="156" text-anchor="middle" class="t" style="font-size:12px">${v}</text>`});
+s+=`<text x="140" y="176" text-anchor="middle" class="t" style="font-size:13px;font-weight:700">PA: soma 3 (cresce em degraus iguais)</text><text x="390" y="176" text-anchor="middle" class="t" style="font-size:13px;font-weight:700">PG: multiplica 2 (dispara)</text>`;return s})()}`,184,'Juros simples formam PA; juros compostos formam PG.')}`,
+
+`<h4>Progressão aritmética (PA)</h4>
+${F.table(['Fórmula','Uso'],[['aₙ = a₁ + (n − 1) · r','Termo geral'],['Sₙ = (a₁ + aₙ) · n ÷ 2','Soma dos n termos'],['b = (a + c) ÷ 2','Termo do meio = média dos vizinhos']],'',{w:[20,20]})}
+${X.ex('Um servidor guarda R$ 100 no 1º mês, R$ 150 no 2º, R$ 200 no 3º… (r = 50). No 12º mês: a₁₂ = 100 + 11·50 = <b>R$ 650</b>. Total no ano: (100 + 650)·12/2 = <b>R$ 4.500</b>.')}`,
+
+`<h4>Progressão geométrica (PG)</h4>
+${F.table(['Fórmula','Uso'],[['aₙ = a₁ · qⁿ⁻¹','Termo geral'],['Sₙ = a₁ (qⁿ − 1) ÷ (q − 1)','Soma dos n termos'],['b² = a · c','Termo do meio = média geométrica']],'',{w:[20,20]})}
+${X.q('PG: 3, 6, 12, … Qual é o 6º termo?',['48','96','192'],1,'a₆ = 3 · 2⁵ = 96.')}`,
+
+X.sum(['PA soma a razão r; PG multiplica a razão q.','PA: aₙ = a₁ + (n−1)r; Sₙ = (a₁+aₙ)n/2; termo do meio = média.','PG: aₙ = a₁qⁿ⁻¹; Sₙ = a₁(qⁿ−1)/(q−1); b² = ac.','Juros simples → PA; compostos → PG.'])
+]);
+
+C.rw('m10',[
+`<h4>Para começar: as áreas que caem</h4>
+${F.raw(`<rect x="20" y="30" width="110" height="70" class="k1"/><text x="75" y="124" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">Retângulo: b·h</text>
+<path d="M160,100 L270,100 L215,30z" class="k2"/><line x1="215" y1="30" x2="215" y2="100" class="ar ad"/><text x="215" y="124" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">Triângulo: b·h/2</text>
+<path d="M300,100 L410,100 L385,30 L325,30z" class="k3"/><text x="355" y="124" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">Trapézio: (B+b)·h/2</text>
+<circle cx="470" cy="65" r="36" class="k4"/><line x1="470" y1="65" x2="506" y2="65" class="ar"/><text x="488" y="58" class="t" style="font-size:12px">r</text><text x="470" y="124" text-anchor="middle" class="t" style="font-size:13px;font-weight:650">Círculo: πr²</text>`,134,'Comprimento da circunferência: 2πr.')}`,
+
+`<h4>O teorema de Pitágoras</h4>
+${F.raw(`<path d="M60,170 L260,170 L60,20z" class="k1"/><rect x="60" y="154" width="16" height="16" class="fr" style="stroke:var(--ink)"/>
+<text x="160" y="190" text-anchor="middle" class="t" style="font-size:15px;font-weight:700">4</text><text x="44" y="100" text-anchor="middle" class="t" style="font-size:15px;font-weight:700">3</text><text x="176" y="86" class="t" style="font-size:15px;font-weight:700">5</text>
+<text x="300" y="70" class="t" style="font-size:16px">a² = b² + c²</text><text x="300" y="100" class="t" style="font-size:15px">5² = 3² + 4²</text><text x="300" y="126" class="t" style="font-size:15px">25 = 9 + 16</text>`,198,'No triângulo retângulo, o quadrado da hipotenusa (lado oposto ao ângulo reto) é a soma dos quadrados dos catetos.')}
+<p>Triângulos clássicos para reconhecer de cara: <b>3-4-5</b>, <b>5-12-13</b>, <b>6-8-10</b>.</p>`,
+
+`<h4>Volumes e o efeito da escala</h4>
+${F.table(['Sólido','Volume'],[['Paralelepípedo','a · b · c'],['Cubo','a³'],['Cilindro','πr² · h'],['Cone e pirâmide','1/3 · área da base · altura']],'',{w:[16,20]})}
+${F.cols([['Medidas × 2',1,['Comprimento × 2']],['Área',3,['× 4 (2²)']],['Volume',4,['× 8 (2³)']]],'Se as medidas lineares dobram, a área quadruplica e o volume fica 8 vezes maior.')}
+${X.q('Uma caixa cúbica de 10 cm de aresta tem quantos litros?',['10 L','1 L','100 L'],1,'10³ = 1.000 cm³ = 1 dm³ = 1 litro.')}`,
+
+X.sum(['Retângulo b·h; triângulo b·h/2; trapézio (B+b)h/2; círculo πr²; circunferência 2πr.','Pitágoras: a² = b² + c²; 3-4-5, 5-12-13, 6-8-10.','Volumes: abc, a³, πr²h, 1/3·base·altura.','Medidas ×2 → área ×4 → volume ×8.'])
+]);
+
+// ===== Realidade Brasileira e Administração (CNU) — teoria didática =====
+C.rw('rb1',[
+`<h4>Para começar: por que alguns têm mais chances que outros</h4>
+<p>Toda sociedade se organiza em camadas com acesso desigual a renda, poder e prestígio. Isso é a <b>estratificação social</b>. O que muda é se dá para "subir" de camada ou não.</p>
+${F.scale([['Castas','fechada: nasce e morre na mesma',6],['Estamentos','pouco móvel (sociedade feudal)',3],['Classes','aberta: há mobilidade',5]],'Tipos de estratificação, da mais fechada à mais aberta.',{l:'fechada',r:'aberta'})}
+${F.cols([['Desigualdade',3,['Diferença no acesso a recursos e oportunidades']],['Exclusão social',6,['Grupos à margem de direitos básicos: trabalho, moradia, educação, participação política']]],'',{vs:'×'})}`,
+
+`<h4>As raízes da desigualdade brasileira</h4>
+${F.timeline([['1530+','Sesmarias: concentração de terras',1],['1550–1888','Quase 4 séculos de escravidão',6],['1888','Abolição sem integração da população negra',3],['Hoje','Desigualdade persistente e baixa mobilidade',4]],'A desigualdade tem causas históricas e estruturais.')}
+${X.ul(['<b>Mobilidade</b> vertical (muda de estrato) e horizontal (muda de posição no mesmo estrato). No Brasil, a escolaridade dos pais pesa muito na renda dos filhos → baixa mobilidade.','<b>Interseccionalidade</b>: raça, gênero, território e classe se sobrepõem. Mulheres negras estão sistematicamente nas faixas de menor renda.'])}`,
+
+`<h4>Políticas de enfrentamento e como a banca cobra</h4>
+${F.hub('Enfrentamento',[['Transferência de renda','Bolsa Família',1],['BPC','idosos e PcD pobres',2],['Cotas','universidades e concursos',3],['SUS e educação pública','acesso universal',5]],'',{cr:52,rx:178,ry:96,bw:150})}
+${X.tip('As questões trazem dados do IBGE (PNAD) e pedem causas, políticas ou leitura de gráficos. Fuja de alternativas que culpam só o indivíduo: o edital trabalha com causas <b>estruturais e históricas</b>.')}`,
+
+X.sum(['Estratificação: castas (fechada), estamentos, classes (aberta).','Desigualdade = acesso desigual; exclusão = fora dos direitos básicos.','Raízes: sesmarias, escravidão, abolição sem integração.','Baixa mobilidade; interseccionalidade. Políticas: Bolsa Família, BPC, cotas, SUS. Causas estruturais.'])
+]);
+
+C.rw('rb2',[
+`<h4>Para começar: quem são os grupos vulneráveis</h4>
+${F.hub('Grupos citados no edital',[['Crianças e adolescentes',''],['Idosos',''],['Pessoas LGBTQIA+',''],['Pessoas com deficiência',''],['População em situação de rua',''],['Povos indígenas',''],['Quilombolas','']],'',{cr:58,rx:188,ry:112,bw:130})}
+${X.def('Acessibilidade','Não é favor: é condição para o exercício de direitos. O modelo atual de deficiência é <b>biopsicossocial</b> — a barreira está também no ambiente, não só na pessoa.')}`,
+
+`<h4>Os marcos legais</h4>
+${F.table(['Norma','Protege'],[['ECA — Lei 8.069/90','Crianças e adolescentes (proteção integral)'],['Estatuto da Pessoa Idosa — Lei 10.741/03','60 anos ou mais'],['Estatuto da Pessoa com Deficiência — Lei 13.146/15','Lei Brasileira de Inclusão'],['Estatuto da Igualdade Racial — Lei 12.288/10','População negra'],['Estatuto da Juventude — Lei 12.852/13','Jovens de 15 a 29 anos'],['CF, art. 231','Terras tradicionalmente ocupadas pelos indígenas'],['ADCT, art. 68','Propriedade definitiva das terras quilombolas']],'',{w:[24,20],left:true})}`,
+
+`<h4>Decisões e políticas recentes</h4>
+${F.timeline([['2012','Lei de Cotas nas universidades federais',1],['2019','STF equipara homotransfobia ao racismo',4],['2023','Lei 14.723 atualiza as cotas (inclui quilombolas); Ministério dos Povos Indígenas; STF rejeita o marco temporal',3],['2025','Lei 15.142: 30% das vagas em concursos federais para pretos, pardos, indígenas e quilombolas',5]],'',{v:true})}
+${X.ul(['População em situação de rua: o STF (ADPF 976) determinou medidas para garantir direitos e proibiu remoções forçadas e a "arquitetura hostil".','Marco temporal: o STF rejeitou a tese (2023), mas o Congresso aprovou lei sobre o tema — o assunto segue em disputa.'])}`,
+
+X.sum(['Grupos: crianças, idosos, LGBTQIA+, PcD, população de rua, indígenas, quilombolas.','ECA, Estatuto da Pessoa Idosa (60+), LBI, Igualdade Racial, Juventude (15–29); art. 231 CF; art. 68 ADCT.','Homotransfobia = racismo (STF, 2019). Cotas: Lei 14.723/2023; Lei 15.142/2025 (30% em concursos).','Modelo biopsicossocial; ADPF 976; marco temporal em disputa.'])
+]);
+
+C.rw('rb3',[
+`<h4>Para começar: renda não é riqueza</h4>
+${F.cols([['Renda',1,['FLUXO: entra todo mês','Salário, aluguel, juros']],['Riqueza',3,['ESTOQUE: patrimônio acumulado','Imóveis, terras, ações','Ainda mais concentrada que a renda']]],'',{vs:'×'})}
+<p>O <b>Índice de Gini</b> mede a desigualdade de <b>0</b> (todos iguais) a <b>1</b> (um só tem tudo). O Brasil está historicamente entre os países mais desiguais do mundo.</p>`,
+
+`<h4>A curva de Lorenz</h4>
+${F.raw(`<line x1="60" y1="190" x2="300" y2="190" class="ar"/><line x1="60" y1="190" x2="60" y2="10" class="ar"/>
+<line x1="60" y1="190" x2="290" y2="20" class="ar ad"/><path d="M60,190 C180,185 250,140 290,20" class="ar" style="stroke:light-dark(#e8701a,#ffa25c);stroke-width:3"/>
+<path d="M60,190 L290,20 C250,140 180,185 60,190z" class="bar3" style="opacity:.25"/>
+<text x="180" y="210" text-anchor="middle" class="tm" style="font-size:12px">% acumulada da população</text><text x="66" y="14" class="tm" style="font-size:12px">% acumulada da renda</text>
+<text x="150" y="90" class="t" style="font-size:12.5px">linha de igualdade</text><text x="230" y="170" class="t" style="font-size:12.5px;font-weight:650">curva real</text>
+<text x="320" y="60" class="t" style="font-size:13px">Quanto MAIOR a área</text><text x="320" y="80" class="t" style="font-size:13px">entre as linhas,</text><text x="320" y="100" class="t" style="font-size:13px;font-weight:700">maior o Gini</text>`,218,'Se todos ganhassem igual, a curva seria a diagonal.')}
+${X.tip('O <b>IDH</b> combina renda, educação e longevidade: mede <b>desenvolvimento humano</b>, não desigualdade. Para isso existe o IDH ajustado à desigualdade.')}`,
+
+`<h4>Por que a renda é tão concentrada no Brasil</h4>
+${X.ul(['Estrutura fundiária concentrada.','Desigualdade educacional.','Informalidade no trabalho.','Sistema tributário <b>regressivo</b>: pesa mais sobre o consumo, e proporcionalmente mais sobre os pobres.'])}
+${F.cols([['Progressivo',5,['Alíquota cresce com a renda','Ex.: Imposto de Renda','Reduz a desigualdade']],['Regressivo',6,['Pesa mais sobre quem ganha menos','Ex.: impostos sobre consumo (ICMS, PIS/Cofins)']]],'A Reforma Tributária (EC 132/2023) cria IBS e CBS sobre o consumo e prevê cashback para famílias de baixa renda.',{vs:'×'})}
+<p>A valorização do salário mínimo e as transferências de renda ajudaram a reduzir o Gini a partir dos anos 2000.</p>`,
+
+X.sum(['Renda = fluxo; riqueza = estoque (mais concentrada).','Gini de 0 (igualdade) a 1; curva de Lorenz: mais longe da diagonal, maior o Gini.','IDH = renda + educação + longevidade (não mede desigualdade).','Causas: terras, educação, informalidade, tributação regressiva. EC 132/2023: IBS, CBS, cashback.'])
+]);
+
+C.rw('rb4',[
+`<h4>Para começar: crescer sem destruir o amanhã</h4>
+${X.def('Desenvolvimento sustentável (Relatório Brundtland, 1987)','Atender às necessidades do presente <b>sem comprometer</b> a capacidade das gerações futuras de atenderem às suas.')}
+${F.venn([['Econômico',1],['Social',3],['Ambiental',5]],{abc:'sustentável'},'Os três pilares do desenvolvimento sustentável.')}`,
+
+`<h4>Os grandes marcos internacionais</h4>
+${F.timeline([['1992','Rio-92 (Eco-92)',1],['1997','Protocolo de Kyoto',2],['2015','Acordo de Paris: aquecimento bem abaixo de 2 °C, de preferência 1,5 °C; Agenda 2030 com 17 ODS',3],['2025','COP30 em Belém',5]],'',{v:true})}
+<p>No Brasil, o <b>art. 225 da CF</b> garante a todos o meio ambiente ecologicamente equilibrado, e cabe ao poder público <b>e à coletividade</b> defendê-lo. Desafios: desmatamento na Amazônia e no Cerrado, queimadas e saneamento.</p>`,
+
+`<h4>Biomas e Código Florestal</h4>
+${F.table(['Bioma','Destaque'],[['Amazônia','Maior floresta tropical'],['Cerrado','Savana; "berço das águas"'],['Mata Atlântica','O mais devastado'],['Caatinga','O único exclusivamente brasileiro'],['Pampa','Campos do Sul'],['Pantanal','Maior planície alagável']],'',{w:[14,24]})}
+${X.ul(['Código Florestal (Lei 12.651/12): <b>APP</b> e <b>Reserva Legal</b> (na Amazônia Legal, 80% em área de floresta). O <b>CAR</b> é obrigatório.','Política Nacional de Resíduos Sólidos (Lei 12.305/10): logística reversa e responsabilidade compartilhada.'])}`,
+
+`<h4>Princípios do direito ambiental</h4>
+${F.cols([['Prevenção',1,['Risco CONHECIDO','Evitar o dano previsível']],['Precaução',3,['INCERTEZA científica','Na dúvida, protege-se']]],'',{vs:'×'})}
+${X.ul(['<b>Poluidor-pagador</b>: quem polui arca com os custos.','<b>Desenvolvimento sustentável</b>.'])}
+${X.q('Diante de uma tecnologia cujos riscos ambientais ainda não são conhecidos pela ciência, aplica-se o princípio da…',['prevenção','precaução','poluidor-pagador'],1,'Incerteza científica → precaução.')}`,
+
+X.sum(['Sustentável: presente sem comprometer o futuro (Brundtland, 1987); pilares econômico, social, ambiental.','Rio-92, Kyoto (1997), Paris (2015: 1,5–2 °C), Agenda 2030 (17 ODS), COP30 em Belém (2025).','Art. 225: poder público e coletividade. Mata Atlântica mais devastada; Caatinga exclusivamente brasileira.','Código Florestal: APP, Reserva Legal (80% na Amazônia), CAR. Prevenção (risco conhecido) × precaução (incerteza).'])
+]);
+
+C.rw('rb5',[
+`<h4>Para começar: matriz energética ≠ matriz elétrica</h4>
+<p>Esta é a confusão mais explorada pela banca:</p>
+${F.cols([['Matriz energética',3,['TODAS as fontes de energia do país','Transporte, indústria, residências','No Brasil: cerca de METADE renovável']],['Matriz elétrica',1,['Só a geração de ELETRICIDADE','No Brasil: bem mais de 80% renovável','Puxada pelas hidrelétricas']]],'O carro a gasolina entra na matriz energética, mas não na elétrica.',{vs:'×'})}`,
+
+`<h4>De onde vem a eletricidade do Brasil</h4>
+${F.donut([['Hidráulica',56,2],['Eólica',14,1],['Solar',9,3],['Biomassa',8,5],['Fósseis e nuclear',13,0]],'Matriz elétrica brasileira — valores aproximados e arredondados, só para dar a proporção (as fontes oficiais, como a EPE, atualizam todo ano).',{unit:'%',center:'Eletricidade'})}
+${X.ul(['Renováveis: hídrica, eólica, solar, biomassa (bagaço de cana, etanol), biodiesel. Não renováveis: petróleo, gás, carvão, urânio.','A dependência hídrica expõe o país a crises em secas. O <b>Nordeste</b> lidera a geração eólica.'])}`,
+
+`<h4>Transição energética e clima</h4>
+<p>Transição energética é trocar fontes fósseis por limpas para reduzir os gases de efeito estufa. Mas, no Brasil, a maior fonte de emissões não é a energia:</p>
+${F.stack([['Mudança no uso da terra','desmatamento',6],['Agropecuária','',3],['Energia','',1]],'As maiores fontes de emissões no Brasil, em ordem.',{side:['1º','2º','3º']})}
+${X.ul(['<b>Pré-sal</b>: grandes reservas em águas ultraprofundas — receita × compromisso climático.','Biocombustíveis: Proálcool (anos 1970), carro flex, biodiesel, programa Combustível do Futuro (2024). <b>Hidrogênio verde</b> é aposta do Nordeste.','IPCC reúne a ciência do clima; a meta brasileira (NDC) prevê zerar o desmatamento ilegal até 2030.'])}`,
+
+X.sum(['Matriz energética (todas as fontes, ~metade renovável) × elétrica (só eletricidade, +80% renovável, hidrelétricas).','Nordeste lidera a eólica; dependência hídrica gera risco em secas.','Maior emissão no Brasil: desmatamento, depois agropecuária.','Pré-sal; etanol e flex; Combustível do Futuro; hidrogênio verde; NDC.'])
+]);
+
+C.rw('rb6',[
+`<h4>Para começar: um país que virou urbano às pressas</h4>
+${F.raw(`<line x1="50" y1="170" x2="500" y2="170" class="ln"/><path d="M60,140 C150,130 220,90 300,60 C370,40 440,32 490,30" class="ar" style="stroke:light-dark(#3d63d8,#7f9cff);stroke-width:3"/>
+<text x="60" y="190" class="tm" style="font-size:12px">1950</text><text x="290" y="190" class="tm" style="font-size:12px">1980</text><text x="470" y="190" class="tm" style="font-size:12px">hoje</text>
+<text x="70" y="128" class="t" style="font-size:12.5px">maioria rural</text><text x="380" y="24" class="t" style="font-size:12.5px;font-weight:650">grande maioria urbana</text>
+<rect x="160" y="40" width="130" height="40" rx="8" class="k3"/><text x="225" y="60" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:12px">êxodo rural + indústria</text>`,198,'A urbanização brasileira foi rápida e tardia, concentrada entre 1950 e 1980. Curva ilustrativa.')}
+${X.ul(['<b>Metropolização</b>: grandes cidades absorvem os municípios vizinhos. <b>Conurbação</b>: cidades que se encontram fisicamente.','<b>Movimento pendular</b>: deslocamento diário casa-trabalho entre cidades da região metropolitana.'])}`,
+
+`<h4>A hierarquia urbana (REGIC/IBGE)</h4>
+${F.pyr([['Grande metrópole nacional','São Paulo',6],['Metrópoles nacionais','Rio de Janeiro e Brasília',4],['Metrópoles','Recife, Fortaleza, Salvador…',1],['Capitais regionais','',2],['Centros locais','',5]],'Rede urbana: cidades ligadas por fluxos de pessoas, bens e serviços.')}`,
+
+`<h4>Problemas urbanos e o Estatuto da Cidade</h4>
+${F.hub('Problemas urbanos',[['Favelização e déficit habitacional',''],['Mobilidade precária',''],['Violência',''],['Enchentes e ilhas de calor',''],['Segregação socioespacial','']],'',{cr:56,rx:182,ry:100,bw:140})}
+${X.ul(['<b>Estatuto da Cidade</b> (Lei 10.257/01): regulamenta os arts. 182 e 183 da CF; função social da propriedade urbana; <b>plano diretor obrigatório</b> para cidades com mais de <b>20 mil</b> habitantes.','Instrumentos: IPTU progressivo no tempo (imóvel subutilizado), usucapião especial urbana, outorga onerosa, estudo de impacto de vizinhança, gestão democrática.','<b>Mobilidade urbana</b> (Lei 12.587/12): prioridade para pedestres e bicicletas e para o transporte coletivo sobre o individual motorizado — tema da redação do bloco 9 do CNU 2025.'])}`,
+
+X.sum(['Urbanização rápida e tardia (1950–1980), êxodo rural.','Metropolização, conurbação, movimento pendular. REGIC: São Paulo grande metrópole nacional; Rio e Brasília metrópoles nacionais.','Problemas: favelização, mobilidade, violência, enchentes, segregação.','Estatuto da Cidade: plano diretor acima de 20 mil hab.; IPTU progressivo; usucapião urbana. Mobilidade: prioridade a não motorizados e coletivo.'])
+]);
+
+C.rw('rb7',[
+`<h4>Para começar: o Brasil anda de caminhão</h4>
+${F.cols([['Rodoviário',6,['O mais usado no transporte de cargas','Frete caro em longas distâncias']],['Ferrovias e hidrovias',5,['Subaproveitadas','Mais baratas para grandes volumes e distâncias']]],'A dependência do modal rodoviário encarece o frete e a logística.',{vs:'×'})}
+<p>Infraestrutura envolve transporte, energia, telecomunicações e saneamento. O <b>Marco Legal do Saneamento</b> (Lei 14.026/20) fixou metas até <b>2033</b>: 99% com água e 90% com coleta e tratamento de esgoto.</p>`,
+
+`<h4>Desigualdades regionais</h4>
+${F.cols([['Sudeste e Sul',1,['Concentram PIB e indústria','Melhores indicadores']],['Norte e Nordeste',3,['Piores indicadores de renda, saneamento e IDH']]],'Origem histórica: ciclos econômicos e concentração industrial no Sudeste a partir do século XX.',{vs:'×'})}
+${F.table(['Política','O que é'],[['SUDENE (1959)','Idealizada por Celso Furtado, para o Nordeste'],['SUDAM','Para a Amazônia'],['FNE, FNO, FCO','Fundos constitucionais regionais'],['Zona Franca de Manaus','Incentivos fiscais'],['PNDR','Política Nacional de Desenvolvimento Regional'],['Novo PAC (2023)','Investimentos em transporte, energia, saneamento, habitação, inclusão digital']],'',{w:[16,28],left:true})}`,
+
+`<h4>Parcerias público-privadas e inclusão digital</h4>
+${F.cols([['PPP patrocinada',1,['Tarifa do usuário + contraprestação pública']],['PPP administrativa',3,['A própria administração é a usuária']]],'Lei 11.079/04; prazo de 5 a 35 anos e valor mínimo.',{vs:'×'})}
+<p>O acesso à internet de qualidade é desigual entre regiões e entre cidade e campo; o 5G e a conectividade das escolas buscam reduzir esse fosso.</p>`,
+
+X.sum(['Dependência do rodoviário; ferrovias e hidrovias subaproveitadas.','Saneamento até 2033: 99% água, 90% esgoto.','Sudeste/Sul concentram PIB; Norte/Nordeste piores indicadores. SUDENE (Celso Furtado), SUDAM, fundos, Zona Franca, PNDR, Novo PAC.','PPP patrocinada (tarifa + contraprestação) × administrativa (administração usuária), 5 a 35 anos.'])
+]);
+
+C.rw('rb8',[
+`<h4>Para começar: os povos que formaram o Brasil</h4>
+${F.cols([['Povos indígenas',5,['Milhões de habitantes antes de 1500','Centenas de etnias']],['Portugueses',1,['Colonizadores']],['Africanos escravizados',3,['Cerca de 4 a 5 milhões desembarcados','O Brasil foi o maior destino do tráfico atlântico']]],'')}`,
+
+`<h4>Resistência e uma abolição incompleta</h4>
+${F.timeline([['séc. XVII','Quilombo dos Palmares (Zumbi e Dandara)',3],['1835','Revolta dos Malês',4],['1850','Lei de Terras: só quem podia comprar tinha acesso à terra',6],['1888','Lei Áurea, sem integração dos libertos',1]],'',{v:true})}
+${X.def('Mito da democracia racial','A ideia de convivência harmoniosa entre as raças escondeu o <b>racismo estrutural</b>.')}`,
+
+`<h4>Cor, raça e educação</h4>
+${X.ul(['O IBGE classifica cor/raça em branca, preta, parda, amarela e indígena; pretos e pardos somados são a maioria da população.','Leis <b>10.639/03</b> e <b>11.645/08</b>: ensino obrigatório de história e cultura afro-brasileira e indígena.','<b>20 de novembro</b>, Dia da Consciência Negra, é feriado nacional desde 2024.'])}
+${X.q('O que a Lei de Terras de 1850 provocou?',['Distribuição gratuita de terras aos libertos','Acesso à terra só por compra, excluindo os mais pobres','Demarcação de terras indígenas'],1,'Terra passou a ser obtida por compra, dificultando o acesso dos pobres e futuros libertos.')}`,
+
+X.sum(['Formação: indígenas, portugueses, africanos escravizados (4–5 milhões; maior destino do tráfico).','Resistência: Palmares, Malês (1835), abolicionismo. Lei de Terras (1850); Lei Áurea (1888) sem integração.','Mito da democracia racial esconde racismo estrutural. Pretos + pardos = maioria.','Leis 10.639/03 e 11.645/08; 20/11 feriado nacional desde 2024.'])
+]);
+
+C.rw('rb9',[
+`<h4>Para começar: o que significa "Estado Democrático de Direito"</h4>
+<p>Significa que <b>todo poder emana do povo</b> e que o próprio Estado está submetido às leis. O art. 1º da CF traz os fundamentos:</p>
+${F.hub('Fundamentos (art. 1º)',[['Soberania',''],['Cidadania',''],['Dignidade da pessoa humana',''],['Valores sociais do trabalho e da livre iniciativa',''],['Pluralismo político','']],'Macete: SO-CI-DI-VA-PLU.',{cr:56,rx:184,ry:100,bw:150})}`,
+
+`<h4>Freios, contrapesos e cláusulas pétreas</h4>
+<p>Os três Poderes são independentes e harmônicos e se controlam mutuamente (freios e contrapesos). Algumas regras são tão importantes que <b>não podem ser abolidas</b> nem por emenda:</p>
+${F.cols([['Cláusulas pétreas (art. 60, §4º)',6,['Forma federativa','Voto direto, secreto, universal e periódico','Separação dos Poderes','Direitos e garantias individuais']]],'')}`,
+
+`<h4>O Brasil no mundo</h4>
+${F.table(['Princípio (art. 4º)','Ideia'],[['Independência nacional','Soberania'],['Prevalência dos direitos humanos',''],['Autodeterminação dos povos e não intervenção','Cada povo decide seu destino'],['Solução pacífica de conflitos',''],['Repúdio ao terrorismo e ao racismo',''],['Integração latino-americana','']],'',{w:[24,18],left:true})}
+${F.timeline([['1945','Membro fundador da ONU',1],['1991','Mercosul',2],['2009+','BRICS',3],['2024','Presidência do G20',4],['2025','COP30 em Belém',5]],'')}`,
+
+X.sum(['Fundamentos: soberania, cidadania, dignidade, valores sociais do trabalho e da livre iniciativa, pluralismo político.','Freios e contrapesos. Pétreas: forma federativa, voto direto secreto universal periódico, separação dos Poderes, direitos individuais.','Art. 4º: independência, direitos humanos, autodeterminação, não intervenção, solução pacífica, repúdio ao terrorismo e ao racismo, integração latino-americana.','ONU, Mercosul, BRICS, G20 (2024), COP30 (2025).'])
+]);
+
+C.rw('rb10',[
+`<h4>Para começar: a transição demográfica</h4>
+${F.flow([['1. Natalidade e mortalidade altas','população estável',0],['2. Mortalidade cai','população cresce rápido',3],['3. Natalidade cai','crescimento desacelera',2],['4. Ambas baixas','envelhecimento',4]],'As fases da transição demográfica. O Brasil está entre a 3ª e a 4ª.',{dir:'v',w:320})}
+${X.ul(['O Brasil tem fecundidade <b>abaixo do nível de reposição</b> (cerca de 2,1 filhos por mulher) e população em envelhecimento.','O <b>Censo 2022</b> registrou cerca de 203 milhões de habitantes, crescimento mais lento que o esperado, e pela primeira vez os <b>pardos</b> como o maior grupo de cor/raça.'])}`,
+
+`<h4>Bônus demográfico e Previdência</h4>
+${F.pyr([['Idosos','',4],['Adultos em idade de trabalhar','',1],['Crianças e jovens','',3]],'Pirâmide etária de base larga (ilustrativa): muitos jovens. Com o envelhecimento, a base estreita e o topo alarga.',{taper:'down'})}
+${X.def('Bônus demográfico','Período em que a população em idade de trabalhar é proporcionalmente maior que a de dependentes (crianças e idosos). O Brasil está <b>saindo</b> dessa janela, o que pressiona a Previdência.')}`,
+
+`<h4>Migrações internas</h4>
+${F.cols([['Antes',3,['Do Nordeste para o Sudeste','Industrialização atraía mão de obra']],['Hoje',1,['Migração de retorno','Para o Centro-Oeste e cidades médias']]],'',{vs:'→'})}`,
+
+X.sum(['Transição: mortalidade cai, depois natalidade. Fecundidade abaixo de 2,1; envelhecimento.','Censo 2022: ~203 milhões; pardos o maior grupo.','Bônus demográfico acabando → pressão sobre a Previdência.','Migração Nordeste → Sudeste; hoje retorno e Centro-Oeste/cidades médias.'])
+]);
+
+C.rw('adm1',[
+`<h4>Para começar: o que um administrador faz</h4>
+<p>Fayol descreveu as funções do administrador como um ciclo que se repete:</p>
+${F.cycle([['Planejar','definir objetivos e caminhos',1],['Organizar','estruturar recursos e tarefas',2],['Dirigir','liderar e motivar pessoas',3],['Controlar','comparar resultado com o planejado',4]],'Processo administrativo: PODC.',{center:'PODC',bw:160})}`,
+
+`<h4>Eficiência, eficácia e efetividade</h4>
+${F.cols([['Eficiência',1,['Fazer BEM, com menos recursos','Foco nos MEIOS']],['Eficácia',3,['Atingir o RESULTADO','Foco nos FINS']],['Efetividade',5,['IMPACTO real na sociedade']]],'')}
+${X.ex('Uma campanha de vacinação gasta pouco (eficiente), vacina a meta de 1 milhão de pessoas (eficaz) e reduz as internações na região (efetiva).')}
+${X.q('"Atingir as metas estabelecidas" corresponde a…',['eficiência','eficácia','efetividade'],1,'Eficácia = alcançar o resultado.')}`,
+
+`<h4>Os modelos de administração pública no Brasil</h4>
+${F.timeline([['até 1930','Patrimonialista: público e privado se confundem; nepotismo',6],['1936','Burocrático (DASP): impessoalidade, hierarquia, formalismo, controle de processos (Weber)',1],['1995','Gerencial: resultados, eficiência, cidadão (Plano Diretor; EC 19/98)',5]],'',{v:true})}
+${X.tip('A burocracia tem <b>disfunções</b>: excesso de formalismo, apego às regras, resistência a mudanças e despersonalização do atendimento. Isso motivou o modelo gerencial.')}`,
+
+X.sum(['PODC: planejar, organizar, dirigir, controlar.','Eficiência (meios), eficácia (resultado), efetividade (impacto).','Patrimonialista → burocrático (DASP, 1936, Weber) → gerencial (1995, EC 19/98).','Disfunções da burocracia: formalismo, apego às regras, resistência, despersonalização.'])
+]);
+
+C.rw('adm2',[
+`<h4>Para começar: por que licitar</h4>
+<p>O dinheiro público não é do gestor. Para comprar, contratar ou vender, a Administração precisa dar a todos a chance de competir e escolher a proposta mais vantajosa — isso é a <b>licitação</b>, hoje regida pela <b>Lei 14.133/2021</b>.</p>
+${F.table(['Modalidade','Para quê','Critério típico'],[['Pregão','Bens e serviços COMUNS','Menor preço ou maior desconto'],['Concorrência','Bens e serviços especiais, obras e serviços de engenharia','Vários'],['Concurso','Trabalho técnico, científico ou artístico','Prêmio'],['Leilão','Alienação de bens','Maior lance'],['Diálogo competitivo','Inovação: soluções que a Administração não sabe definir','—']],'Convite e tomada de preços foram extintos.',{w:[12,24,14]})}`,
+
+`<h4>As fases da licitação</h4>
+${F.flow([['Preparatória','',1],['Edital','divulgação',2],['Propostas e lances','',3],['Julgamento','',4],['Habilitação','em regra DEPOIS do julgamento',6],['Recursal','',2],['Homologação','',5]],'Na Lei 14.133, só se analisa a documentação de quem venceu — mais rápido.',{dir:'v',w:320})}
+${X.ul(['O <b>agente de contratação</b> conduz a licitação.','Tudo é divulgado no <b>PNCP</b> (Portal Nacional de Contratações Públicas).','Critérios: menor preço, maior desconto, melhor técnica ou conteúdo artístico, técnica e preço, maior lance, maior retorno econômico.'])}`,
+
+`<h4>Contratação direta: dispensa × inexigibilidade</h4>
+${F.cols([['Dispensa',3,['A competição É possível','Mas a lei permite não licitar','Baixo valor, emergência… (valores atualizados anualmente)']],['Inexigibilidade',1,['A competição é INVIÁVEL','Fornecedor exclusivo','Artista consagrado','Serviço técnico intelectual com notória especialização','Credenciamento']]],'',{vs:'×'})}
+${X.q('Contratar um cantor consagrado para o aniversário da cidade é caso de…',['dispensa','inexigibilidade','pregão'],1,'Não há como comparar artistas: competição inviável.')}`,
+
+X.sum(['Lei 14.133: pregão (comuns), concorrência (especiais, obras), concurso (prêmio), leilão (alienação, maior lance), diálogo competitivo (inovação). Fim do convite e da tomada de preços.','Fases: preparatória, edital, propostas, julgamento, habilitação (depois), recursal, homologação. Agente de contratação; PNCP.','Dispensa: competição possível, lei libera. Inexigibilidade: competição inviável.'])
+]);
+
+C.rw('adm3',[
+`<h4>Para começar: o contrato em que um lado tem mais poder</h4>
+<p>Num contrato comum, as partes são iguais. No contrato administrativo, a Administração representa o interesse público e por isso tem <b>cláusulas exorbitantes</b> — prerrogativas que um particular não teria.</p>
+${F.hub('Cláusulas exorbitantes',[['Modificar unilateralmente',''],['Extinguir unilateralmente',''],['Fiscalizar a execução',''],['Aplicar sanções',''],['Ocupar bens provisoriamente','nos casos previstos']],'',{cr:56,rx:180,ry:98,bw:140})}
+${X.tip('O contratado tem garantido o <b>equilíbrio econômico-financeiro</b>: se a Administração aumenta o serviço, paga proporcionalmente.')}`,
+
+`<h4>Limites e prazos</h4>
+${F.bars([['Acréscimo ou supressão (obras, serviços, compras)',25,1],['Acréscimo em reforma de edifício ou equipamento',50,3]],'Alterações unilaterais, em % do valor inicial atualizado.',{unit:'%',lw:220})}
+${F.raw(`<rect x="20" y="20" width="240" height="40" rx="10" class="k1"/><text x="140" y="40" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13.5px;font-weight:650">até 5 anos</text><rect x="264" y="20" width="236" height="40" rx="10" class="k3"/><text x="382" y="40" text-anchor="middle" dominant-baseline="central" class="t" style="font-size:13.5px;font-weight:650">prorrogável até 10 anos</text>`,70,'Serviços e fornecimentos contínuos.')}`,
+
+`<h4>Sanções ao contratado</h4>
+${F.scale([['Advertência','',5],['Multa','',3],['Impedimento de licitar e contratar','até 3 anos, no ente que sancionou',4],['Declaração de inidoneidade','3 a 6 anos, em todos os entes',6]],'Sanções da Lei 14.133.',{l:'leve',r:'grave'})}
+${X.ul(['O contratado pode <b>suspender</b> a execução se a Administração atrasar os pagamentos por mais de <b>2 meses</b>.'])}`,
+
+X.sum(['Cláusulas exorbitantes: modificar e extinguir unilateralmente, fiscalizar, sancionar, ocupar bens. Equilíbrio econômico-financeiro.','Alterações: até 25% (obras, serviços, compras); até 50% em reforma.','Contínuos: até 5 anos, prorrogáveis até 10.','Sanções: advertência, multa, impedimento (até 3 anos, no ente), inidoneidade (3 a 6 anos, todos). Atraso > 2 meses permite suspender.'])
+]);
+
+C.rw('adm4',[
+`<h4>Para começar: como se dirigir a cada autoridade</h4>
+${F.table(['Tratamento','Para quem'],[['Vossa Excelência','Chefes de Poder, ministros, governadores, prefeitos, parlamentares, magistrados, membros do MP, embaixadores'],['Vossa Senhoria','Demais autoridades e particulares'],['Vossa Magnificência','Reitores'],['Vossa Santidade','Papa'],['Vossa Eminência','Cardeais']],'',{w:[14,32],left:true})}
+<p>Na 3ª edição do Manual da Presidência, o <b>padrão ofício</b> unificou ofício, memorando e aviso.</p>`,
+
+`<h4>O latim dos documentos</h4>
+${F.table(['Expressão','Significado'],[['ad hoc','Designado para um fim específico'],['ad referendum','Sujeito a aprovação posterior'],['data venia','Com o devido respeito'],['in loco','No local'],['ipsis litteris','Literalmente'],['sine die','Sem data marcada'],['pro tempore','Temporariamente'],['ex officio','Por dever do cargo'],['erga omnes','Contra todos'],['status quo','Situação atual']],'',{w:[14,24]})}
+${X.q('O diretor aprovou a medida "ad referendum" do conselho. Isso significa que…',['o conselho já aprovou antes','a medida depende de aprovação posterior do conselho','a medida vale sem data'],1,'Ad referendum = sujeito a referendo posterior.')}`,
+
+`<h4>Qual documento usar</h4>
+${F.table(['Documento','Para quê'],[['Requerimento','Pedido do interessado à autoridade'],['Ata','Registro resumido de reunião, sem rasuras'],['Portaria','Ato de autoridade: instruções, nomeações, designações'],['Despacho','Decisão em processo'],['Parecer','Opinião técnica fundamentada'],['Certidão','Transcreve o que consta em registros'],['Atestado','Declara um fato, sem registro prévio']],'Certidão = o que já está registrado; atestado = um fato que a autoridade conhece.',{w:[12,30],left:true})}`,
+
+X.sum(['Vossa Excelência (chefes de Poder, ministros, magistrados…); Senhoria (demais); Magnificência (reitores).','Ad hoc, ad referendum, data venia, in loco, ipsis litteris, sine die, pro tempore, ex officio, erga omnes, status quo.','Requerimento, ata, portaria, despacho, parecer; certidão (registros) × atestado (fato).'])
+]);
+
+C.rw('adm5',[
+`<h4>Para começar: prevenir acidentes é obrigação</h4>
+<p>As <b>Normas Regulamentadoras (NRs)</b> do Ministério do Trabalho dizem o que o empregador deve fazer para proteger quem trabalha.</p>
+${F.table(['NR','Assunto'],[['NR-1','Gerenciamento de riscos (PGR)'],['NR-5','CIPA'],['NR-6','EPI'],['NR-7','PCMSO (exames médicos)'],['NR-17','Ergonomia'],['NR-23','Proteção contra incêndios']],'',{w:[8,26]})}
+${F.cols([['EPI',1,['Equipamento de proteção INDIVIDUAL','Gratuito, com Certificado de Aprovação (CA)','O empregado deve usar e conservar']],['EPC',3,['Proteção COLETIVA','Corrimão, exaustor, sinalização']]],'',{vs:'×'})}`,
+
+`<h4>O mapa de riscos</h4>
+${F.raw(`${[['Físicos','ruído, calor','#1f8a4c'],['Químicos','poeiras, gases','#cf3d34'],['Biológicos','vírus, bactérias','#8a5a2b'],['Ergonômicos','postura, repetição','#e0b400'],['Acidentes','máquinas, quedas','#3d63d8']].map((r,i)=>`<circle cx="${52+i*104}" cy="50" r="${22+i%2*8}" fill="${r[2]}" opacity=".85"/><text x="${52+i*104}" y="104" text-anchor="middle" class="t" style="font-size:13.5px;font-weight:700">${r[0]}</text><text x="${52+i*104}" y="122" text-anchor="middle" class="tm" style="font-size:12px">${r[1]}</text>`).join('')}`,132,'Verde = físicos; vermelho = químicos; marrom = biológicos; amarelo = ergonômicos; azul = acidentes. O tamanho do círculo indica a intensidade.')}`,
+
+`<h4>Extintores: cada fogo, um agente</h4>
+${F.table(['Classe','Material que queima','Use','Nunca'],[['A','Sólidos: papel, madeira, tecido','Água',''],['B','Líquidos inflamáveis','Espuma, CO₂, pó',''],['C','Equipamentos elétricos energizados','CO₂ ou pó','Água!'],['D','Metais pirofóricos','Pó especial','']],'',{w:[6,20,12,8]})}
+${X.tip('Acidente de <b>trajeto</b> (casa-trabalho) equipara-se a acidente de trabalho para fins previdenciários. Registra-se pela <b>CAT</b>.')}`,
+
+X.sum(['NR-1 PGR; NR-5 CIPA; NR-6 EPI; NR-7 PCMSO; NR-17 ergonomia; NR-23 incêndios.','EPI gratuito, com CA, uso obrigatório; EPC coletivo.','Mapa de riscos: verde físico, vermelho químico, marrom biológico, amarelo ergonômico, azul acidente.','Extintores: A sólidos (água), B líquidos, C elétricos (nunca água), D metais. Acidente de trajeto = de trabalho; CAT.'])
+]);
+
 /* ================= tracks, edital, weights ================= */
 const range=(p,a,b)=>Array.from({length:b-a+1},(_,i)=>p+(a+i));
 const TRACKS={
